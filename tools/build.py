@@ -437,7 +437,6 @@ def build_home(data):
         '  <div class="trainer-grid" style="margin-top:24px">\n'
         "%s\n"
         "  </div>\n"
-        '  <p class="home-frp"><a href="frp.html">📋 Соответствие федеральной рабочей программе →</a></p>\n'
         "</section>\n"
         "<footer>© Информатика 7–11 · Базовый уровень · %s</footer>\n"
         "</body>\n</html>\n"
@@ -488,7 +487,6 @@ def build_grade(grade_dir, g):
         '<a href="../index.html" class="back">← На главную</a>\n'
         "<h1>%s</h1>\n"
         '<p class="subtitle">%s</p>\n'
-        '<p class="frp-link"><a href="../frp.html">📋 Сверка с федеральной рабочей программой →</a></p>\n'
         "%s\n"
         "</div>\n"
         "</body>\n</html>\n" % (g["title"], html.escape(g.get("subtitle", "")), body_inner)
