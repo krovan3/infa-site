@@ -1019,8 +1019,33 @@ body.page-home {
     border: 0.75pt solid #bbb !important;
     box-shadow: none !important;
     color: #000 !important;
+  }
+
+  /* карточка темы бывает длинной — её можно разрывать между страницами,
+     иначе браузер уносит её целиком на следующую страницу */
+  .theory-block {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  /* а отдельные задания, примеры, таблицы и код — не разрезаем */
+  .task,
+  .example,
+  .note,
+  .warning,
+  .formula,
+  pre,
+  table,
+  tr,
+  details.answer {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .theory-block h2,
+  .print-head {
+    break-after: avoid;
+    page-break-after: avoid;
   }
   .theory-block { padding: 10pt 12pt; margin-bottom: 10pt; }
   .theory-block h2 { color: #000 !important; font-size: 12.5pt; margin-bottom: 6pt; }
