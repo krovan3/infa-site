@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Графика в Python — 8 класс · Информатика</title>
+<meta name="description" content="Модуль turtle: движение, перо, цвет, заливка, циклы для орнаментов.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Графика в Python</h1>
+<p class="subtitle">§ 3.10 · 8 класс · базовый уровень</p>
+<div class="theory-block">
+<h2>🐢 Знакомство с turtle</h2>
+<p>Модуль <b>turtle</b> рисует так, будто по экрану ползёт черепашка с пером. Программа начинается с подключения модуля и создания черепашки:</p>
+<pre><code>import turtle
+t = turtle.Turtle()
+t.forward(100)
+turtle.done()</code></pre>
+<p>Черепашка появляется в центре окна и смотрит вправо. Строка <code>turtle.done()</code> нужна, чтобы окно не закрылось сразу после рисования.</p>
+</div>
+<div class="theory-block">
+<h2>➡️ Движение и повороты</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Команда</th><th>Что делает</th></tr></thead>
+<tbody>
+<tr><td><code>forward(n)</code></td><td>проходит n пикселей вперёд</td></tr>
+<tr><td><code>backward(n)</code></td><td>проходит n пикселей назад</td></tr>
+<tr><td><code>left(a)</code></td><td>поворачивает на a градусов влево (против часовой стрелки)</td></tr>
+<tr><td><code>right(a)</code></td><td>поворачивает на a градусов вправо</td></tr>
+</tbody></table></div>
+<p>Повороты задаются в <b>градусах</b>, а не в радианах. Квадрат — это четыре прохода вперёд с поворотом на 90 градусов:</p>
+<pre><code>for i in range(4):
+    t.forward(100)
+    t.left(90)</code></pre>
+<p>Для правильного n-угольника угол поворота равен 360 ÷ n: для треугольника — 120, для шестиугольника — 60.</p>
+</div>
+<div class="theory-block">
+<h2>⚡ Скорость и перо</h2>
+<p><code>speed(0)</code> — самая быстрая отрисовка без анимации, <code>speed(10)</code> — быстрая, <code>speed(1)</code> — медленная. Команды <code>penup()</code> и <code>pendown()</code> поднимают и опускают перо, чтобы перемещаться без линии.</p>
+<p>Команда <code>goto(x, y)</code> переносит черепашку в точку с координатами; центр окна — это (0, 0).</p>
+</div>
+<div class="theory-block">
+<h2>🎨 Цвет и заливка</h2>
+<p>Команда <code>t.color("red")</code> задаёт цвет пера, а <code>t.color("darkgreen", "lightgreen")</code> — цвет контура и цвет заливки. Цвета пишут английскими словами: <code>"red"</code>, <code>"blue"</code>, <code>"green"</code>, <code>"orange"</code>, <code>"purple"</code>.</p>
+<p>Заливка включается командами <code>begin_fill()</code> и <code>end_fill()</code>: всё, что нарисовано между ними, будет закрашено.</p>
+<div class="example">
+<div class="example-title">Пример 1: закрашенный квадрат</div>
+<pre><code>import turtle
+
+t = turtle.Turtle()
+t.color(&quot;navy&quot;, &quot;skyblue&quot;)
+t.begin_fill()
+for i in range(4):
+    t.forward(120)
+    t.left(90)
+t.end_fill()
+turtle.done()</code></pre>
+<p>Квадрат со стороной 120 пикселей получит тёмно-синий контур и голубую заливку. Если забыть <code>end_fill()</code>, фигура останется незакрашенной.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>⭕ Круг и орнаменты</h2>
+<p>Команда <code>t.circle(50)</code> рисует окружность радиусом 50 пикселей: черепашка обходит круг против часовой стрелки и возвращается в исходную точку. Второй параметр задаёт угол дуги: <code>t.circle(50, 180)</code> — полукруг.</p>
+<p>Если обернуть команды в цикл, получится орнамент.</p>
+<div class="example">
+<div class="example-title">Пример 2: цветок из окружностей</div>
+<pre><code>import turtle
+
+t = turtle.Turtle()
+t.speed(0)
+colors = [&quot;red&quot;, &quot;orange&quot;, &quot;green&quot;, &quot;blue&quot;, &quot;purple&quot;, &quot;brown&quot;]
+for i in range(6):
+    t.color(colors[i])
+    t.circle(80)
+    t.left(60)
+turtle.done()</code></pre>
+<p>Шесть окружностей повёрнуты на 60 градусов (6 × 60 = 360), поэтому узор замыкается в цветок.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>⚠️ Типичные ошибки</h2>
+<div class="warning">
+<ul>
+<li>Забыли <code>import turtle</code> — появится ошибка <code>NameError</code>.</li>
+<li>Угол поворота задаётся в градусах: <code>left(90)</code>, а не <code>left(1.57)</code>.</li>
+<li><code>begin_fill()</code> без <code>end_fill()</code> оставит фигуру незакрашенной.</li>
+<li><code>left(90)</code> только поворачивает черепашку, а дугу рисует <code>circle</code>.</li>
+</ul>
+</div>
+</div>
+<div class="theory-block">
+<h2>✅ Что нужно запомнить</h2>
+<ul>
+<li>Рисование начинают с <code>import turtle</code> и создания черепашки <code>t = turtle.Turtle()</code>.</li>
+<li><code>forward</code> и <code>backward</code> двигают черепашку, <code>left</code> и <code>right</code> поворачивают её на угол в градусах.</li>
+<li><code>circle(r)</code> рисует окружность радиуса r, второй параметр задаёт дугу.</li>
+<li>Цвет задаёт команда <code>color</code>, заливку — пара <code>begin_fill</code> и <code>end_fill</code>.</li>
+<li><code>speed(0)</code> ускоряет рисование, а <code>penup</code> и <code>pendown</code> управляют пером.</li>
+</ul>
+</div>
+<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Практикум: Измерение информации — 7 класс</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    min-height: 100vh; color: #e2e8f0; padding: 24px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .container { max-width: 900px; width: 100%; }
+  .back { display: inline-block; color: #94a3b8; text-decoration: none; font-size: 14px; margin-bottom: 16px; }
+  .back:hover { color: #38bdf8; }
+  h1 {
+    font-size: clamp(24px, 4vw, 34px); font-weight: 800;
+    background: linear-gradient(90deg, #38bdf8, #a78bfa);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; margin-bottom: 8px;
+  }
+  .subtitle { color: #94a3b8; font-size: 15px; margin-bottom: 24px; }
+  .stats {
+    display: flex; gap: 24px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap;
+    background: rgba(30,41,59,0.7); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 16px; padding: 16px 28px;
+  }
+  .stat { text-align: center; }
+  .stat-value { font-size: 26px; font-weight: 800; color: #38bdf8; }
+  .stat-value.good { color: #34d399; }
+  .stat-value.bad { color: #f87171; }
+  .stat-value.warn { color: #fbbf24; }
+  .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #64748b; margin-top: 4px; }
+  .toolbar { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+  .btn {
+    background: #38bdf8; color: #0f172a; border: none;
+    padding: 10px 22px; border-radius: 10px; font-size: 14px;
+    font-weight: 700; cursor: pointer; font-family: inherit;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  .btn:hover { transform: scale(1.05); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .btn.pdf { background: #f87171; }
+  .btn.pdf:hover { background: #ef4444; }
+  .tasks { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+  .task {
+    background: rgba(15,23,42,0.8); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 16px; padding: 24px 28px; transition: border-color 0.2s;
+  }
+  .task.done { border-color: rgba(52,211,153,0.4); }
+  .task.failed { border-color: rgba(248,113,113,0.4); }
+  .task-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px; flex-wrap: wrap; gap: 8px;
+  }
+  .task-num { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #64748b; font-weight: 600; }
+  .task-status {
+    font-size: 12px; padding: 3px 10px; border-radius: 20px; font-weight: 600;
+    background: rgba(148,163,184,0.15); color: #94a3b8;
+  }
+  .task-status.ok { background: rgba(52,211,153,0.15); color: #34d399; }
+  .task-status.err { background: rgba(248,113,113,0.15); color: #f87171; }
+  .task-question { font-size: 16px; line-height: 1.7; color: #e2e8f0; margin-bottom: 16px; }
+  .task-question b { color: #fbbf24; }
+  .answer-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .answer-row input {
+    background: rgba(30,41,59,0.9); border: 2px solid rgba(148,163,184,0.3);
+    color: #e2e8f0; padding: 10px 14px; border-radius: 10px;
+    font-size: 15px; width: 140px; outline: none;
+    transition: border-color 0.2s; font-family: inherit;
+  }
+  .answer-row input:focus { border-color: #38bdf8; }
+  .answer-row input.correct { border-color: #34d399; background: rgba(52,211,153,0.1); }
+  .answer-row input.wrong { border-color: #f87171; background: rgba(248,113,113,0.1); animation: shake 0.3s; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  .answer-row select {
+    background: rgba(30,41,59,0.9); border: 2px solid rgba(148,163,184,0.3);
+    color: #e2e8f0; padding: 10px 14px; border-radius: 10px;
+    font-size: 15px; outline: none; font-family: inherit; cursor: pointer;
+  }
+  .feedback { margin-top: 12px; font-size: 14px; font-weight: 600; min-height: 20px; }
+  .feedback.ok { color: #34d399; }
+  .feedback.err { color: #f87171; }
+  .summary {
+    background: linear-gradient(135deg, rgba(52,211,153,0.1), rgba(56,189,248,0.1));
+    border: 1px solid rgba(52,211,153,0.3); border-radius: 16px;
+    padding: 24px 28px; text-align: center; display: none; margin-top: 16px;
+  }
+  .summary.show { display: block; }
+  .summary h2 { color: #34d399; font-size: 22px; margin-bottom: 12px; }
+  .summary .big { font-size: 32px; font-weight: 800; color: #34d399; margin: 8px 0; }
+  .summary p { color: #cbd5e1; font-size: 15px; margin-bottom: 6px; }
+  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+  .actions .btn { padding: 12px 28px; font-size: 15px; }
+  .pdf-overlay {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.9);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; flex-direction: column; gap: 16px;
+  }
+  .pdf-overlay.show { display: flex; }
+  .pdf-spinner {
+    width: 48px; height: 48px; border: 4px solid rgba(56,189,248,0.2);
+    border-top-color: #38bdf8; border-radius: 50%; animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pdf-overlay p { color: #94a3b8; font-size: 14px; }
+  @media (max-width: 600px) { .task { padding: 20px; } .answer-row input { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="../index.html" class="back">← К темам 7 класса</a>
+  &nbsp;·&nbsp;
+  <a href="theory.html" class="back">📖 К теории</a>
+  <h1>Практикум: измерение информации</h1>
+  <p class="subtitle">7 заданий · каждый раз новые · 7 класс</p>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-value good" id="sScore">0 / 7</div><div class="stat-label">Верно</div></div>
+    <div class="stat"><div class="stat-value bad" id="sWrong">0</div><div class="stat-label">Ошибок</div></div>
+    <div class="stat"><div class="stat-value warn" id="sLeft">7</div><div class="stat-label">Осталось</div></div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn pdf" id="downloadPdfBtn">📄 Скачать PDF с заданиями</button>
+    <button class="btn" id="restartTopBtn">⟳ Новые 7 заданий</button>
+  </div>
+
+  <div class="tasks" id="tasksList"></div>
+
+  <div class="summary" id="summary">
+    <h2>🎉 Практикум завершён!</h2>
+    <div class="big" id="finalScore">0 / 7</div>
+    <p id="finalText"></p>
+    <div class="actions">
+      <button class="btn" id="restartBtn">⟳ Новые 7 заданий</button>
+      <button class="btn pdf" id="downloadPdfBtn2">📄 Скачать PDF</button>
+      <a href="../index.html" class="btn" style="text-decoration:none; display:inline-block; text-align:center;">← К темам</a>
+    </div>
+  </div>
+</div>
+
+<div class="pdf-overlay" id="pdfOverlay">
+  <div class="pdf-spinner"></div>
+  <p>Готовим PDF…</p>
+</div>
+
+<script>
+  function rnd(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function pick(arr) { return arr[rnd(0, arr.length - 1)]; }
+
+  function genType1() {
+    const K = pick([16, 32, 64, 128, 256, 512, 1024]);
+    const i = pick([1, 2, 4, 8, 16]);
+    const answer = K * i;
+    return {
+      question: `Текст содержит <b>${K}</b> символов. Каждый символ кодируется <b>${i}</b> битами. Найдите информационный объём текста в <b>битах</b>.`,
+      answer, unit: 'бит', plainQuestion: `Текст содержит ${K} символов. Каждый символ кодируется ${i} битами. Найдите информационный объём текста в битах.`
+    };
+  }
+  function genType2() {
+    const K = pick([8, 16, 32, 64, 128, 256, 512, 1024]);
+    return {
+      question: `Текст содержит <b>${K}</b> символов. Каждый символ кодируется <b>8</b> битами (1 байт). Найдите информационный объём текста в <b>байтах</b>.`,
+      answer: K, unit: 'байт', plainQuestion: `Текст содержит ${K} символов. Каждый символ кодируется 8 битами (1 байт). Найдите информационный объём текста в байтах.`
+    };
+  }
+  function genType3() {
+    const N = pick([2, 4, 8, 16, 32, 64, 128, 256]);
+    return {
+      question: `Мощность алфавита равна <b>${N}</b>. Сколько бит нужно для кодирования одного символа этого алфавита?`,
+      answer: Math.log2(N), unit: 'бит', plainQuestion: `Мощность алфавита равна ${N}. Сколько бит нужно для кодирования одного символа этого алфавита?`
+    };
+  }
+  function genType4() {
+    const i = pick([1, 2, 4, 8]);
+    const K = pick([16, 32, 64, 128, 256]);
+    const I = K * i;
+    return {
+      question: `Информационный объём текста равен <b>${I}</b> бит. Каждый символ кодируется <b>${i}</b> битами. Сколько символов в тексте?`,
+      answer: K, unit: 'символов', plainQuestion: `Информационный объём текста равен ${I} бит. Каждый символ кодируется ${i} битами. Сколько символов в тексте?`
+    };
+  }
+  function genType5() {
+    const variant = rnd(1, 3);
+    if (variant === 1) {
+      const Kb = pick([1, 2, 4, 8]);
+      return { question: `Сколько байт в <b>${Kb}</b> Кбайт?`, answer: Kb * 1024, unit: 'байт', plainQuestion: `Сколько байт в ${Kb} Кбайт?` };
+    } else if (variant === 2) {
+      const bytes = pick([1024, 2048, 4096]);
+      return { question: `Сколько Кбайт в <b>${bytes}</b> байтах?`, answer: bytes / 1024, unit: 'Кбайт', plainQuestion: `Сколько Кбайт в ${bytes} байтах?` };
+    } else {
+      const bytes = pick([2, 4, 8, 16, 32, 64]);
+      return { question: `Сколько бит в <b>${bytes}</b> байтах?`, answer: bytes * 8, unit: 'бит', plainQuestion: `Сколько бит в ${bytes} байтах?` };
+    }
+  }
+  function genType6() {
+    const K = pick([8, 16, 32, 64, 128, 256]);
+    const i = pick([4, 8, 16]);
+    const totalBits = K * i;
+    return {
+      question: `Текст содержит <b>${K}</b> символов. Каждый символ кодируется <b>${i}</b> битами. Найдите информационный объём текста в <b>байтах</b>.`,
+      answer: totalBits / 8, unit: 'байт', plainQuestion: `Текст содержит ${K} символов. Каждый символ кодируется ${i} битами. Найдите информационный объём текста в байтах.`
+    };
+  }
+  function genType7() {
+    const K1 = pick([16, 32, 64, 128]); const i1 = pick([2, 4, 8]);
+    const K2 = pick([16, 32, 64, 128]); const i2 = pick([2, 4, 8]);
+    const I1 = K1 * i1; const I2 = K2 * i2;
+    if (I1 === I2) return genType7();
+    return {
+      question: `Первый текст: <b>${K1}</b> символов по <b>${i1}</b> бит. Второй текст: <b>${K2}</b> символов по <b>${i2}</b> бит. На сколько бит объём одного текста больше другого? (ответ — положительное число)`,
+      answer: Math.abs(I1 - I2), unit: 'бит',
+      plainQuestion: `Первый текст: ${K1} символов по ${i1} бит. Второй текст: ${K2} символов по ${i2} бит. На сколько бит объём одного текста больше другого? (ответ — положительное число)`
+    };
+  }
+
+  const GENERATORS = [genType1, genType2, genType3, genType4, genType5, genType6, genType7];
+  let tasks = []; let results = []; let score = 0; let wrong = 0;
+
+  const tasksListEl = document.getElementById('tasksList');
+  const summaryEl = document.getElementById('summary');
+  const sScore = document.getElementById('sScore');
+  const sWrong = document.getElementById('sWrong');
+  const sLeft = document.getElementById('sLeft');
+  const finalScore = document.getElementById('finalScore');
+  const finalText = document.getElementById('finalText');
+  const pdfOverlay = document.getElementById('pdfOverlay');
+
+  function generateSet() {
+    const shuffled = [...GENERATORS].sort(() => Math.random() - 0.5);
+    while (shuffled.length < 7) shuffled.push(pick(GENERATORS));
+    tasks = shuffled.slice(0, 7).map(gen => gen());
+    results = new Array(7).fill(null);
+    score = 0; wrong = 0;
+    summaryEl.classList.remove('show');
+    renderTasks(); updateStats();
+  }
+
+  function renderTasks() {
+    tasksListEl.innerHTML = '';
+    tasks.forEach((task, idx) => {
+      const taskEl = document.createElement('div');
+      taskEl.className = 'task'; taskEl.dataset.idx = idx;
+      taskEl.innerHTML = `
+        <div class="task-header"><div class="task-num">Задание ${idx + 1} из 7</div><div class="task-status" id="status-${idx}">не решено</div></div>
+        <div class="task-question">${task.question}</div>
+        <div class="answer-row">
+          <input type="text" id="input-${idx}" placeholder="Ответ" autocomplete="off" spellcheck="false">
+          <select id="unit-${idx}"></select>
+          <button class="btn" id="check-${idx}">Проверить</button>
+        </div>
+        <div class="feedback" id="fb-${idx}"></div>`;
+      tasksListEl.appendChild(taskEl);
+      const unitSel = taskEl.querySelector(`#unit-${idx}`);
+      ['бит', 'байт', 'Кбайт', 'Мбайт', 'символов'].forEach(u => {
+        const opt = document.createElement('option'); opt.value = u; opt.textContent = u; unitSel.appendChild(opt);
+      });
+      unitSel.value = task.unit;
+      const input = taskEl.querySelector(`#input-${idx}`);
+      const checkBtn = taskEl.querySelector(`#check-${idx}`);
+      checkBtn.addEventListener('click', () => checkTask(idx));
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') checkTask(idx); });
+    });
+  }
+
+  function checkTask(idx) {
+    if (results[idx] !== null) return;
+    const task = tasks[idx]; const input = document.getElementById(`input-${idx}`);
+    const unitSel = document.getElementById(`unit-${idx}`); const fb = document.getElementById(`fb-${idx}`);
+    const raw = input.value.trim();
+    if (!raw) { fb.textContent = 'Введи число.'; fb.className = 'feedback err'; return; }
+    const num = parseFloat(raw.replace(',', '.'));
+    if (isNaN(num)) { fb.textContent = 'Это не число.'; fb.className = 'feedback err'; return; }
+    const isCorrect = Math.abs(num - task.answer) < 1e-9 && unitSel.value === task.unit;
+    input.disabled = true; unitSel.disabled = true; document.getElementById(`check-${idx}`).disabled = true;
+    if (isCorrect) {
+      results[idx] = true; score++; input.classList.add('correct');
+      fb.textContent = '✅ Верно!'; fb.className = 'feedback ok';
+      document.getElementById(`status-${idx}`).className = 'task-status ok';
+      document.getElementById(`status-${idx}`).textContent = 'верно';
+      document.querySelector(`.task[data-idx="${idx}"]`).classList.add('done');
+    } else {
+      wrong++; results[idx] = false; input.classList.add('wrong');
+      fb.textContent = `❌ Неверно. Правильный ответ: ${task.answer} ${task.unit}.`;
+      fb.className = 'feedback err';
+      document.getElementById(`status-${idx}`).className = 'task-status err';
+      document.getElementById(`status-${idx}`).textContent = 'ошибка';
+      document.querySelector(`.task[data-idx="${idx}"]`).classList.add('failed');
+    }
+    updateStats(); checkFinish();
+  }
+
+  function updateStats() {
+    const solved = results.filter(r => r !== null).length;
+    sScore.textContent = `${score} / 7`;
+    sWrong.textContent = wrong;
+    sLeft.textContent = 7 - solved;
+  }
+
+  function checkFinish() {
+    if (results.every(r => r !== null)) {
+      summaryEl.classList.add('show');
+      finalScore.textContent = `${score} / 7`;
+      let text = '';
+      if (score === 7) text = 'Идеально! Все задания решены верно. 🏆';
+      else if (score >= 5) text = 'Хороший результат! Ещё немного практики.';
+      else if (score >= 3) text = 'Неплохо, но стоит повторить формулы.';
+      else text = 'Повтори теорию: I = K × i и N = 2^i.';
+      finalText.textContent = text;
+      summaryEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function downloadPdf() {
+    pdfOverlay.classList.add('show');
+    setTimeout(() => {
+      const today = new Date().toLocaleDateString('ru-RU');
+      let tasksHtml = '';
+      tasks.forEach((task, idx) => {
+        tasksHtml += `
+          <div class="pdf-task">
+            <div class="pdf-task-num">Задание ${idx + 1}.</div>
+            <div class="pdf-task-text">${task.plainQuestion}</div>
+            <div class="pdf-answer-line">Ответ: ______________________</div>
+          </div>
+        `;
+      });
+      const html = `
+        <!DOCTYPE html>
+        <html lang="ru">
+        <head>
+          <meta charset="UTF-8">
+          <title>Практикум: Измерение информации</title>
+          <style>
+            @page { size: A4; margin: 18mm 16mm; }
+            * { box-sizing: border-box; }
+            body { font-family: 'Times New Roman', Times, serif; color: #000; font-size: 12pt; line-height: 1.5; }
+            h1 { font-size: 18pt; margin: 0 0 4px 0; text-align: center; }
+            .subtitle { text-align: center; font-size: 10pt; color: #555; margin-bottom: 4px; }
+            .meta { text-align: center; font-size: 9pt; color: #777; margin-bottom: 18px; }
+            .pdf-task { margin-bottom: 14px; page-break-inside: avoid; }
+            .pdf-task-num { font-weight: bold; margin-bottom: 2px; }
+            .pdf-task-text { margin-bottom: 6px; }
+            .pdf-answer-line { color: #444; }
+            .footer { margin-top: 24px; font-size: 9pt; text-align: left; color: #777; border-top: 1px solid #ccc; padding-top: 8px; }
+          </style>
+        </head>
+        <body>
+          <h1>Практикум: Измерение информации</h1>
+          <div class="subtitle">7 класс · базовый уровень</div>
+          <div class="meta">Дата: ${today} · 7 заданий</div>
+          ${tasksHtml}
+          <div class="footer">Ваньков В.А.</div>
+        </body>
+        </html>
+      `;
+      const win = window.open('', '_blank');
+      if (!win) {
+        pdfOverlay.classList.remove('show');
+        alert('Браузер заблокировал открытие окна. Разреши всплывающие окна.');
+        return;
+      }
+      win.document.open(); win.document.write(html); win.document.close();
+      win.onload = () => { win.focus(); win.print(); pdfOverlay.classList.remove('show'); };
+      setTimeout(() => pdfOverlay.classList.remove('show'), 1500);
+    }, 300);
+  }
+
+  document.getElementById('downloadPdfBtn').addEventListener('click', downloadPdf);
+  document.getElementById('downloadPdfBtn2').addEventListener('click', downloadPdf);
+  document.getElementById('restartBtn').addEventListener('click', () => {
+    generateSet(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.getElementById('restartTopBtn').addEventListener('click', () => {
+    generateSet(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  generateSet();
+</script>
+</body>
+</html>

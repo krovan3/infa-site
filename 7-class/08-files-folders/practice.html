@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Файлы и файловая система — 7 класс · Информатика</title>
+<meta name="description" content="Имя и расширение, путь к файлу, дерево каталогов, размер и основные операции.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 7 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Файлы и файловая система</h1>
+<p class="subtitle">§ 2.3 · 7 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Сначала внимательно прочитайте условие: где находится файл и в каких единицах нужно дать ответ. Решения спрятаны под кнопкой.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Определите расширение и тип файлов: <code>Письмо.doc</code>, <code>Фото.jpg</code>, <code>Песня.mp3</code>, <code>Архив.zip</code>, <code>Игра.exe</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>doc</code> — документ Word; <code>jpg</code> — рисунок (фотография); <code>mp3</code> — звуковой файл; <code>zip</code> — архив; <code>exe</code> — программа.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Запишите полное имя файла, если известно: диск C, папка «Учёба», вложенная папка «Информатика», файл «Доклад.doc».</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>C:\Учёба\Информатика\Доклад.doc</code></p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Дан путь: <code>C:\Учёба\7 класс\Информатика\Практика\Задача.doc</code>. Ответьте на вопросы: а) как называется файл; б) в какой папке он находится; в) каков корневой каталог; г) сколько папок входит в путь?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>а) <code>Задача.doc</code>; б) в папке <code>Практика</code>; в) <code>C:\</code>; г) четыре папки: <code>Учёба</code>, <code>7 класс</code>, <code>Информатика</code>, <code>Практика</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Соберите путь к файлу из частей: диск <code>D:</code>; папки <code>Фотографии</code>, <code>Лето</code>; файл <code>Море.jpg</code>. Запишите результат и объясните, почему важен порядок папок.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>D:\Фотографии\Лето\Море.jpg</code>. Порядок важен потому, что путь показывает вложение папок: <code>Лето</code> лежит <b>внутри</b> папки <code>Фотографии</code>, а не наоборот.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Текст содержит 2500 символов, каждый символ кодируется 1 байтом. Найдите размер файла в байтах и килобайтах.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>2500 × 1 = <b>2500 байт</b>; 2500 ÷ 1024 ≈ <b>2,44 Кбайт</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>На флешке объёмом 8 Гбайт хранятся файлы размером по 4 Мбайт. Сколько таких файлов поместится на флешке?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>8 Гбайт = 8 × 1024 = 8192 Мбайт; 8192 ÷ 4 = <b>2048 файлов</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Какие из файлов подходят под маску <code>*.doc</code>: <code>Доклад.doc</code>, <code>Доклад.docx</code>, <code>Док.doc</code>, <code>Доклад.txt</code>?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Подходят <b><code>Доклад.doc</code> и <code>Док.doc</code></b>: маска требует именно расширения <code>doc</code>, а <code>docx</code> и <code>txt</code> — другие расширения.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>В корневом каталоге диска D находятся папки <code>Кино</code> и <code>Музыка</code>. В папке <code>Кино</code> лежит папка <code>Комедии</code> с файлом <code>Фильм.avi</code>, а в папке <code>Музыка</code> — файл <code>Хит.mp3</code>. Запишите полные имена обоих файлов и сосчитайте, сколько всего папок на диске.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>D:\Кино\Комедии\Фильм.avi</code> и <code>D:\Музыка\Хит.mp3</code>. Папок три: <code>Кино</code>, <code>Комедии</code>, <code>Музыка</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>Текстовый файл занимает 1,5 Кбайт. Сколько в нём символов, если каждый символ кодируется 8 битами?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>1,5 Кбайт = 1,5 × 1024 = 1536 байт. При весе символа 8 бит = 1 байт получаем <b>1536 символов</b>.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Проверяйте себя так: полное имя файла всегда начинается с <b>корневого каталога</b> и заканчивается <b>именем файла с расширением</b>. В задачах на размер следите за единицами: байты переводятся в килобайты делением на 1024, а не на 1000.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../07-software/theory.html"><span class="dir">Предыдущая тема</span>Программное обеспечение</a><a class="next" href="../09-user-interface/theory.html"><span class="dir">Следующая тема</span>Пользовательский интерфейс</a></nav>
+</div>
+</body>
+</html>

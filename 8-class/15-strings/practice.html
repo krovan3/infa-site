@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Строки — 8 класс · Информатика</title>
+<meta name="description" content="Индексы, срезы, длина, методы, перебор символов, обработка текста.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Строки</h1>
+<p class="subtitle">§ 3.7 · 8 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Строка — это последовательность, поэтому почти каждая задача сводится к работе с индексами, срезами или методами. Проверяйте себя на словах разной длины.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Введите слово и выведите его длину, первый и последний символ.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>s = input(&quot;Введите слово: &quot;)
+print(&quot;Длина:&quot;, len(s))
+print(&quot;Первый символ:&quot;, s[0])
+print(&quot;Последний символ:&quot;, s[-1])</code></pre>
+<p>Результат для <code>информатика</code>: <code>Длина: 11</code>, <code>Первый символ: и</code>, <code>Последний символ: а</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Выведите первые три и последние два символа введённого слова, используя срезы.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>s = input(&quot;Введите слово: &quot;)
+print(s[:3])
+print(s[-2:])</code></pre>
+<p>Результат для <code>программирование</code>: <code>про</code> и <code>ие</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Что выведет программа? Выполните трассировку.</p>
+<pre><code>s = &quot;программирование&quot;
+print(s[0])
+print(s[-1])
+print(s[2:6])
+print(len(s))</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вывод:</p>
+<pre><code>п
+е
+огра
+16</code></pre>
+<p>Трассировка: индекс 0 — первый символ <code>п</code>; индекс -1 — последний символ <code>е</code>; срез <code>s[2:6]</code> берёт символы с номерами 2, 3, 4, 5 — это <code>о</code>, <code>г</code>, <code>р</code>, <code>а</code>, вместе <code>огра</code>. В слове 16 букв, поэтому <code>len(s)</code> равно 16.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Программа просит слово, убирает случайно набранные пробелы по краям и выводит его заглавными и строчными буквами.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>s = input(&quot;Введите слово: &quot;)
+s = s.strip()
+print(s.upper())
+print(s.lower())</code></pre>
+<p>Результат для <code>"  Python  "</code>: <code>PYTHON</code> и <code>python</code>. Метод <code>strip()</code> убрал пробелы, но исходную строку не изменил, поэтому результат пришлось присвоить обратно.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Подсчитайте количество слов в предложении. Считайте, что слова разделены пробелами.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>text = input(&quot;Введите предложение: &quot;)
+words = text.split()
+print(&quot;Слов:&quot;, len(words))</code></pre>
+<p>Результат для <code>Я учусь в восьмом классе</code>: <code>Слов: 5</code>. Метод <code>split()</code> без аргументов сам отбрасывает лишние пробелы.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Замените в фразе все пробелы на знак подчёркивания.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>s = input(&quot;Введите фразу: &quot;)
+print(s.replace(&quot; &quot;, &quot;_&quot;))</code></pre>
+<p>Результат для <code>урок информатики</code>: <code>урок_информатики</code>. Метод <code>replace</code> заменяет все вхождения, а не только первое.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Посчитайте, сколько цифр встречается в строке (например, в адресе «дом 12, квартира 5»).</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>s = input(&quot;Введите строку: &quot;)
+count = 0
+for ch in s:
+    if ch in &quot;0123456789&quot;:
+        count += 1
+print(&quot;Цифр:&quot;, count)</code></pre>
+<p>Результат для <code>дом 12, квартира 5</code>: <code>Цифр: 3</code>. Проверка <code>ch in "0123456789"</code> истинна только для символов-цифр.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Что выведет программа?</p>
+<pre><code>s = &quot;Python&quot;
+print(&quot;th&quot; in s)
+print(s.upper())
+print(s.replace(&quot;P&quot;, &quot;J&quot;))
+print(len(s.split(&quot;t&quot;)))</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вывод:</p>
+<pre><code>True
+PYTHON
+Jython
+2</code></pre>
+<p>Разбор: подстрока <code>th</code> входит в <code>Python</code> — <code>True</code>. <code>upper()</code> поднимает регистр всех букв. <code>replace("P", "J")</code> меняет первую букву на <code>J</code>. <code>split("t")</code> делит строку на две части — <code>Py</code> и <code>hon</code>, поэтому длина списка равна 2.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если срез даёт не то, что вы ждёте, выпишите индексы символов на бумаге: <code>s[2:5]</code> — это три символа с номерами 2, 3 и 4, пятый уже не входит. И помните, что методы строк возвращают новую строку, поэтому без присваивания <code>s = s.strip()</code> результат пропадёт.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../14-loops/theory.html"><span class="dir">Предыдущая тема</span>Циклы в Python</a><a class="next" href="../16-lists/theory.html"><span class="dir">Следующая тема</span>Списки</a></nav>
+</div>
+</body>
+</html>

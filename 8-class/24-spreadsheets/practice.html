@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Электронные таблицы — 8 класс · Информатика</title>
+<meta name="description" content="Ячейки, адреса, формулы, относительные и абсолютные ссылки, диаграммы.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Электронные таблицы</h1>
+<p class="subtitle">§ 6.2 · 8 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на копирование формул следите за знаками <code>$</code>: они показывают, какая часть ссылки останется на месте. Ответы открывайте после того, как записали свой вариант.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>В ячейках A1 = 12, B1 = 5. Что покажет ячейка C1, если в неё записать формулу <code>=A1+B1</code>, а затем заменить её на <code>=A1-B1</code>?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>=A1+B1</code> даёт 12 + 5 = <b>17</b>. После замены на <code>=A1-B1</code> получится 12 − 5 = <b>7</b>. Формула пересчитывается сразу после ввода.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>В ячейках B2:B6 записаны числа 4, 5, 3, 5, 4. Какое значение даст формула <code>=СУММ(B2:B6)</code>?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>4 + 5 + 3 + 5 + 4 = <b>21</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Для тех же чисел B2:B6 найдите результат формулы <code>=СРЗНАЧ(B2:B6)</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Сумма равна 21, чисел — 5, поэтому 21 ÷ 5 = <b>4,2</b>. Среднее арифметическое не обязано быть целым числом.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Формула <code>=A2+$B$1</code> записана в ячейке C2. Как она будет выглядеть после копирования в ячейку C3?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><b><code>=A3+$B$1</code></b>. Относительная ссылка A2 сдвинулась на строку вниз и стала A3, а абсолютная <code>$B$1</code> осталась без изменений.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Формула <code>=A1+B1</code> стоит в ячейке C1. Что получится, если скопировать её в ячейку D1?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><b><code>=B1+C1</code></b>. При копировании на один столбец вправо обе относительные ссылки сдвигаются на столбец: A1 → B1, B1 → C1.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>В B2 записано 15, в B7 записано 60. Что вычислит формула <code>=B2/$B$7</code>, и как показать результат в процентах?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>15 ÷ 60 = <b>0,25</b>. Чтобы увидеть 25 %, нужно нажать кнопку «Процентный формат» на панели инструментов — само значение при этом не меняется, меняется только его отображение.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>В A1 записано число 10, в B1 — слово «десять». Какую ошибку покажет формула <code>=A1+B1</code> и почему?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Появится ошибка <b>#ЗНАЧ!</b>: электронная таблица не умеет складывать число со словом. Нужно исправить содержимое B1 на число или изменить формулу так, чтобы она не использовала текст.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Сколько ячеек входит в диапазон C3:E7?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Столбцы C, D, E — 3 столбца; строки с 3 по 7 — 5 строк. Всего 3 × 5 = <b>15 ячеек</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>Какие типы диаграмм вы выберете: а) сравнить число книг, прочитанных пятью учениками; б) показать, какую долю от всех книг составляют учебники; в) показать, как менялась температура воздуха в течение недели?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>а) <b>столбчатая</b> — сравнивает значения между собой; б) <b>круговая</b> — показывает доли целого; в) <b>график</b> — показывает изменение во времени.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Проверяйте формулу до копирования: решите, какие ссылки должны «ехать» вместе с формулой, а какие — оставаться на месте. Если ссылка нужна всегда одна и та же (курс, ставка, итог), ставьте <code>$</code> перед буквой и перед числом: <code>$B$1</code>. После копирования выделите новую ячейку и посмотрите на строку формул.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../23-databases-intro/theory.html"><span class="dir">Предыдущая тема</span>Базы данных</a></nav>
+</div>
+</body>
+</html>

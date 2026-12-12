@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Списки — 8 класс · Информатика</title>
+<meta name="description" content="Создание и изменение списков, методы, срезы, сортировка, типовые алгоритмы обработки.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Списки</h1>
+<p class="subtitle">§ 3.8 · 8 класс · базовый уровень</p>
+<div class="theory-block">
+<h2>📖 Что такое список</h2>
+<p><b>Список</b> — это упорядоченный набор элементов в квадратных скобках: <code>marks = [5, 4, 4, 3, 5]</code>. Элементы могут повторяться, порядок важен, а хранить можно числа, строки и даже другие списки. Пустой список записывают как <code>[]</code>.</p>
+<p>Список, как и строка, — последовательность, поэтому у него есть индексы, срезы и функция <code>len</code>.</p>
+</div>
+<div class="theory-block">
+<h2>🔢 Индексы и срезы</h2>
+<p>Нумерация начинается с нуля. Для <code>marks = [5, 4, 4, 3, 5]</code>:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Выражение</th><th>Результат</th></tr></thead>
+<tbody>
+<tr><td><code>marks[0]</code></td><td><code>5</code></td></tr>
+<tr><td><code>marks[-1]</code></td><td><code>5</code></td></tr>
+<tr><td><code>marks[1:3]</code></td><td><code>[4, 4]</code></td></tr>
+<tr><td><code>marks[:2]</code></td><td><code>[5, 4]</code></td></tr>
+<tr><td><code>marks[::-1]</code></td><td><code>[5, 3, 4, 4, 5]</code></td></tr>
+</tbody></table></div>
+<p>Срез создаёт <b>новый список</b>, поэтому изменения в нём не затрагивают исходный.</p>
+</div>
+<div class="theory-block">
+<h2>🛠️ Изменение списка: append и sort</h2>
+<p>В отличие от строки, список можно менять: методы работают прямо с ним.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Метод</th><th>Что делает</th></tr></thead>
+<tbody>
+<tr><td><code>append(x)</code></td><td>добавляет x в конец</td></tr>
+<tr><td><code>insert(i, x)</code></td><td>вставляет x на позицию i</td></tr>
+<tr><td><code>remove(x)</code></td><td>удаляет первое вхождение x</td></tr>
+<tr><td><code>pop()</code></td><td>удаляет и возвращает последний элемент</td></tr>
+<tr><td><code>sort()</code></td><td>сортирует по возрастанию</td></tr>
+<tr><td><code>sort(reverse=True)</code></td><td>сортирует по убыванию</td></tr>
+<tr><td><code>reverse()</code></td><td>меняет порядок на обратный</td></tr>
+</tbody></table></div>
+</div>
+<div class="theory-block">
+<h2>📊 Функции sum, min, max и len</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Функция</th><th>Результат для [5, 4, 4, 3, 5]</th></tr></thead>
+<tbody>
+<tr><td><code>len(marks)</code></td><td><code>5</code></td></tr>
+<tr><td><code>sum(marks)</code></td><td><code>21</code></td></tr>
+<tr><td><code>min(marks)</code></td><td><code>3</code></td></tr>
+<tr><td><code>max(marks)</code></td><td><code>5</code></td></tr>
+<tr><td><code>sorted(marks)</code></td><td>новый список <code>[3, 4, 4, 5, 5]</code></td></tr>
+</tbody></table></div>
+<p>Разница: <code>sorted()</code> возвращает новый список, а <code>sort()</code> сортирует старый на месте.</p>
+</div>
+<div class="theory-block">
+<h2>🔁 Перебор элементов</h2>
+<pre><code>numbers = [4, 7, 1, 9]
+for x in numbers:
+    print(x)</code></pre>
+<p>Если нужны и номера элементов, перебирают индексы: <code>for i in range(len(numbers))</code>.</p>
+<div class="example">
+<div class="example-title">Пример 1: отбор и сортировка</div>
+<pre><code>numbers = [3, 8, 1, 9, 4, 7]
+big = []
+for x in numbers:
+    if x &gt; 4:
+        big.append(x)
+big.sort()
+print(big)</code></pre>
+<p>Вывод: <code>[7, 8, 9]</code>. Сначала в пустой список собираются подходящие элементы, затем <code>sort()</code> расставляет их по возрастанию.</p>
+</div>
+<div class="example">
+<div class="example-title">Пример 2: сумма и среднее</div>
+<pre><code>marks = [5, 4, 4, 3, 5]
+print(&quot;Сумма:&quot;, sum(marks))
+print(&quot;Среднее:&quot;, sum(marks) / len(marks))</code></pre>
+<p>Вывод: <code>Сумма: 21</code> и <code>Среднее: 4.2</code>.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>⚠️ Типичные ошибки</h2>
+<div class="warning">
+<ul>
+<li><code>marks = marks.sort()</code> — ошибка: <code>sort()</code> возвращает <code>None</code>. Вызывайте <code>marks.sort()</code> отдельной строкой.</li>
+<li>Номер последнего элемента — <code>len(marks) - 1</code>, иначе появится <code>IndexError</code>.</li>
+<li><code>append</code> добавляет ровно один элемент; чтобы добавить несколько, нужен цикл.</li>
+<li><code>sum</code>, <code>min</code> и <code>max</code> работают только со сравнимыми однотипными элементами.</li>
+</ul>
+</div>
+</div>
+<div class="theory-block">
+<h2>✅ Что нужно запомнить</h2>
+<ul>
+<li>Список — упорядоченный набор элементов в квадратных скобках.</li>
+<li>Нумерация начинается с нуля, а срез создаёт новый список.</li>
+<li><code>append</code> добавляет элемент в конец, <code>sort</code> сортирует по возрастанию.</li>
+<li><code>sum</code>, <code>min</code>, <code>max</code> и <code>len</code> дают сумму, минимум, максимум и длину.</li>
+<li>Для перебора используют <code>for x in numbers</code> или индексы.</li>
+</ul>
+</div>
+<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>
+
+</div>
+</body>
+</html>

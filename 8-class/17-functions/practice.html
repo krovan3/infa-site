@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Функции — 8 класс · Информатика</title>
+<meta name="description" content="Определение и вызов, аргументы и параметры, return, локальные переменные, рекурсия.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Функции</h1>
+<p class="subtitle">§ 3.9 · 8 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Сначала решите, что функция должна делать: печатать результат или возвращать его. От этого зависит, нужен ли <code>return</code>.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Опишите функцию <code>hello()</code>, которая печатает приветствие, и вызовите её три раза.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def hello():
+    print(&quot;Привет!&quot;)
+
+hello()
+hello()
+hello()</code></pre>
+<p>Результат: слово <code>Привет!</code> выведено три раза. Функция описана один раз, а вызвана трижды — в этом и смысл функций.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Напишите функцию <code>max2(a, b)</code>, которая возвращает большее из двух чисел.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def max2(a, b):
+    if a &gt; b:
+        return a
+    return b
+
+print(max2(7, 3))
+print(max2(2, 9))</code></pre>
+<p>Результат: <code>7</code> и <code>9</code>. Если первое условие ложно, выполняется второй <code>return</code> — он и возвращает <code>b</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Напишите функцию, которая возвращает площадь прямоугольника по двум сторонам.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def area(width, height):
+    return width * height
+
+print(&quot;Площадь:&quot;, area(5, 4))</code></pre>
+<p>Результат: <code>Площадь: 20</code>. Функция ничего не печатает сама — она возвращает число, а печатает его уже основная программа.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Что выведет программа? Объясните, почему значение <code>a</code> не изменилось.</p>
+<pre><code>def f(x):
+    x = x + 1
+    return x * 2
+
+a = 3
+print(f(a))
+print(a)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вывод:</p>
+<pre><code>8
+3</code></pre>
+<p>Разбор: при вызове <code>f(a)</code> в параметр <code>x</code> попадает <b>копия</b> значения 3. Внутри функции <code>x</code> становится равным 4, и возвращается 8. Переменная <code>a</code> при этом не менялась, поэтому второй <code>print</code> выводит 3.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Напишите функцию <code>is_even(n)</code>, которая возвращает <code>True</code>, если число чётное, и <code>False</code> в противном случае.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def is_even(n):
+    return n % 2 == 0
+
+print(is_even(10))
+print(is_even(7))</code></pre>
+<p>Результат: <code>True</code> и <code>False</code>. Сравнение само даёт логическое значение, поэтому <code>return n % 2 == 0</code> короче, чем запись с <code>if</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Напишите функцию <code>average(a, b, c)</code>, которая возвращает среднее арифметическое трёх чисел.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def average(a, b, c):
+    return (a + b + c) / 3
+
+print(average(4, 5, 6))</code></pre>
+<p>Результат: <code>5.0</code>. Скобки в числителе обязательны: без них сначала выполнилось бы деление <code>c / 3</code>, и результат был бы другим.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Напишите рекурсивную функцию <code>factorial(n)</code> и найдите факториал числа 6.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def factorial(n):
+    if n == 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(6))</code></pre>
+<p>Результат: <code>720</code>. Базовый случай — <code>n == 1</code>; при <code>n = 6</code> получаем 6 × 5 × 4 × 3 × 2 × 1 = 720.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Что выведет программа?</p>
+<pre><code>def show(x):
+    print(&quot;Значение:&quot;, x)
+
+result = show(7)
+print(result)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вывод:</p>
+<pre><code>Значение: 7
+None</code></pre>
+<p>Разбор: функция <code>show</code> печатает число, но ничего не возвращает. Поэтому <code>result</code> получает <code>None</code>, и второй <code>print</code> выводит именно его. Если бы в функции стояло <code>return x</code>, вывод был бы другим.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если функция должна «дать» результат для дальнейших вычислений — нужен <code>return</code>. Если она только показывает что-то на экране — достаточно <code>print</code>. Смешивать их в одной функции неудобно: результат такой функции нельзя сохранить в переменную.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../16-lists/theory.html"><span class="dir">Предыдущая тема</span>Списки</a><a class="next" href="../18-graphics/theory.html"><span class="dir">Следующая тема</span>Графика в Python</a></nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Шифрование и защита данных — 8 класс · Информатика</title>
+<meta name="description" content="Шифры замены и перестановки, ключ, расшифровка, хеширование, HTTPS.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Шифрование и защита данных</h1>
+<p class="subtitle">§ 4.2 · 8 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Во всех задачах на шифр Цезаря используется русский алфавит из 33 букв: А Б В Г Д Е Ё Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я. После Я счёт продолжается с А.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Зашифруйте слово <b>БИТ</b> шифром Цезаря со сдвигом +3.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Б (2-я буква) + 3 = Д, И (10-я) + 3 = Л, Т (20-я) + 3 = Х.</p>
+<p>Ответ: <b>ДЛХ</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Расшифруйте слово <b>НСЖ</b>, если использовался сдвиг +3.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Двигаемся назад на 3 буквы: Н → К, С → О, Ж → Д.</p>
+<p>Ответ: <b>КОД</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Расшифруйте слово <b>ЫНСОГ</b>, если при шифровании использовался сдвиг +3.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Двигаемся назад на 3 буквы: Ы → Ш, Н → К, С → О, О → Л, Г → А.</p>
+<p>Ответ: <b>ШКОЛА</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Зашифруйте слово <b>ДОМ</b> шифром Цезаря со сдвигом +5.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Д (5-я) + 5 = И (10-я), О (16-я) + 5 = У (21-я), М (14-я) + 5 = Т (19-я).</p>
+<p>Ответ: <b>ИУТ</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>При шифровании слова <b>АБВ</b> получилось <b>ВГД</b>. Определите ключ — величину сдвига.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>А → В: сдвиг на 2 позиции. Проверяем: Б + 2 = Г, В + 2 = Д — совпадает.</p>
+<p>Ответ: ключ <b>+2</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>В латинском алфавите есть шифр ROT13: каждая буква сдвигается на 13 позиций. Зашифруйте слово <b>PYTHON</b> и объясните, почему для расшифровки не нужен отдельный ключ.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>P → C, Y → L, T → G, H → U, O → B, N → A.</p>
+<p>Ответ: <b>CLGUBA</b>. В латинском алфавите 26 букв, поэтому сдвиг на 13 — это половина алфавита: применив ROT13 второй раз, мы вернёмся к исходному слову. Шифрование и расшифровка выполняются одним и тем же действием.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Слово <b>ИНФОРМАТИКА</b> зашифровали перестановкой: разбили на пары и поменяли буквы в каждой паре местами. Запишите шифртекст и объясните, как его расшифровать.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Пары: ИН | ФО | РМ | АТ | ИК | А. После обмена букв в парах: НИ | ОФ | МР | ТА | КИ | А.</p>
+<p>Ответ: <b>НИОФМРТАКИА</b>. Для расшифровки нужно снова разбить текст на пары и поменять буквы местами — перестановка отменяет сама себя.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Учитель говорит: «Сайт хранит хеши паролей, значит, он может восстановить мой пароль и прислать его мне». Прав ли он? Объясните.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Нет, не прав. Хеш-функция необратима: по хешу нельзя вычислить исходный пароль. Сайт может только проверить введённый пароль, сравнив его хеш с сохранённым. Поэтому забытый пароль не присылают, а предлагают задать новый.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>При сдвиге буквы удобно нумеровать: А = 1, Б = 2, …, Я = 33. Прибавили ключ — получили номер новой буквы; если номер больше 33, вычтите 33. При расшифровке ключ вычитают, а если получается число меньше 1, прибавляют 33.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../19-info-security/theory.html"><span class="dir">Предыдущая тема</span>Информационная безопасность</a><a class="next" href="../21-file-systems/theory.html"><span class="dir">Следующая тема</span>Файловые системы</a></nav>
+</div>
+</body>
+</html>

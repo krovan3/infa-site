@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр печати — Информатика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+  <a href="../index.html" class="back">← На главную</a>
+  <h1>⌨️ Тренажёр печати</h1>
+  <p class="subtitle">Следи за подсветкой клавиш и не смотри на клавиатуру</p>
+
+  <div class="trainer-panel">
+    <div class="field">
+      <div class="seg" id="langToggle">
+        <button type="button" class="seg-btn is-active" data-lang="ru">Русский</button>
+        <button type="button" class="seg-btn" data-lang="en">English</button>
+      </div>
+      <select id="difficulty" aria-label="Сложность">
+        <option value="easy">Лёгкий (буквы)</option>
+        <option value="medium">Средний (слова)</option>
+        <option value="hard" selected>Сложный (текст)</option>
+      </select>
+      <button type="button" class="btn btn-ghost" id="restartBtn">⟳ Заново</button>
+    </div>
+
+    <div class="trainer-stats">
+      <div class="stat"><span class="label">Слов/мин</span><span class="value" id="wpm">0</span></div>
+      <div class="stat"><span class="label">Точность</span><span class="value" id="accuracy">100%</span></div>
+      <div class="stat"><span class="label">Ошибок</span><span class="value" id="errors">0</span></div>
+      <div class="stat"><span class="label">Прогресс</span><span class="value" id="progress">0%</span></div>
+    </div>
+
+    <div class="typing-source" id="textDisplay" aria-live="polite"></div>
+
+    <div class="result" id="result" hidden>
+      <p style="margin:0 0 8px;font-weight:700;font-size:17px">🎉 Готово!</p>
+      <p style="margin:0 0 6px">Скорость: <b id="resWpm">0</b> слов/мин</p>
+      <p style="margin:0 0 6px">Точность: <b id="resAcc">0%</b></p>
+      <p style="margin:0 0 10px">Ошибок: <b id="resErr">0</b></p>
+      <p style="margin:0;font-size:13px">Нажмите <kbd>Enter</kbd> или кнопку ниже</p>
+      <button type="button" class="btn btn-primary" id="againBtn" style="margin-top:10px">Ещё раз</button>
+    </div>
+
+    <div class="keyboard" id="keyboard"></div>
+    <p class="subtitle" style="margin:12px 0 0;font-size:13px">
+      Совет: держите пальцы на «домашней» позиции — ФЫВА и ОЛДЖ.
+    </p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TEXTS = {
+    ru: {
+      easy: [
+        'фыва олдж', 'прол джэ', 'йцукен гшщзх', 'ячсмит ьбю',
+        'фывапролджэ', 'аовыдлфж', 'митьбю'
+      ],
+      medium: [
+        'информатика это наука о данных',
+        'компьютер и программы для работы',
+        'алгоритм и данные связаны между собой',
+        'файл и папка на жёстком диске',
+        'клавиатура и мышь устройства ввода',
+        'система счисления двоичная и десятичная',
+        'программа состоит из команд',
+        'текстовый документ создают в редакторе'
+      ],
+      hard: [
+        'Информатика изучает способы хранения и обработки информации.',
+        'Алгоритм — это последовательность действий для решения задачи.',
+        'Компьютер состоит из процессора, памяти и устройств ввода-вывода.',
+        'Двоичный код использует только две цифры: 0 и 1.',
+        'Операционная система управляет ресурсами компьютера.',
+        'Бит — минимальная единица информации, равная 0 или 1.',
+        'В одном байте содержится 8 бит.',
+        'Килобайт равен 1024 байтам, а не 1000, как иногда думают.',
+        'Процессор выполняет команды программы одну за другой.',
+        'Оперативная память хранит данные во время работы компьютера.',
+        'Жёсткий диск хранит данные даже после выключения питания.',
+        'Файл — это поименованная область на носителе информации.',
+        'Папка нужна для группировки файлов по смыслу.',
+        'Расширение файла указывает на его тип и программу для открытия.',
+        'Клавиатура и мышь — устройства ввода информации.',
+        'Монитор и принтер — устройства вывода информации.',
+        'Сканер переводит бумажный документ в цифровой вид.',
+        'Программное обеспечение делится на системное и прикладное.',
+        'Драйвер — программа для управления устройством.',
+        'Браузер открывает веб-страницы в интернете.',
+        'База данных хранит структурированную информацию.',
+        'Запись в базе данных — это одна строка таблицы.',
+        'Ключ однозначно определяет запись в таблице.',
+        'Сортировка упорядочивает записи по выбранному полю.',
+        'В двоичной системе используются только цифры 0 и 1.',
+        'Число 255 в шестнадцатеричной системе равно FF.',
+        'Исполнитель алгоритма выполняет команды точно и формально.',
+        'Ветвление выбирает путь в зависимости от условия.',
+        'Цикл повторяет команды, пока условие истинно.',
+        'Логическая операция И истинна, когда истинны оба операнда.',
+        'Импликация ложна только в случае «истина влечёт ложь».',
+        'Интернет — глобальная сеть связанных компьютеров.',
+        'IP-адрес однозначно определяет устройство в сети.',
+        'Домен — это имя сайта, понятное человеку.',
+        'Протокол HTTPS защищает данные пользователя.',
+        'Комбинация Ctrl+S сохраняет файл.',
+        'Комбинация Ctrl+Z отменяет последнее действие.',
+        'Каждые тридцать минут нужно делать перерыв для глаз.',
+        'Монитор ставят на расстоянии пятидесяти сантиметров.',
+        'Резервное копирование защищает данные от потери.',
+        'Шифрование защищает данные от посторонних.',
+        'Кодировка Unicode поддерживает почти все языки мира.',
+        'Формат PNG сжимает изображение без потерь.',
+        'Мощность алфавита — это число символов в нём.',
+        'Скорость передачи измеряется в битах в секунду.'
+      ]
+    },
+    en: {
+      easy: [
+        'asdf jkl', 'qwer uiop', 'zxcv bnm', 'ghjk l',
+        'asdfgh jkl', 'qwerty uiop'
+      ],
+      medium: [
+        'computer science and data',
+        'algorithm and program code',
+        'keyboard mouse and monitor',
+        'file and folder on disk',
+        'programming language syntax',
+        'binary system uses 0 and 1'
+      ],
+      hard: [
+        'Computer science studies computation, information and automation.',
+        'An algorithm is a finite sequence of steps that solves a problem.',
+        'A computer consists of a CPU, memory and input output devices.',
+        'Binary code uses only two digits: 0 and 1.',
+        'The number 255 in decimal equals FF in hexadecimal.',
+        'A program is a set of instructions written in a programming language.',
+        'Data transfer speed is measured in bits per second.',
+        'An operating system manages hardware and runs applications.',
+        'The logical AND operation is true only when both operands are true.',
+        'A bit is the smallest unit of information, equal to 0 or 1.',
+        'One byte contains 8 bits.',
+        'The processor executes program commands one after another.',
+        'RAM stores data while the computer is running.',
+        'A hard disk stores data even after power off.',
+        'A file is a named area on a storage medium.',
+        'A folder is used to group files by meaning.',
+        'A file extension indicates its type and the program to open it.',
+        'Keyboard and mouse are input devices.',
+        'Monitor and printer are output devices.',
+        'A scanner converts a paper document into digital form.',
+        'Software is divided into system and application software.',
+        'A driver is a program for controlling a device.',
+        'A browser opens web pages on the internet.',
+        'A database stores structured information.',
+        'A record in a database is one row of a table.',
+        'A key uniquely identifies a record in a table.',
+        'Sorting orders records by a selected field.',
+        'The binary system uses only digits 0 and 1.',
+        'An executor of an algorithm runs commands precisely.',
+        'A branch chooses a path depending on a condition.',
+        'A loop repeats commands while the condition is true.',
+        'The internet is a global network of connected computers.',
+        'An IP address uniquely identifies a device in a network.',
+        'The HTTPS protocol protects user data.',
+        'The Ctrl+S combination saves a file.',
+        'The Ctrl+Z combination undoes the last action.',
+        'Every thirty minutes you need a break for the eyes.',
+        'Encryption protects data from outsiders.',
+        'Unicode encoding supports almost all languages of the world.',
+        'Transfer speed is measured in bits per second.'
+      ]
+    }
+  };
+
+  var LAYOUTS = {
+    ru: [
+      ['й', 'ц', 'у', 'к', 'е', 'н', 'г', 'ш', 'щ', 'з', 'х', 'ъ'],
+      ['ф', 'ы', 'в', 'а', 'п', 'р', 'о', 'л', 'д', 'ж', 'э'],
+      ['я', 'ч', 'с', 'м', 'и', 'т', 'ь', 'б', 'ю', '.'],
+      [' ']
+    ],
+    en: [
+      ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+      ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
+      ['z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.'],
+      [' ']
+    ]
+  };
+
+  var lang = 'ru';
+  var difficulty = 'hard';
+  var text = '';
+  var chars = [];
+  var index = 0;
+  var errors = 0;
+  var typed = 0;
+  var correct = 0;
+  var startedAt = null;
+  var timer = null;
+  var finished = false;
+
+  var textDisplay = document.getElementById('textDisplay');
+  var keyboard = document.getElementById('keyboard');
+  var wpmEl = document.getElementById('wpm');
+  var accuracyEl = document.getElementById('accuracy');
+  var errorsEl = document.getElementById('errors');
+  var progressEl = document.getElementById('progress');
+  var resultEl = document.getElementById('result');
+
+  function init() {
+    var pool = TEXTS[lang][difficulty];
+    text = pool[Math.floor(Math.random() * pool.length)];
+
+    index = 0;
+    errors = 0;
+    typed = 0;
+    correct = 0;
+    startedAt = null;
+    finished = false;
+    if (timer) { clearInterval(timer); timer = null; }
+
+    textDisplay.innerHTML = '';
+    chars = text.split('').map(function (ch, i) {
+      var span = document.createElement('span');
+      span.textContent = ch === ' ' ? '\u00a0' : ch;
+      if (i === 0) span.className = 'cur';
+      textDisplay.appendChild(span);
+      return span;
+    });
+
+    buildKeyboard();
+    resultEl.hidden = true;
+    updateStats();
+  }
+
+  function buildKeyboard() {
+    keyboard.innerHTML = '';
+    LAYOUTS[lang].forEach(function (row) {
+      var rowEl = document.createElement('div');
+      rowEl.className = 'kb-row';
+      row.forEach(function (key) {
+        var keyEl = document.createElement('div');
+        keyEl.className = 'kb-key' + (key === ' ' ? ' is-space' : '');
+        keyEl.setAttribute('data-key', key);
+        keyEl.textContent = key === ' ' ? 'ПРОБЕЛ' : key.toUpperCase();
+        rowEl.appendChild(keyEl);
+      });
+      keyboard.appendChild(rowEl);
+    });
+  }
+
+  function flashKey(key, isError) {
+    if (!key) return;
+    var el = keyboard.querySelector('.kb-key[data-key="' + key.replace(/"/g, '\\"') + '"]');
+    if (!el) return;
+    el.classList.add(isError ? 'is-wrong' : 'is-hit');
+    setTimeout(function () { el.classList.remove('is-hit', 'is-wrong'); }, 140);
+  }
+
+  function updateStats() {
+    var progress = chars.length ? Math.round((index / chars.length) * 100) : 0;
+    progressEl.textContent = progress + '%';
+    errorsEl.textContent = String(errors);
+
+    var accuracy = typed ? Math.round((correct / typed) * 100) : 100;
+    accuracyEl.textContent = accuracy + '%';
+
+    if (startedAt) {
+      var minutes = (Date.now() - startedAt) / 60000;
+      wpmEl.textContent = String(minutes > 0 ? Math.round((correct / 5) / minutes) : 0);
+    }
+  }
+
+  function handleKey(e) {
+    if (finished) {
+      if (e.key === 'Enter') { e.preventDefault(); init(); }
+      return;
+    }
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.key === 'Shift' || e.key === 'CapsLock' || e.key === 'Tab' || e.key === 'Escape') return;
+    if (e.key.length > 1 && e.key !== ' ') return;
+
+    e.preventDefault();
+
+    if (!startedAt) {
+      startedAt = Date.now();
+      timer = setInterval(updateStats, 500);
+    }
+
+    var expected = text[index];
+    var pressed = e.key;
+    var match = pressed.toLowerCase() === expected.toLowerCase();
+
+    if (match) {
+      chars[index].classList.remove('cur');
+      chars[index].className = 'ok';
+      index += 1;
+      correct += 1;
+      typed += 1;
+      if (index < chars.length) chars[index].className = 'cur';
+      flashKey(expected, false);
+      if (index >= chars.length) finish();
+    } else {
+      errors += 1;
+      typed += 1;
+      chars[index].classList.add('bad');
+      flashKey(pressed.toLowerCase(), true);
+      setTimeout(function () {
+        if (index < chars.length) chars[index].classList.remove('bad');
+      }, 300);
+    }
+
+    updateStats();
+  }
+
+  function finish() {
+    finished = true;
+    if (timer) { clearInterval(timer); timer = null; }
+    var minutes = (Date.now() - startedAt) / 60000;
+    var wpm = minutes > 0 ? Math.round((correct / 5) / minutes) : 0;
+    var accuracy = typed ? Math.round((correct / typed) * 100) : 100;
+
+    document.getElementById('resWpm').textContent = String(wpm);
+    document.getElementById('resAcc').textContent = accuracy + '%';
+    document.getElementById('resErr').textContent = String(errors);
+    resultEl.hidden = false;
+    resultEl.className = 'result ok';
+    resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  document.addEventListener('keydown', handleKey);
+
+  document.getElementById('langToggle').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!btn) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.seg-btn'), function (b) {
+      b.classList.remove('is-active');
+    });
+    btn.classList.add('is-active');
+    lang = btn.getAttribute('data-lang');
+    init();
+  });
+
+  document.getElementById('difficulty').addEventListener('change', function (e) {
+    difficulty = e.target.value;
+    init();
+  });
+
+  document.getElementById('restartBtn').addEventListener('click', init);
+  document.getElementById('againBtn').addEventListener('click', init);
+
+  init();
+})();
+</script>
+</body>
+</html>

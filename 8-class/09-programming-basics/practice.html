@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Основы программирования — 8 класс · Информатика</title>
+<meta name="description" content="Языки программирования, этапы решения задачи на компьютере, среда разработки.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Основы программирования</h1>
+<p class="subtitle">§ 3.1 · 8 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Эти задания проверяют, понимаете ли вы разницу между алгоритмом и программой, умеете ли находить ошибки и запускать код в голове. Ответы открывайте после того, как запишете своё решение.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Расставьте этапы решения задачи на компьютере в правильном порядке: «программа», «постановка задачи», «отладка и тестирование», «формализация», «алгоритм».</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Правильный порядок:</p>
+<ol>
+<li>Постановка задачи.</li>
+<li>Формализация.</li>
+<li>Алгоритм.</li>
+<li>Программа.</li>
+<li>Отладка и тестирование.</li>
+</ol>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Чем отличается компилятор от интерпретатора? К какому типу относится Python?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><b>Компилятор</b> переводит всю программу целиком и создаёт исполняемый файл. <b>Интерпретатор</b> переводит и выполняет программу по частям, строка за строкой.</p>
+<p>Python — интерпретируемый язык: отдельный исполняемый файл не создаётся.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Что выведет программа?</p>
+<pre><code>print(&quot;Привет&quot;)
+print(2 * 3)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Каждый вызов <code>print</code> выводит свою строку:</p>
+<pre><code>Привет
+6</code></pre>
+<p>Обратите внимание: <code>"Привет"</code> — строка, а <code>2 * 3</code> — выражение, поэтому сначала вычисляется 6.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Найдите ошибку в программе и объясните, к какому виду она относится.</p>
+<pre><code>prnt(&quot;Сумма&quot;)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>В имени функции опечатка: <code>prnt</code> вместо <code>print</code>. Python сообщит об ошибке <code>NameError: name 'prnt' is not defined</code> и не выполнит строку.</p>
+<p>Формально это ошибка времени выполнения: программа запустилась, но на этой строке прервалась.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Найдите ошибку в программе:</p>
+<pre><code>print(&quot;Сумма: &quot;, 5 + 7</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Не закрыта скобка после <code>7</code>. Это <b>синтаксическая ошибка</b> (<code>SyntaxError</code>): программа не запустится вообще.</p>
+<p>Правильно: <code>print("Сумма: ", 5 + 7)</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Напишите программу, которая спрашивает длину и ширину прямоугольника и выводит его площадь.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = int(input(&quot;Длина: &quot;))
+b = int(input(&quot;Ширина: &quot;))
+print(&quot;Площадь:&quot;, a * b)</code></pre>
+<p>Проверка: при a = 3 и b = 4 программа выведет <code>Площадь: 12</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Что выведет программа?</p>
+<pre><code>print(&quot;a&quot;, &quot;b&quot;, sep=&quot;-&quot;)
+print(&quot;Итого&quot;)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Параметр <code>sep="-"</code> задаёт разделитель между аргументами, поэтому первая строка будет <code>a-b</code>, а вторая — <code>Итого</code>.</p>
+<p>Итог:</p>
+<pre><code>a-b
+Итого</code></pre>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Программа должна складывать два числа, но в ней перепутали знак: вместо <code>a + b</code> написали <code>a - b</code>. К какому виду относится эта ошибка и как её обнаружить? Приведите пример данных, на которых ошибка проявится.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Это <b>логическая ошибка</b>: программа запускается без сообщений и выдаёт результат — просто неверный.</p>
+<p>Обнаружить её можно только тестированием. Например, при a = 5 и b = 3 правильный ответ 8, а программа выдаст 2 — расхождение сразу видно.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если программа не запускается — ищите синтаксическую ошибку (скобки, кавычки, двоеточие). Если запускается и падает — смотрите последнюю строку сообщения об ошибке и номер строки. Если работает, но ответ неверный — проверяйте формулу и данные, это логическая ошибка.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../08-algorithm-properties/theory.html"><span class="dir">Предыдущая тема</span>Свойства алгоритмов</a><a class="next" href="../10-python-syntax/theory.html"><span class="dir">Следующая тема</span>Синтаксис Python</a></nav>
+</div>
+</body>
+</html>

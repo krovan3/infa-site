@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Синтаксис Python — 8 класс · Информатика</title>
+<meta name="description" content="Структура программы, отступы, комментарии, ввод и вывод данных, ошибки.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Синтаксис Python</h1>
+<p class="subtitle">§ 3.2 · 8 класс · базовый уровень</p>
+<div class="theory-block">
+<h2>🐍 Как устроена программа на Python</h2>
+<p>Программа на Python — это последовательность <b>команд</b> (инструкций). Они выполняются сверху вниз, одна за другой:</p>
+<pre><code>print(&quot;Привет, мир!&quot;)
+print(&quot;Мы изучаем Python&quot;)</code></pre>
+<p>Каждая команда записывается с новой строки. Регистр букв важен: <code>Print</code> — уже другое слово, и Python его не узнает.</p>
+</div>
+<div class="theory-block">
+<h2>🖨️ Функция print</h2>
+<p><code>print</code> выводит на экран значения, указанные в скобках. Несколько значений перечисляют через запятую — они разделятся пробелом. Параметр <code>sep</code> меняет разделитель, <code>end</code> — то, что печатается в конце строки:</p>
+<pre><code>print(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;)          # a b c
+print(2 + 3)                  # 5
+print(&quot;a&quot;, &quot;b&quot;, sep=&quot;-&quot;)      # a-b
+print(&quot;Ответ: &quot;, end=&quot;&quot;)      # строка не закончена
+print(42)                     # Ответ: 42</code></pre>
+</div>
+<div class="theory-block">
+<h2>⌨️ Функция input</h2>
+<p><code>input()</code> читает строку, которую вводят с клавиатуры, и <b>всегда возвращает текст</b>, даже если набрали число. Текст в скобках — приглашение ко вводу:</p>
+<pre><code>name = input(&quot;Как вас зовут? &quot;)
+print(&quot;Здравствуйте,&quot;, name)</code></pre>
+</div>
+<div class="theory-block">
+<h2>📏 Отступы — часть синтаксиса</h2>
+<p>В Python отступы не украшение, а правило: они показывают, какие команды входят в блок. Стандарт — четыре пробела:</p>
+<pre><code>if 10 &gt; 5:
+    print(&quot;Десять больше пяти&quot;)</code></pre>
+<div class="warning">
+<p>Если отступ пропущен или сделан «на глаз», программа не запустится: появится сообщение <code>IndentationError: expected an indented block</code>. Внутри одного блока отступ должен быть одинаковым, а пробелы и табуляцию смешивать нельзя.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>💬 Комментарии</h2>
+<p>Комментарий начинается с <code>#</code> и продолжается до конца строки. Python его не выполняет — комментарии нужны людям:</p>
+<pre><code># объясняем, что делает код
+price = 100      # цена товара
+print(price)</code></pre>
+</div>
+<div class="theory-block">
+<h2>🧵 f-строки</h2>
+<p>f-строка — это строка с буквой <code>f</code> перед кавычками. В фигурных скобках указывают переменные и даже вычисления, и Python подставляет их значения:</p>
+<pre><code>name = &quot;Аня&quot;
+grade = 8
+print(f&quot;{name} учится в {grade} классе&quot;)</code></pre>
+<div class="example">
+<div class="example-title">Пример 1</div>
+<p>Что выведет программа?</p>
+<pre><code>print(&quot;2 + 2&quot;)
+print(2 + 2)</code></pre>
+<p>Первая команда выводит текст в кавычках — <code>2 + 2</code>. Вторая команда выводит результат вычисления — <code>4</code>.</p>
+<p>Ответ: сначала <code>2 + 2</code>, затем <code>4</code>.</p>
+</div>
+<div class="example">
+<div class="example-title">Пример 2</div>
+<p>Программа знакомства:</p>
+<pre><code>name = input(&quot;Ваше имя: &quot;)
+age = int(input(&quot;Ваш возраст: &quot;))
+print(f&quot;{name}, через год вам будет {age + 1}&quot;)</code></pre>
+<p>Если ввести «Коля» и 13, на экране появится <code>Коля, через год вам будет 14</code>. Внутри f-строки вычисляется сумма <code>age + 1</code>, поэтому возраст сразу увеличивается на единицу.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>✅ Что нужно запомнить</h2>
+<ul>
+<li>Команды выполняются сверху вниз, по одной строке.</li>
+<li><code>print()</code> выводит значения, <code>sep</code> и <code>end</code> управляют видом вывода.</li>
+<li><code>input()</code> возвращает строку, даже если введено число.</li>
+<li>Отступ в четыре пробела открывает блок кода, нарушение отступа даёт <code>IndentationError</code>.</li>
+<li>Комментарий начинается с <code>#</code> и не выполняется.</li>
+<li>В f-строке <code>f"..."</code> в фигурных скобках подставляются значения переменных.</li>
+</ul>
+</div>
+<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>
+
+</div>
+</body>
+</html>

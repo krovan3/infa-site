@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Строки — 8 класс · Информатика</title>
+<meta name="description" content="Индексы, срезы, длина, методы, перебор символов, обработка текста.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Строки</h1>
+<p class="subtitle">§ 3.7 · 8 класс · базовый уровень</p>
+<div class="theory-block">
+<h2>📖 Что такое строка</h2>
+<p><b>Строка</b> — это последовательность символов, записанная в кавычках. Подходят и одинарные <code>'...'</code>, и двойные <code>"..."</code>, главное — чтобы кавычки совпадали с двух сторон.</p>
+<pre><code>s = &quot;информатика&quot;
+empty = &quot;&quot;</code></pre>
+<p>Строки можно складывать, получая новую строку: <code>"Инфор" + "матика"</code> даёт <code>Информатика</code>. Но строки <b>неизменяемы</b>: заменить один символ командой <code>s[0] = "И"</code> нельзя, появится ошибка.</p>
+</div>
+<div class="theory-block">
+<h2>🔢 Индексы символов</h2>
+<p>У каждого символа есть <b>индекс</b> — номер, который начинается с нуля. Символ берут по индексу: <code>s[i]</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Индекс</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+<tbody>
+<tr><td>Символ</td><td><code>P</code></td><td><code>y</code></td><td><code>t</code></td><td><code>h</code></td><td><code>o</code></td><td><code>n</code></td></tr>
+<tr><td>Индекс с конца</td><td>-6</td><td>-5</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr>
+</tbody></table></div>
+<p>Последний символ строки — это <code>s[-1]</code> или <code>s[len(s) - 1]</code>. Если указать несуществующий номер, появится ошибка <code>IndexError</code>.</p>
+</div>
+<div class="theory-block">
+<h2>✂️ Срезы</h2>
+<p><b>Срез</b> вырезает часть строки. Запись <code>s[start:stop:step]</code> означает: от символа <code>start</code> до <code>stop</code>, но символ с номером <code>stop</code> в срез <b>не входит</b>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Срез для s = "Python"</th><th>Результат</th></tr></thead>
+<tbody>
+<tr><td><code>s[0:2]</code></td><td><code>Py</code></td></tr>
+<tr><td><code>s[2:]</code></td><td><code>thon</code></td></tr>
+<tr><td><code>s[:3]</code></td><td><code>Pyt</code></td></tr>
+<tr><td><code>s[-3:]</code></td><td><code>hon</code></td></tr>
+<tr><td><code>s[::2]</code></td><td><code>Pto</code></td></tr>
+<tr><td><code>s[::-1]</code></td><td><code>nohtyP</code></td></tr>
+</tbody></table></div>
+<p>Пропущенный параметр означает начало, конец или шаг 1. Срез <code>s[::-1]</code> переворачивает строку.</p>
+</div>
+<div class="theory-block">
+<h2>📏 Длина, проверка in и перебор</h2>
+<p>Функция <code>len</code> возвращает число символов: <code>len("информатика")</code> равно <code>11</code>. Операция <code>in</code> проверяет, входит ли подстрока: <code>"форма" in "информатика"</code> даёт <code>True</code>, а <code>"Информатика" in "информатика"</code> — <code>False</code>, потому что проверка <b>чувствительна к регистру</b>.</p>
+<p>Перебрать все символы можно циклом <code>for ch in s</code>, а если нужны номера — <code>for i in range(len(s))</code>.</p>
+<div class="example">
+<div class="example-title">Пример 1: считаем гласные</div>
+<pre><code>word = input(&quot;Введите слово: &quot;)
+count = 0
+for ch in word:
+    if ch in &quot;аеёиоуыэюя&quot;:
+        count += 1
+print(&quot;Гласных:&quot;, count)</code></pre>
+<p>Для слова <code>молоко</code> программа выведет <code>Гласных: 3</code>. Здесь <code>for</code> перебирает символы, а <code>in</code> проверяет каждый из них по «набору гласных».</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>🛠️ Методы строк</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Метод</th><th>Что делает</th><th>Пример</th><th>Результат</th></tr></thead>
+<tbody>
+<tr><td><code>upper()</code></td><td>верхний регистр</td><td><code>"Python".upper()</code></td><td><code>PYTHON</code></td></tr>
+<tr><td><code>lower()</code></td><td>нижний регистр</td><td><code>"Python".lower()</code></td><td><code>python</code></td></tr>
+<tr><td><code>strip()</code></td><td>убирает пробелы по краям</td><td><code>" hi ".strip()</code></td><td><code>hi</code></td></tr>
+<tr><td><code>split()</code></td><td>разбивает на части</td><td><code>"a b c".split()</code></td><td><code>["a", "b", "c"]</code></td></tr>
+<tr><td><code>replace(a, b)</code></td><td>заменяет a на b</td><td><code>"мама".replace("ма", "па")</code></td><td><code>папа</code></td></tr>
+</tbody></table></div>
+<p>Методы вызываются через точку и <b>не меняют</b> исходную строку, а возвращают новую. Поэтому результат нужно сохранить: <code>s = s.upper()</code>.</p>
+<div class="example">
+<div class="example-title">Пример 2: разбиваем текст на слова</div>
+<pre><code>text = &quot;  Python это язык программирования  &quot;
+words = text.split()
+print(len(words))
+print(words[0])</code></pre>
+<p><code>split()</code> без аргументов делит строку по любым пробелам и отбрасывает пустые куски. Вывод: <code>4</code> и <code>Python</code>.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>⚠️ Типичные ошибки</h2>
+<div class="warning">
+<ul>
+<li><code>s[0] = "A"</code> — ошибка: строки неизменяемы, нужно собирать новую строку.</li>
+<li><code>s.upper()</code> без присваивания ничего не изменит: результат теряется.</li>
+<li>Индексы начинаются с 0, поэтому последний символ — это <code>s[-1]</code>, а не <code>s[len(s)]</code>.</li>
+<li><code>in</code> различает регистр: <code>"Кот" in "кот"</code> — это <code>False</code>.</li>
+<li>Срез можно «перебрать»: <code>"abc"[1:100]</code> даст <code>"bc"</code> без ошибки.</li>
+</ul>
+</div>
+</div>
+<div class="theory-block">
+<h2>✅ Что нужно запомнить</h2>
+<ul>
+<li>Строка — последовательность символов в кавычках; изменить её по индексу нельзя.</li>
+<li>Индексы начинаются с 0, отрицательные номера считают с конца.</li>
+<li>Срез <code>s[start:stop:step]</code> не включает символ с номером <code>stop</code>.</li>
+<li><code>len</code> даёт длину, <code>in</code> проверяет вхождение подстроки.</li>
+<li>Методы <code>upper</code>, <code>lower</code>, <code>strip</code>, <code>split</code>, <code>replace</code> возвращают новую строку.</li>
+</ul>
+</div>
+<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# служебные файлы IDE и Python
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+
+# системный мусор
+.DS_Store
+Thumbs.db
+desktop.ini

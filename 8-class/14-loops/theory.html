@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Циклы в Python — 8 класс · Информатика</title>
+<meta name="description" content="while и for, range, накопление суммы, поиск, вложенные циклы, break и continue.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Циклы в Python</h1>
+<p class="subtitle">§ 3.6 · 8 класс · базовый уровень</p>
+<div class="theory-block">
+<h2>📖 Зачем нужны циклы</h2>
+<p><b>Цикл</b> — это конструкция, которая повторяет одни и те же команды несколько раз. В Python есть два вида циклов: <b>while</b> (повторяет, пока условие истинно) и <b>for</b> (повторяет заданное число раз). Повторяющиеся команды называют <b>телом цикла</b> — они записываются с отступом.</p>
+</div>
+<div class="theory-block">
+<h2>🔁 Цикл while</h2>
+<p>Сначала записывается условие, затем двоеточие и тело. Условие проверяется <b>перед</b> каждым повторением, поэтому переменную внутри тела нужно менять — иначе цикл станет бесконечным.</p>
+<div class="example">
+<div class="example-title">Пример 1: сумма чисел от 1 до 100</div>
+<pre><code>total = 0
+i = 1
+while i &lt;= 100:
+    total += i
+    i += 1
+print(&quot;Сумма:&quot;, total)</code></pre>
+<p>Результат: <code>Сумма: 5050</code>. Переменная <code>total</code> — <b>накопитель</b>: перед циклом её обнуляют, а в теле прибавляют очередное слагаемое. Проверка по формуле суммы: 100 × 101 ÷ 2 = 5050.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>🔢 Цикл for и функция range</h2>
+<p>Если число повторений известно, удобнее <b>for</b>:</p>
+<pre><code>for i in range(5):
+    print(&quot;Привет&quot;)</code></pre>
+<p>Слово <code>Привет</code> появится 5 раз. <code>range</code> порождает последовательность чисел, причём <b>правое число в неё не входит</b>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Запись</th><th>Какие числа получит i</th></tr></thead>
+<tbody>
+<tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4</td></tr>
+<tr><td><code>range(1, 6)</code></td><td>1, 2, 3, 4, 5</td></tr>
+<tr><td><code>range(2, 11, 2)</code></td><td>2, 4, 6, 8, 10</td></tr>
+<tr><td><code>range(10, 0, -3)</code></td><td>10, 7, 4, 1</td></tr>
+</tbody></table></div>
+<p>Третий параметр — <b>шаг</b>: <code>range(start, stop, step)</code>. При отрицательном шаге счёт идёт в обратную сторону.</p>
+<div class="example">
+<div class="example-title">Пример 2: таблица квадратов</div>
+<pre><code>for i in range(1, 6):
+    print(i, &quot;в квадрате =&quot;, i * i)</code></pre>
+<p>Вывод: <code>1 в квадрате = 1</code>, <code>2 в квадрате = 4</code>, <code>3 в квадрате = 9</code>, <code>4 в квадрате = 16</code>, <code>5 в квадрате = 25</code>.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>➕ Накопитель и счётчик</h2>
+<p>В цикле почти всегда есть переменная-«копилка»:</p>
+<ul>
+<li><b>накопитель</b> складывает значения: <code>total = 0</code>, затем <code>total += i</code> (это то же, что <code>total = total + i</code>);</li>
+<li><b>счётчик</b> считает события: <code>count = 0</code>, затем <code>count += 1</code>.</li>
+</ul>
+<div class="example">
+<div class="example-title">Пример 3: сколько чётных чисел</div>
+<pre><code>count = 0
+for i in range(1, 11):
+    if i % 2 == 0:
+        count += 1
+print(&quot;Чётных чисел:&quot;, count)</code></pre>
+<p>Результат: <code>Чётных чисел: 5</code> — это числа 2, 4, 6, 8, 10. Накопитель складывает значения, а счётчик увеличивается на единицу при каждом подходящем событии.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>🚪 Команды break и continue</h2>
+<p><b>break</b> досрочно прерывает цикл, а <b>continue</b> пропускает остаток тела и переходит к следующему шагу:</p>
+<pre><code>for i in range(1, 11):
+    if i == 5:
+        continue
+    if i == 8:
+        break
+    print(i)</code></pre>
+<p>Вывод: 1, 2, 3, 4, 6, 7. На числе 5 сработал <code>continue</code>, а на числе 8 — <code>break</code>. Часто <code>while True</code> вместе с <code>break</code> используют при вводе: цикл идёт, пока пользователь не введёт нужное слово.</p>
+</div>
+<div class="theory-block">
+<h2>⚠️ Типичные ошибки</h2>
+<div class="warning">
+<ul>
+<li>Забыли изменить переменную в <code>while</code> — цикл бесконечный. Остановить его в консоли можно сочетанием клавиш Ctrl+C.</li>
+<li><code>range(1, 5)</code> не включает 5: последнее значение — 4.</li>
+<li>Накопитель обнуляют <b>до</b> цикла. Если <code>total = 0</code> стоит в теле, сумма не накопится.</li>
+<li><code>break</code> и <code>continue</code> действуют только на ближайший цикл.</li>
+</ul>
+</div>
+</div>
+<div class="theory-block">
+<h2>✅ Что нужно запомнить</h2>
+<ul>
+<li><code>while</code> повторяет команды, пока условие истинно, а <code>for</code> — заданное число раз.</li>
+<li><code>range(start, stop, step)</code> не включает правое число; шаг может быть отрицательным.</li>
+<li>Накопитель складывает значения (<code>total += i</code>), счётчик считает события (<code>count += 1</code>).</li>
+<li><code>break</code> завершает цикл, <code>continue</code> пропускает шаг.</li>
+<li>Тело цикла пишется с отступом, а переменную в <code>while</code> нужно менять внутри тела.</li>
+</ul>
+</div>
+<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>
+
+</div>
+</body>
+</html>

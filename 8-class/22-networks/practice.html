@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сети и интернет — 8 класс · Информатика</title>
+<meta name="description" content="IP-адреса, доменные имена, протоколы, скорость канала, модель клиент-сервер.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Сети и интернет</h1>
+<p class="subtitle">§ 5.2 · 8 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Перед расчётом времени всегда переводите объём в биты: 1 байт = 8 бит, 1 Кбайт = 1024 байта. Ответы открывайте после того, как получили свой результат.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Файл размером 8 Мбайт передаётся по каналу со скоростью 4 Мбит/с. Сколько времени займёт передача?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>8 Мбайт = 8 × 8 = 64 Мбит. t = 64 ÷ 4 = <b>16 секунд</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Сколько времени нужно, чтобы передать файл 2 Мбайт при скорости 512 Кбит/с?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>2 Мбайт = 16 Мбит = 16 × 1024 = 16384 Кбит. t = 16384 ÷ 512 = <b>32 секунды</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Файл размером 500 Кбайт передаётся со скоростью 1 Мбит/с. Найдите время передачи.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>500 Кбайт = 500 × 8 = 4000 Кбит = 4 Мбит. t = 4 ÷ 1 = <b>4 секунды</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>За 30 секунд по каналу со скоростью 20 Мбит/с был передан файл. Каков его объём в мегабайтах?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>V = v × t = 20 × 30 = 600 Мбит. Переводим в байты: 600 ÷ 8 = <b>75 Мбайт</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Что быстрее передать: файл 2 Мбайт по каналу 4 Мбит/с или файл 500 Кбайт по каналу 1 Мбит/с?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Первый файл: 16 Мбит ÷ 4 = 4 секунды. Второй файл: 4 Мбит ÷ 1 = 4 секунды. <b>Время одинаковое</b> — 4 секунды в обоих случаях.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Какие из записей являются правильными IP-адресами IPv4, а какие нет: <code>192.168.0.1</code>, <code>256.100.1.1</code>, <code>192.168.1</code>, <code>10.0.0.255</code>?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>192.168.0.1</code> — правильный. <code>256.100.1.1</code> — нет: 256 больше допустимого 255. <code>192.168.1</code> — нет: всего три части вместо четырёх. <code>10.0.0.255</code> — правильный, 255 — максимальное допустимое число.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Браузер открывает страницу <code>https://school.ru/uroki/8-klass</code>. Что произойдёт, если DNS-сервер не отвечает?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Браузер не сможет узнать IP-адрес сервера <code>school.ru</code> и не установит соединение — страница не откроется. DNS нужен именно для перевода имени в адрес; без него компьютер «не знает», куда отправлять запрос.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Для страницы входа в личный кабинет school.ru доступны два адреса: <code>http://school.ru/login</code> и <code>https://school.ru/login</code>. Какой вы выберете и почему?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Нужно выбрать <code>https://school.ru/login</code>: в HTTPS данные между браузером и сервером зашифрованы, поэтому логин и пароль не прочитает посторонний, перехвативший трафик. В HTTP пароль передаётся открытым текстом.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Формула времени: <b>t = V ÷ v</b>. Действуйте в три шага: 1) переведите объём файла в биты (Мбайт × 1024 = Кбайт, Кбайт × 8 = Кбит); 2) переведите скорость в те же единицы (Мбит/с × 1024 = Кбит/с); 3) разделите объём на скорость. Если единицы одинаковые, ответ получится верным.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../21-file-systems/theory.html"><span class="dir">Предыдущая тема</span>Файловые системы</a><a class="next" href="../23-databases-intro/theory.html"><span class="dir">Следующая тема</span>Базы данных</a></nav>
+</div>
+</body>
+</html>

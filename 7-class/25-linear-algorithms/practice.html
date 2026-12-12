@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Следование. Линейные алгоритмы — 7 класс · Информатика</title>
+<meta name="description" content="Последовательное выполнение команд, ввод и вывод, вычисления по формулам, трассировка.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 7 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Следование. Линейные алгоритмы</h1>
+<p class="subtitle">§ 6.3 · 7 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Решайте по порядку: сначала запишите алгоритм словами или на бумаге, потом — программу. Ответы спрятаны под кнопкой, проверяйтесь только после того, как получили свой результат.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Вычислите значения выражений. Каждое выражение — отдельная строка:</p>
+<ul>
+<li><code>17 // 5</code></li>
+<li><code>17 % 5</code></li>
+<li><code>2 + 3 * 4</code></li>
+<li><code>(2 + 3) * 4</code></li>
+</ul>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<ul>
+<li>3 (целая часть от деления 17 на 5)</li>
+<li>2 (остаток: 17 = 3 × 5 + 2)</li>
+<li>14 (сначала умножение: 3 × 4 = 12, потом сложение)</li>
+<li>20 (сначала скобки: 2 + 3 = 5, потом умножение)</li>
+</ul>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Выполните трассировку программы и запишите, что она выведет:</p>
+<pre><code>x = 7
+y = 2
+x = x + y
+y = x * y
+x = x - y
+print(x, y)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Таблица «шаг — значение переменной»:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Шаг</th><th>Команда</th><th>x</th><th>y</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>x = 7</code></td><td>7</td><td>—</td></tr>
+<tr><td>2</td><td><code>y = 2</code></td><td>7</td><td>2</td></tr>
+<tr><td>3</td><td><code>x = x + y</code></td><td>9</td><td>2</td></tr>
+<tr><td>4</td><td><code>y = x * y</code></td><td>9</td><td>18</td></tr>
+<tr><td>5</td><td><code>x = x - y</code></td><td>-9</td><td>18</td></tr>
+</tbody></table></div>
+<p>Программа выведет <code>-9 18</code>. Обратите внимание: на шаге 5 вычитается уже новое значение y, а не исходное.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Напишите программу: пользователь вводит два целых числа, программа выводит их сумму и произведение.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = int(input(&quot;Первое число: &quot;))
+b = int(input(&quot;Второе число: &quot;))
+print(&quot;Сумма:&quot;, a + b)
+print(&quot;Произведение:&quot;, a * b)</code></pre>
+<p>При вводе 4 и 5 программа выведет <code>Сумма: 9</code> и <code>Произведение: 20</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Найдите ошибку в программе и объясните, что произойдёт при её запуске:</p>
+<pre><code>a = input(&quot;Введите число: &quot;)
+print(a * 2)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>input()</code> возвращает строку, поэтому при вводе 7 программа выведет <code>77</code> — строку, повторённую дважды, а не число 14.</p>
+<p>Исправление: <code>a = int(input("Введите число: "))</code> — тогда <code>a * 2</code> даст 14.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Пользователь вводит количество минут (например, 137). Напишите программу, которая выводит это же время в часах и минутах: <code>2 ч 17 мин</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>m = int(input(&quot;Минут: &quot;))
+hours = m // 60
+minutes = m % 60
+print(hours, &quot;ч&quot;, minutes, &quot;мин&quot;)</code></pre>
+<p>Для 137: <code>137 // 60 = 2</code>, <code>137 % 60 = 17</code> → <code>2 ч 17 мин</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Выполните трассировку и найдите значения переменных в конце программы:</p>
+<pre><code>a = 3
+b = 4
+c = a * b
+a = c - b
+b = a + c
+c = a * 2
+print(a, b, c)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Шаг</th><th>Команда</th><th>a</th><th>b</th><th>c</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>a = 3</code></td><td>3</td><td>—</td><td>—</td></tr>
+<tr><td>2</td><td><code>b = 4</code></td><td>3</td><td>4</td><td>—</td></tr>
+<tr><td>3</td><td><code>c = a * b</code></td><td>3</td><td>4</td><td>12</td></tr>
+<tr><td>4</td><td><code>a = c - b</code></td><td>8</td><td>4</td><td>12</td></tr>
+<tr><td>5</td><td><code>b = a + c</code></td><td>8</td><td>20</td><td>12</td></tr>
+<tr><td>6</td><td><code>c = a * 2</code></td><td>8</td><td>20</td><td>16</td></tr>
+</tbody></table></div>
+<p>Программа выведет <code>8 20 16</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Цена одной тетради — 89,5 рубля, доставка заказа — 250 рублей. Напишите программу: вводятся цена и количество, программа выводит стоимость покупки вместе с доставкой. Проверьте её для 3 тетрадей.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>price = 89.5
+count = int(input(&quot;Количество: &quot;))
+delivery = 250
+total = price * count + delivery
+print(&quot;К оплате:&quot;, total)</code></pre>
+<p>Для 3 тетрадей: 89,5 × 3 = 268,5; 268,5 + 250 = <b>518,5 рубля</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Напишите программу, которая вводит три числа и выводит их среднее арифметическое, округлённое до двух знаков после запятой.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = float(input())
+b = float(input())
+c = float(input())
+srednee = (a + b + c) / 3
+print(&quot;Среднее:&quot;, round(srednee, 2))</code></pre>
+<p>Для чисел 4, 5 и 8: сумма 17, среднее 5,666… → <code>5.67</code>.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Перед запуском программы продумайте, какие переменные понадобятся и что в каждой будет храниться. Если ответ не сходится, сделайте трассировку: выпишите команды по порядку и после каждой записывайте новые значения переменных. Так ошибка находится быстрее, чем при чтении кода «глазами».</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../24-algorithm-recording/theory.html"><span class="dir">Предыдущая тема</span>Способы записи алгоритмов</a><a class="next" href="../26-branching/theory.html"><span class="dir">Следующая тема</span>Ветвление. Разветвляющиеся алгоритмы</a></nav>
+</div>
+</body>
+</html>

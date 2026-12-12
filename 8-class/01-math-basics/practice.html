@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Математические основы информатики — 8 класс · Информатика</title>
+<meta name="description" content="Дискретная форма представления информации, алфавитный и вероятностный подход к измерению.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Математические основы информатики</h1>
+<p class="subtitle">§ 1.1 · 8 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Решайте по порядку. Сначала запишите, что дано и что нужно найти, потом подставляйте числа в формулу. Ответы спрятаны под кнопкой — открывайте их только после того, как получили свой результат.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Вычислите: 2⁴, 2⁷ и 2⁹.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>2⁴ = 2 × 2 × 2 × 2 = <b>16</b>; 2⁷ = <b>128</b>; 2⁹ = <b>512</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Сколько различных сообщений можно передать с помощью 6 бит?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Количество вариантов равно 2⁶ = <b>64</b>. Это все коды от 000000 до 111111.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Сколько бит нужно, чтобы закодировать 16 различных сигналов?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Ищем i из уравнения 2ⁱ = 16. Так как 2⁴ = 16, нужно <b>4 бита</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Выполните деление с остатком на 2 для чисел 50 и 37.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>50 = 25 × 2 + 0 → частное <b>25</b>, остаток <b>0</b>.</p>
+<p>37 = 18 × 2 + 1 → частное <b>18</b>, остаток <b>1</b>.</p>
+<p>Проверка: 25 × 2 = 50; 18 × 2 + 1 = 37.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Найдите значение выражения 2⁵ + 2³ + 2⁰.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>2⁵ = 32, 2³ = 8, 2⁰ = 1. Сумма: 32 + 8 + 1 = <b>41</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Переведите число 45₁₀ в двоичную систему последовательным делением на 2.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>45 ÷ 2 = 22 (ост. 1); 22 ÷ 2 = 11 (ост. 0); 11 ÷ 2 = 5 (ост. 1); 5 ÷ 2 = 2 (ост. 1); 2 ÷ 2 = 1 (ост. 0); 1 ÷ 2 = 0 (ост. 1).</p>
+<p>Остатки, прочитанные снизу вверх: <b>101101</b>.</p>
+<p>Проверка: 32 + 8 + 4 + 1 = 45.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Сколько единиц в двоичной записи числа 45?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Из задачи 6: 45₁₀ = 101101₂. Единицы стоят в разрядах 5, 3, 2 и 0 — всего <b>4 единицы</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Сколько различных чисел можно записать с помощью 8 бит? Какое наибольшее число при этом получится?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Количество чисел: 2⁸ = <b>256</b>. Они нумеруются от 0 до 255, поэтому наибольшее число — <b>255</b> (в двоичной записи 11111111₂).</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>Вероятность некоторого события равна 1/16. Сколько информации несёт сообщение о том, что оно произошло?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>i = log₂(1 / (1/16)) = log₂16 = <b>4 бита</b>.</p>
+<p>Проверка: 2⁴ = 16, значит 4 бита различают 16 равновероятных исходов.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>При переводе делением на 2 остатки выписывают <b>в обратном порядке</b> — последний полученный остаток становится старшей цифрой. Всегда проверяйте себя обратным переводом: сложите веса единичных разрядов и сравните с исходным числом.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><span style="flex:1 1 200px"></span><a class="next" href="../02-number-systems/theory.html"><span class="dir">Следующая тема</span>Системы счисления</a></nav>
+</div>
+</body>
+</html>

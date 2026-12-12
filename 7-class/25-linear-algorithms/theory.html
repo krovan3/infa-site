@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Следование. Линейные алгоритмы — 7 класс · Информатика</title>
+<meta name="description" content="Последовательное выполнение команд, ввод и вывод, вычисления по формулам, трассировка.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 7 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Следование. Линейные алгоритмы</h1>
+<p class="subtitle">§ 6.3 · 7 класс · базовый уровень</p>
+<div class="theory-block">
+<h2>📖 Линейный алгоритм</h2>
+<p><b>Алгоритм</b> — это точное описание последовательности действий, которые нужно выполнить, чтобы получить результат. Если команды выполняются одна за другой, в том порядке, в котором записаны, и каждая ровно один раз, алгоритм называют <b>линейным</b>, а такую конструкцию — <b>следованием</b>.</p>
+<p>Признаки линейного алгоритма:</p>
+<ul>
+<li>команды выполняются сверху вниз, без пропусков и возвратов;</li>
+<li>нет условий («если …, то …») и повторов («пока …»);</li>
+<li>результат полностью определяется исходными данными.</li>
+</ul>
+</div>
+<div class="theory-block">
+<h2>💬 Ввод и вывод данных</h2>
+<p>Программа получает данные и показывает результат. За это отвечают две команды: <code>print(...)</code> — <b>вывод</b> на экран и <code>input(...)</code> — <b>ввод</b> строки.</p>
+<p><code>input()</code> всегда возвращает <b>строку</b>, даже если набрано число. Поэтому результат сразу преобразуют в число: <code>int(...)</code> — целое, <code>float(...)</code> — дробное. Текст в скобках — приглашение ко вводу, например <code>input("Введите рост: ")</code>.</p>
+</div>
+<div class="theory-block">
+<h2>📦 Переменные и присваивание</h2>
+<p><b>Переменная</b> — это имя ячейки памяти, в которой хранится значение. Переменная появляется в момент <b>присваивания</b>:</p>
+<div class="formula">
+имя = значение
+</div>
+<p>Знак <code>=</code> означает «запомнить», а не «равно»: справа выражение вычисляется, слева результат записывается, а прежнее значение стирается. Имена составляют из латинских букв, цифр и знака <code>_</code>, начиная с буквы; регистр важен.</p>
+</div>
+<div class="theory-block">
+<h2>🧮 Вычисления по формулам</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Операция</th><th>Знак</th><th>Пример</th><th>Результат</th></tr></thead>
+<tbody>
+<tr><td>сложение</td><td><code>+</code></td><td><code>7 + 2</code></td><td>9</td></tr>
+<tr><td>вычитание</td><td><code>-</code></td><td><code>7 - 2</code></td><td>5</td></tr>
+<tr><td>умножение</td><td><code>*</code></td><td><code>7 * 2</code></td><td>14</td></tr>
+<tr><td>деление</td><td><code>/</code></td><td><code>7 / 2</code></td><td>3.5</td></tr>
+<tr><td>целая часть от деления</td><td><code>//</code></td><td><code>7 // 2</code></td><td>3</td></tr>
+<tr><td>остаток от деления</td><td><code>%</code></td><td><code>7 % 2</code></td><td>1</td></tr>
+<tr><td>возведение в степень</td><td><code>**</code></td><td><code>7 ** 2</code></td><td>49</td></tr>
+</tbody></table></div>
+<p>Площадь и периметр прямоугольника:</p>
+<div class="formula">
+S = a × b
+</div>
+<div class="formula">
+P = 2 × (a + b)
+</div>
+<p>В программе вместо знака умножения ставят звёздочку, а порядок действий такой же, как в математике: скобки, степень, умножение и деление, затем сложение и вычитание.</p>
+</div>
+<div class="theory-block">
+<h2>📝 Примеры с трассировкой</h2>
+<p><b>Трассировка</b> — это пошаговое выполнение алгоритма с записью значений переменных в таблицу. Так проверяют, правильно ли работает программа.</p>
+<div class="example">
+<div class="example-title">Пример 1. Площадь и периметр</div>
+<pre><code>a = int(input(&quot;Длина: &quot;))
+b = int(input(&quot;Ширина: &quot;))
+s = a * b
+p = 2 * (a + b)
+print(s, p)</code></pre>
+<p>При a = 4 и b = 3:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Шаг</th><th>Команда</th><th>a</th><th>b</th><th>s</th><th>p</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>a = int(input())</code></td><td>4</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>2</td><td><code>b = int(input())</code></td><td>4</td><td>3</td><td>—</td><td>—</td></tr>
+<tr><td>3</td><td><code>s = a * b</code></td><td>4</td><td>3</td><td>12</td><td>—</td></tr>
+<tr><td>4</td><td><code>p = 2 * (a + b)</code></td><td>4</td><td>3</td><td>12</td><td>14</td></tr>
+</tbody></table></div>
+<p>Команда <code>print(s, p)</code> выведет <code>12 14</code>: сначала площадь, потом периметр.</p>
+</div>
+<div class="example">
+<div class="example-title">Пример 2. Обмен значениями</div>
+<p>Поменять значения одной командой нельзя: после <code>a = b</code> прежнее значение <code>a</code> потеряется. Поэтому нужна третья, временная переменная.</p>
+<pre><code>a = 5
+b = 8
+c = a
+a = b
+b = c
+print(a, b)</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Шаг</th><th>Команда</th><th>a</th><th>b</th><th>c</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>a = 5</code></td><td>5</td><td>—</td><td>—</td></tr>
+<tr><td>2</td><td><code>b = 8</code></td><td>5</td><td>8</td><td>—</td></tr>
+<tr><td>3</td><td><code>c = a</code></td><td>5</td><td>8</td><td>5</td></tr>
+<tr><td>4</td><td><code>a = b</code></td><td>8</td><td>8</td><td>5</td></tr>
+<tr><td>5</td><td><code>b = c</code></td><td>8</td><td>5</td><td>5</td></tr>
+</tbody></table></div>
+<p>Программа выведет <code>8 5</code>: значения действительно поменялись местами.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>⚠️ Типичные ошибки</h2>
+<div class="warning">
+<p>Не забывайте преобразовывать ввод: <code>a = input()</code> вернёт строку, и <code>a + 1</code> вызовет ошибку, а <code>a * 2</code> просто повторит строку дважды.</p>
+<p>Не путайте <code>=</code> (присваивание) и <code>==</code> (сравнение).</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>✅ Что нужно запомнить</h2>
+<ul>
+<li>Линейный алгоритм: команды выполняются по порядку, каждая ровно один раз.</li>
+<li><code>print()</code> выводит данные, <code>input()</code> вводит строку, её нужно превращать в число.</li>
+<li><code>=</code> — присваивание: справа вычисляется, слева запоминается.</li>
+<li>Умножение — <code>*</code>, целая часть деления — <code>//</code>, остаток — <code>%</code>.</li>
+<li>Трассировка (таблица «шаг — значения переменных») помогает проверить алгоритм.</li>
+</ul>
+</div>
+<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>
+
+</div>
+</body>
+</html>

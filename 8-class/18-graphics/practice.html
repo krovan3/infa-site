@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Графика в Python — 8 класс · Информатика</title>
+<meta name="description" content="Модуль turtle: движение, перо, цвет, заливка, циклы для орнаментов.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Графика в Python</h1>
+<p class="subtitle">§ 3.10 · 8 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на turtle главное — понять, какой угол нужен для поворота. Проверяйте себя так: сумма всех поворотов за один обход фигуры должна дать 360 градусов.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Нарисуйте квадрат со стороной 100 пикселей.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>import turtle
+
+t = turtle.Turtle()
+for i in range(4):
+    t.forward(100)
+    t.left(90)
+turtle.done()</code></pre>
+<p>Результат: квадрат со стороной 100. Четыре поворота по 90 градусов дают 360 — черепашка возвращается в исходное положение.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Нарисуйте равносторонний треугольник со стороной 120 пикселей.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>import turtle
+
+t = turtle.Turtle()
+for i in range(3):
+    t.forward(120)
+    t.left(120)
+turtle.done()</code></pre>
+<p>Результат: равносторонний треугольник. Угол поворота считаем по формуле 360 ÷ 3 = 120 градусов.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Что нарисует программа?</p>
+<pre><code>import turtle
+
+t = turtle.Turtle()
+for i in range(5):
+    t.forward(80)
+    t.left(72)
+turtle.done()</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Получится правильный <b>пятиугольник</b> со стороной 80 пикселей.</p>
+<p>Разбор: 360 ÷ 5 = 72, поэтому после каждого отрезка черепашка поворачивается на 72 градуса. За пять шагов она обходит фигуру и возвращается в начало.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Нарисуйте окружность радиусом 60 пикселей, закрашенную оранжевым цветом.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>import turtle
+
+t = turtle.Turtle()
+t.color(&quot;orange&quot;)
+t.begin_fill()
+t.circle(60)
+t.end_fill()
+turtle.done()</code></pre>
+<p>Результат: оранжевый круг радиусом 60. Команда <code>circle</code> обходит окружность, а заливка выполняется между <code>begin_fill()</code> и <code>end_fill()</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Нарисуйте узор из восьми окружностей радиусом 60, поворачивая после каждой на 45 градусов.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>import turtle
+
+t = turtle.Turtle()
+t.speed(0)
+for i in range(8):
+    t.circle(60)
+    t.left(45)
+turtle.done()</code></pre>
+<p>Результат: симметричный узор из восьми окружностей. 8 × 45 = 360, поэтому узор замыкается. Команда <code>speed(0)</code> убирает анимацию, и рисунок появляется почти сразу.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Нарисуйте домик: квадрат со стороной 100 и треугольную крышу над ним. Используйте <code>penup</code>, <code>pendown</code> и <code>goto</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>import turtle
+
+t = turtle.Turtle()
+t.speed(0)
+
+for i in range(4):
+    t.forward(100)
+    t.left(90)
+
+t.penup()
+t.goto(0, 100)
+t.pendown()
+t.goto(50, 150)
+t.goto(100, 100)
+
+turtle.done()</code></pre>
+<p>Результат: квадрат с крышей. После квадрата черепашка стоит в точке (0, 0); перо поднимают, переходят в левый верхний угол (0, 100) и рисуют крышу через вершину (50, 150) к правому верхнему углу (100, 100).</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Что нарисует программа?</p>
+<pre><code>import turtle
+
+t = turtle.Turtle()
+for i in range(3):
+    t.circle(50)
+    t.left(120)
+turtle.done()</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Получится фигура из трёх одинаковых окружностей, повёрнутых друг относительно друга на 120 градусов — симметричный узор-«трилистник».</p>
+<p>Разбор: каждая команда <code>circle(50)</code> возвращает черепашку в ту же точку и с тем же направлением, поэтому поворот <code>left(120)</code> задаёт положение следующей окружности. Три поворота по 120 градусов дают полный круг.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Нарисуйте пятиконечную звезду: пять отрезков по 150 пикселей с поворотом на 144 градуса.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>import turtle
+
+t = turtle.Turtle()
+t.speed(0)
+for i in range(5):
+    t.forward(150)
+    t.left(144)
+turtle.done()</code></pre>
+<p>Результат: пятиконечная звезда. Угол 144 градуса получается из 360 × 2 ÷ 5: за пять шагов черепашка делает два полных оборота и возвращается в начало.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если фигура получилась незамкнутой, проверьте угол: для правильного n-угольника он равен 360 ÷ n. Если линия тянется от центра к рисунку, значит, вы забыли <code>penup()</code> перед <code>goto</code>. И не убирайте <code>turtle.done()</code> — без этой строки окно может закрыться раньше, чем вы увидите результат.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../17-functions/theory.html"><span class="dir">Предыдущая тема</span>Функции</a><a class="next" href="../19-info-security/theory.html"><span class="dir">Следующая тема</span>Информационная безопасность</a></nav>
+</div>
+</body>
+</html>

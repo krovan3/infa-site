@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр: Логика</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    min-height: 100vh; color: #e2e8f0;
+    display: flex; flex-direction: column; align-items: center; padding: 24px; gap: 20px;
+  }
+  h1 {
+    font-size: clamp(22px, 4vw, 34px); font-weight: 800;
+    background: linear-gradient(90deg, #34d399, #38bdf8);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; text-align: center;
+  }
+  .back { color: #94a3b8; text-decoration: none; font-size: 14px; }
+  .back:hover { color: #34d399; }
+  .grade, .mode {
+    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+    background: rgba(30,41,59,0.9); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 4px;
+  }
+  .grade button, .mode button {
+    background: none; border: none; color: #94a3b8;
+    padding: 10px 20px; font-size: 14px; border-radius: 8px;
+    cursor: pointer; font-family: inherit; transition: all 0.2s;
+  }
+  .grade button.active { background: #34d399; color: #0f172a; font-weight: 700; }
+  .mode button.active { background: #38bdf8; color: #0f172a; font-weight: 700; }
+  .grade button:hover:not(.active), .mode button:hover:not(.active) { color: #e2e8f0; }
+  .stats {
+    display: flex; gap: 28px; background: rgba(30,41,59,0.7);
+    border: 1px solid rgba(148,163,184,0.2); border-radius: 16px; padding: 14px 32px;
+  }
+  .stat { text-align: center; }
+  .stat-value { font-size: 26px; font-weight: 800; color: #34d399; }
+  .stat-value.bad { color: #f87171; }
+  .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #64748b; margin-top: 4px; }
+  .task-card {
+    max-width: 700px; width: 100%; background: rgba(15,23,42,0.8);
+    border: 1px solid rgba(148,163,184,0.2); border-radius: 20px;
+    padding: 44px 32px; text-align: center;
+  }
+  .task-label { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: #64748b; margin-bottom: 20px; }
+  .task-question { font-size: clamp(22px, 4vw, 36px); font-weight: 700; font-family: 'Courier New', monospace; margin-bottom: 32px; line-height: 1.5; }
+  .op { color: #34d399; }
+  .val { color: #fbbf24; }
+  .answers { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .answers button {
+    background: rgba(30,41,59,0.9); border: 2px solid rgba(148,163,184,0.3);
+    color: #e2e8f0; padding: 16px 36px; border-radius: 12px;
+    font-size: 22px; font-weight: 700; font-family: 'Courier New', monospace;
+    cursor: pointer; transition: all 0.2s; min-width: 100px;
+  }
+  .answers button:hover { border-color: #34d399; transform: translateY(-3px); }
+  .answers button.correct { background: #34d399; color: #0f172a; border-color: #34d399; }
+  .answers button.wrong { background: #f87171; color: #0f172a; border-color: #f87171; }
+  .answers button:disabled { cursor: not-allowed; opacity: 0.7; transform: none; }
+  .feedback { margin-top: 24px; font-size: 16px; min-height: 24px; font-weight: 600; }
+  .feedback.ok { color: #34d399; }
+  .feedback.err { color: #f87171; }
+  .legend {
+    max-width: 700px; width: 100%; font-size: 13px; color: #64748b;
+    display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend b { color: #34d399; }
+  .legend .hidden { display: none; }
+</style>
+</head>
+<body>
+  <a href="../index.html" class="back">← На главную</a>
+  <h1>🧠 Логика</h1>
+
+  <div class="grade" id="grade">
+    <button data-grade="8" class="active">8 класс</button>
+    <button data-grade="10">10 класс</button>
+  </div>
+
+  <div class="mode" id="mode">
+    <button data-mode="expr" class="active">Выражения</button>
+    <button data-mode="op">Операции</button>
+    <button data-mode="truth">Таблицы</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-value" id="sScore">0</div><div class="stat-label">Верно</div></div>
+    <div class="stat"><div class="stat-value bad" id="sWrong">0</div><div class="stat-label">Ошибок</div></div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-label" id="taskLabel">Вычисли выражение</div>
+    <div class="task-question" id="question">…</div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <div class="legend" id="legend">
+    <span data-op="∧"><b>∧</b> — И (and)</span>
+    <span data-op="∨"><b>∨</b> — ИЛИ (or)</span>
+    <span data-op="¬"><b>¬</b> — НЕ (not)</span>
+    <span data-op="→" class="hidden"><b>→</b> — импликация</span>
+    <span data-op="⊕" class="hidden"><b>⊕</b> — XOR</span>
+    <span data-op="↔" class="hidden"><b>↔</b> — эквивалентность</span>
+  </div>
+
+<script>
+  let grade = '8';
+  let mode = 'expr';
+  let score = 0, wrong = 0;
+  let currentAnswer = null;
+  let lockAnswers = false;
+
+  const questionEl = document.getElementById('question');
+  const answersEl = document.getElementById('answers');
+  const feedbackEl = document.getElementById('feedback');
+  const taskLabelEl = document.getElementById('taskLabel');
+
+  const ALL_OPS = {
+    '∧': (a, b) => a && b,
+    '∨': (a, b) => a || b,
+    '¬': (a) => !a,
+    '→': (a, b) => !a || b,
+    '⊕': (a, b) => (a ? 1 : 0) ^ (b ? 1 : 0),
+    '↔': (a, b) => a === b,
+  };
+
+  function availableOps() {
+    if (grade === '8') return ['∧', '∨', '¬'];
+    return ['∧', '∨', '¬', '→', '⊕', '↔'];
+  }
+
+  function rnd(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function pick(arr) { return arr[rnd(0, arr.length - 1)]; }
+  function boolToStr(b) { return b ? '1' : '0'; }
+
+  function genExpr() {
+    const a = rnd(0, 1), b = rnd(0, 1), c = rnd(0, 1);
+    let aVal = a, bVal = b, cVal = c;
+    let aStr = `${a}`, bStr = `${b}`, cStr = `${c}`;
+
+    if (Math.random() < 0.35) {
+      const target = rnd(0, 2);
+      if (target === 0) { aVal = a ? 0 : 1; aStr = `¬${a}`; }
+      else if (target === 1) { bVal = b ? 0 : 1; bStr = `¬${b}`; }
+      else { cVal = c ? 0 : 1; cStr = `¬${c}`; }
+    }
+
+    let op1, op2;
+    if (grade === '8') {
+      op1 = pick(['∧', '∨']);
+      op2 = pick(['∧', '∨']);
+    } else {
+      op1 = pick(['∧', '∨', '→', '⊕', '↔']);
+      op2 = pick(['∧', '∨', '→', '⊕']);
+    }
+
+    const left = ALL_OPS[op1](aVal, bVal);
+    const result = ALL_OPS[op2](left, cVal);
+    currentAnswer = boolToStr(result);
+
+    taskLabelEl.textContent = 'Вычисли выражение';
+    questionEl.innerHTML = `(${aStr} ${op1} ${bStr}) ${op2} ${cStr}`
+      .replace(/(\d)/g, '<span class="val">$1</span>')
+      .replace(/(∧|∨|¬|→|⊕|↔)/g, '<span class="op">$1</span>');
+  }
+
+  function genOp() {
+    const ops = availableOps();
+    const op = pick(ops);
+
+    if (op === '¬') {
+      const a = rnd(0, 1);
+      currentAnswer = boolToStr(ALL_OPS['¬'](a));
+      taskLabelEl.textContent = 'Операция «¬» (НЕ)';
+      questionEl.innerHTML = `<span class="op">¬</span> <span class="val">${a}</span> = ?`;
+    } else {
+      const a = rnd(0, 1), b = rnd(0, 1);
+      currentAnswer = boolToStr(ALL_OPS[op](a, b));
+      taskLabelEl.textContent = `Операция «${op}»`;
+      questionEl.innerHTML =
+        `<span class="val">${a}</span> <span class="op">${op}</span> <span class="val">${b}</span> = ?`;
+    }
+  }
+
+  function genTruth() {
+    const ops = availableOps().filter(o => o !== '¬');
+    const op = pick(ops);
+    const a = rnd(0, 1), b = rnd(0, 1);
+    currentAnswer = boolToStr(ALL_OPS[op](a, b));
+    taskLabelEl.textContent = `Чему равно ${a} ${op} ${b}?`;
+    questionEl.innerHTML =
+      `<span class="val">${a}</span> <span class="op">${op}</span> <span class="val">${b}</span> = ?`;
+  }
+
+  function renderTask() {
+    lockAnswers = false;
+    feedbackEl.textContent = '';
+    feedbackEl.className = 'feedback';
+
+    if (mode === 'expr') genExpr();
+    else if (mode === 'op') genOp();
+    else genTruth();
+
+    answersEl.innerHTML = '';
+    ['0', '1'].forEach(val => {
+      const btn = document.createElement('button');
+      btn.textContent = val;
+      btn.addEventListener('click', () => handleAnswer(btn, val));
+      answersEl.appendChild(btn);
+    });
+  }
+
+  function handleAnswer(btn, val) {
+    if (lockAnswers) return;
+    if (val === currentAnswer) {
+      score++;
+      btn.classList.add('correct');
+      feedbackEl.textContent = '✅ Верно!';
+      feedbackEl.className = 'feedback ok';
+      lockAnswers = true;
+      setTimeout(renderTask, 700);
+    } else {
+      wrong++;
+      btn.classList.add('wrong');
+      feedbackEl.textContent = '❌ Неверно. Попробуй ещё раз.';
+      feedbackEl.className = 'feedback err';
+      setTimeout(() => btn.classList.remove('wrong'), 500);
+    }
+    updateStats();
+  }
+
+  function updateStats() {
+    document.getElementById('sScore').textContent = score;
+    document.getElementById('sWrong').textContent = wrong;
+  }
+
+  document.getElementById('grade').addEventListener('click', e => {
+    if (e.target.tagName !== 'BUTTON') return;
+    document.querySelectorAll('#grade button').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    grade = e.target.dataset.grade;
+
+    const showAdvanced = grade === '10';
+    document.querySelectorAll('#legend span').forEach(span => {
+      const op = span.dataset.op;
+      if (['→', '⊕', '↔'].includes(op)) {
+        span.classList.toggle('hidden', !showAdvanced);
+      }
+    });
+
+    renderTask();
+  });
+
+  document.getElementById('mode').addEventListener('click', e => {
+    if (e.target.tagName !== 'BUTTON') return;
+    document.querySelectorAll('#mode button').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    mode = e.target.dataset.mode;
+    renderTask();
+  });
+
+  renderTask();
+</script>
+</body>
+</html>

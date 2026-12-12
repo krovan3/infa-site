@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Условный оператор — 8 класс · Информатика</title>
+<meta name="description" content="if, elif, else, операции сравнения, and/or/not, вложенные условия.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Условный оператор</h1>
+<p class="subtitle">§ 3.5 · 8 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Сначала продумайте, какие условия нужно проверить и в каком порядке, потом пишите код. Ответы спрятаны под кнопкой — открывайте их только после того, как получили свой результат.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Напишите программу, которая определяет, является ли введённое целое число положительным, отрицательным или нулём.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>n = int(input(&quot;Введите число: &quot;))
+if n &gt; 0:
+    print(&quot;Положительное&quot;)
+elif n &lt; 0:
+    print(&quot;Отрицательное&quot;)
+else:
+    print(&quot;Ноль&quot;)</code></pre>
+<p>Результат: для 7 — <code>Положительное</code>, для -3 — <code>Отрицательное</code>, для 0 — <code>Ноль</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Найдите большее из двух введённых чисел. Если числа равны, выведите сообщение об этом.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = int(input(&quot;Первое число: &quot;))
+b = int(input(&quot;Второе число: &quot;))
+if a &gt; b:
+    print(&quot;Больше:&quot;, a)
+elif b &gt; a:
+    print(&quot;Больше:&quot;, b)
+else:
+    print(&quot;Числа равны&quot;)</code></pre>
+<p>Результат: для 4 и 9 — <code>Больше: 9</code>; для 6 и 6 — <code>Числа равны</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Баллы за контрольную работу лежат от 0 до 100. Выведите оценку: 90 и больше — «Оценка 5», от 75 — «Оценка 4», от 50 — «Оценка 3», меньше 50 — «Оценка 2».</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>score = int(input(&quot;Баллы: &quot;))
+if score &gt;= 90:
+    print(&quot;Оценка 5&quot;)
+elif score &gt;= 75:
+    print(&quot;Оценка 4&quot;)
+elif score &gt;= 50:
+    print(&quot;Оценка 3&quot;)
+else:
+    print(&quot;Оценка 2&quot;)</code></pre>
+<p>Результат: 96 — <code>Оценка 5</code>, 80 — <code>Оценка 4</code>, 50 — <code>Оценка 3</code>, 30 — <code>Оценка 2</code>. Проверки идут сверху вниз, поэтому повторять «меньше 90» во втором условии не нужно.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Что выведет программа? Выполните трассировку по шагам.</p>
+<pre><code>x = 12
+if x &gt; 10:
+    print(&quot;A&quot;)
+if x &gt; 20:
+    print(&quot;B&quot;)
+else:
+    print(&quot;C&quot;)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вывод:</p>
+<pre><code>A
+C</code></pre>
+<p>Трассировка: переменная <code>x</code> равна 12. Первое условие <code>12 &gt; 10</code> истинно — печатается <code>A</code>. Второе условие относится к <b>отдельному</b> <code>if</code>, оно ложно (<code>12 &gt; 20</code> — ложь), поэтому выполняется ветка <code>else</code> — печатается <code>C</code>. Обратите внимание: <code>else</code> связан только со вторым <code>if</code>, а не с первым.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Определите, является ли введённое число трёхзначным (от 100 до 999 включительно).</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>n = int(input(&quot;Число: &quot;))
+if n &gt;= 100 and n &lt;= 999:
+    print(&quot;Трёхзначное&quot;)
+else:
+    print(&quot;Не трёхзначное&quot;)</code></pre>
+<p>Результат: 456 — <code>Трёхзначное</code>, 45 — <code>Не трёхзначное</code>, 1000 — <code>Не трёхзначное</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Программа запрашивает логин и пароль и пускает в систему, только если логин равен <code>admin</code>, а пароль равен <code>1234</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>login = input(&quot;Логин: &quot;)
+password = input(&quot;Пароль: &quot;)
+if login == &quot;admin&quot; and password == &quot;1234&quot;:
+    print(&quot;Доступ разрешён&quot;)
+else:
+    print(&quot;Доступ запрещён&quot;)</code></pre>
+<p>Результат: <code>admin</code> и <code>1234</code> — <code>Доступ разрешён</code>; <code>admin</code> и <code>1111</code> — <code>Доступ запрещён</code>. Обе части условия должны быть истинными одновременно.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Что выведет программа?</p>
+<pre><code>a = 4
+b = 9
+print(a &gt; 3 and b &lt; 10)
+print(a &gt; 7 or b &gt; 8)
+print(not (a == 4))</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вывод:</p>
+<pre><code>True
+True
+False</code></pre>
+<p>Разбор: <code>4 &gt; 3</code> — истина и <code>9 &lt; 10</code> — истина, значит <code>and</code> даёт <code>True</code>. Во второй строке <code>4 &gt; 7</code> — ложь, но <code>9 &gt; 8</code> — истина, поэтому <code>or</code> даёт <code>True</code>. В третьей строке <code>a == 4</code> истинно, а <code>not</code> меняет значение на противоположное — <code>False</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Введите число и определите: делится ли оно на 6. Если число чётное, но на 3 не делится, выведите отдельное сообщение.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>n = int(input(&quot;Число: &quot;))
+if n % 2 == 0:
+    if n % 3 == 0:
+        print(&quot;Делится на 6&quot;)
+    else:
+        print(&quot;Чётное, но не делится на 3&quot;)
+else:
+    print(&quot;Нечётное&quot;)</code></pre>
+<p>Результат: 12 — <code>Делится на 6</code>, 8 — <code>Чётное, но не делится на 3</code>, 9 — <code>Нечётное</code>.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если программа работает не так, как вы ожидали, проверьте по порядку: стоит ли двоеточие после условия, есть ли отступ у тела, не перепутаны ли <code>=</code> и <code>==</code>, правильно ли расставлены <code>and</code> и <code>or</code>. Полезный приём — напечатать значения переменных перед условием: <code>print(x, y)</code>.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../12-arithmetic-operations/theory.html"><span class="dir">Предыдущая тема</span>Арифметические операции</a><a class="next" href="../14-loops/theory.html"><span class="dir">Следующая тема</span>Циклы в Python</a></nav>
+</div>
+</body>
+</html>

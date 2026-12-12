@@ -1,0 +1,549 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Сборка статического сайта «Информатика».
+
+Источники (папка content/):
+    content/topics.json                          — структура: классы, главы, темы
+    content/<класс>/<тема>/theory.md             — теория
+    content/<класс>/<тема>/practice.md           — практика
+
+Результат: готовые HTML-страницы рядом с исходниками (index.html, 7-class/...).
+
+Запуск:
+    python tools/build.py            # собрать сайт
+    python tools/build.py --check    # собрать и проверить ссылки
+"""
+
+import html
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CONTENT = ROOT / "content"
+
+FAVICON = (
+    "data:image/svg+xml,"
+    "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E"
+    "%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E"
+    "%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8'"
+    " font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E"
+)
+
+CALLBACK_ICONS = {
+    "note": "note",
+    "warning": "warning",
+    "important": "important",
+    "formula": "formula",
+    "example": "example",
+    "task": "task",
+}
+
+
+# --------------------------------------------------------------------------- #
+#  Markdown → HTML
+# --------------------------------------------------------------------------- #
+
+def inline(text):
+    """Инлайн-разметка: `код`, **жирный**, *курсив*, [ссылка](url)."""
+    text = html.escape(text, quote=False)
+    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+    text = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", text)
+    text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<i>\1</i>", text)
+    text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', text)
+    return text
+
+
+class Renderer(object):
+    """Превращает текст в HTML в стиле сайта."""
+
+    def __init__(self):
+        self.out = []
+        self.divs = []          # стек открытых div-блоков
+        self.in_theory = False
+        self.warnings = []
+
+    # -- служебное ---------------------------------------------------------
+
+    def _close_divs(self, keep=0):
+        while len(self.divs) > keep:
+            self.out.append("</div>")
+            self.divs.pop()
+
+    def _close_theory(self):
+        if self.in_theory:
+            self.out.append("</div>")
+            self.in_theory = False
+
+    # -- блоки -------------------------------------------------------------
+
+    def open_div(self, kind, title):
+        if kind == "answer":
+            self.out.append('<details class="answer">')
+            self.out.append("<summary>Показать ответ</summary>")
+        elif kind == "task":
+            self.out.append('<div class="task">')
+            if title:
+                self.out.append('<span class="task-num">%s</span>' % inline(title))
+        elif kind == "example":
+            self.out.append('<div class="example">')
+            if title:
+                self.out.append('<div class="example-title">%s</div>' % inline(title))
+        elif kind == "formula":
+            self.out.append('<div class="formula">')
+        else:
+            self.out.append('<div class="%s">' % kind)
+        self.divs.append(kind)
+
+    def close_div(self):
+        if not self.divs:
+            self.warnings.append("лишний закрывающий :::")
+            return
+        kind = self.divs.pop()
+        self.out.append("</details>" if kind == "answer" else "</div>")
+
+    def heading(self, level, text):
+        if level == 2:
+            self._close_divs()
+            self._close_theory()
+            self.out.append('<div class="theory-block">')
+            self.out.append("<h2>%s</h2>" % inline(text))
+            self.in_theory = True
+        else:
+            self.out.append("<h3>%s</h3>" % inline(text))
+
+    def paragraph(self, lines):
+        text = " ".join(l.strip() for l in lines).strip()
+        if not text:
+            return
+        cls = "is-formula" if self.divs and self.divs[-1] == "formula" else ""
+        if cls:
+            self.out.append("%s" % inline(text))
+        else:
+            self.out.append("<p>%s</p>" % inline(text))
+
+    def list_block(self, items, ordered):
+        tag = "ol" if ordered else "ul"
+        self.out.append("<%s>" % tag)
+        for item in items:
+            self.out.append("<li>%s</li>" % inline(item))
+        self.out.append("</%s>" % tag)
+
+    def table(self, rows):
+        head, body = rows[0], rows[1:]
+        self.out.append('<div class="table-wrap"><table>')
+        self.out.append("<thead><tr>%s</tr></thead>" % "".join("<th>%s</th>" % inline(c) for c in head))
+        self.out.append("<tbody>")
+        for row in body:
+            self.out.append("<tr>%s</tr>" % "".join("<td>%s</td>" % inline(c) for c in row))
+        self.out.append("</tbody></table></div>")
+
+    def code(self, lines, lang):
+        self.out.append("<pre><code>%s</code></pre>" % html.escape("\n".join(lines)))
+
+    def quote(self, lines):
+        text = " ".join(l.strip() for l in lines)
+        self.out.append("<blockquote><p>%s</p></blockquote>" % inline(text))
+
+    # -- основной разбор ----------------------------------------------------
+
+    def render(self, text):
+        lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+        i = 0
+        n = len(lines)
+
+        while i < n:
+            line = lines[i]
+            stripped = line.strip()
+
+            if not stripped:
+                i += 1
+                continue
+
+            # комментарий-заготовка
+            if stripped.startswith("<!--"):
+                while i < n and "-->" not in lines[i]:
+                    i += 1
+                i += 1
+                continue
+
+            # заголовки
+            m = re.match(r"^(#{2,3})\s+(.*)$", stripped)
+            if m:
+                self.heading(len(m.group(1)), m.group(2).strip())
+                i += 1
+                continue
+
+            # горизонтальная линия
+            if stripped in ("---", "***", "___"):
+                self.out.append("<hr>")
+                i += 1
+                continue
+
+            # блок ::: тип [заголовок]
+            m = re.match(r"^:::\s*([a-zA-Zа-яА-Я\-]*)\s*(.*)$", stripped)
+            if m:
+                kind = (m.group(1) or "").strip().lower()
+                title = m.group(2).strip()
+                if not kind or kind == "end":
+                    self.close_div()
+                elif kind in CALLBACK_ICONS or kind == "answer":
+                    self.open_div(kind, title)
+                else:
+                    self.warnings.append("неизвестный блок ::: %s" % kind)
+                i += 1
+                continue
+
+            # код
+            if stripped.startswith("```"):
+                lang = stripped[3:].strip()
+                i += 1
+                buf = []
+                while i < n and not lines[i].strip().startswith("```"):
+                    buf.append(lines[i])
+                    i += 1
+                i += 1
+                self.code(buf, lang)
+                continue
+
+            # списки
+            if re.match(r"^[-*]\s+", stripped) or re.match(r"^\d+[.)]\s+", stripped):
+                ordered = bool(re.match(r"^\d+[.)]\s+", stripped))
+                items = []
+                while i < n:
+                    s = lines[i].strip()
+                    mm = re.match(r"^(?:[-*]|\d+[.)])\s+(.*)$", s)
+                    if mm:
+                        items.append(mm.group(1).rstrip())
+                        i += 1
+                    elif s and lines[i].startswith(("  ", "\t")) and items:
+                        items[-1] += " " + s
+                        i += 1
+                    else:
+                        break
+                self.list_block(items, ordered)
+                continue
+
+            # таблица
+            if stripped.startswith("|"):
+                rows = []
+                while i < n and lines[i].strip().startswith("|"):
+                    raw = lines[i].strip().strip("|")
+                    cells = [c.strip() for c in raw.split("|")]
+                    if not re.match(r"^:?-{2,}:?$", cells[0].replace(" ", "")):
+                        rows.append(cells)
+                    i += 1
+                if rows:
+                    width = max(len(r) for r in rows)
+                    rows = [r + [""] * (width - len(r)) for r in rows]
+                    self.table(rows)
+                continue
+
+            # цитата
+            if stripped.startswith(">"):
+                buf = []
+                while i < n and lines[i].strip().startswith(">"):
+                    buf.append(lines[i].strip()[1:].strip())
+                    i += 1
+                self.quote(buf)
+                continue
+
+            # абзац
+            buf = []
+            while i < n:
+                s = lines[i].strip()
+                if not s:
+                    break
+                if s.startswith(("##", "###", ":::", "```", "|", ">")):
+                    break
+                if re.match(r"^[-*]\s+", s) or re.match(r"^\d+[.)]\s+", s):
+                    break
+                buf.append(s)
+                i += 1
+            self.paragraph(buf)
+
+        self._close_divs()
+        self.warnings.extend(["незакрытый блок :::" for _ in self.divs])
+        self._close_divs()
+        self._close_theory()
+
+        if self.warnings:
+            for w in self.warnings:
+                print("  ! %s" % w)
+        return "\n".join(self.out)
+
+
+def render_md(text):
+    return Renderer().render(text)
+
+
+# --------------------------------------------------------------------------- #
+#  Шаблоны страниц
+# --------------------------------------------------------------------------- #
+
+def head(title, rel, desc=""):
+    desc_html = '\n<meta name="description" content="%s">' % html.escape(desc, quote=True) if desc else ""
+    return (
+        "<!DOCTYPE html>\n"
+        '<html lang="ru">\n'
+        "<head>\n"
+        '<meta charset="UTF-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+        "<title>%s</title>%s\n"
+        '<link rel="stylesheet" href="%sassets/style.css">\n'
+        '<link rel="icon" href="%s">\n'
+        "</head>\n" % (html.escape(title), desc_html, rel, FAVICON)
+    )
+
+
+def lesson_page(title, num, grade_num, desc, body, rel, kind, pager=""):
+    kind_label = "теория" if kind == "theory" else "практика"
+    sub_label = "базовый уровень" if kind == "theory" else "практика"
+    if kind == "theory":
+        cta = '<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>'
+    else:
+        cta = '<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>'
+
+    return (
+        head("%s — %s класс · Информатика" % (title, grade_num), rel, desc)
+        + "<body>\n"
+        '<div class="container">\n'
+        '<a href="../index.html" class="back">← К темам %s класса</a>\n'
+        '<a href="../../index.html" class="back">← На главную</a>\n'
+        "<h1>%s</h1>\n"
+        '<p class="subtitle">§ %s · %s класс · %s</p>\n'
+        "%s\n"
+        "%s\n"
+        "%s\n"
+        "</div>\n"
+        "</body>\n"
+        "</html>\n"
+        % (grade_num, html.escape(title), num, grade_num, sub_label, body, cta, pager)
+    )
+
+
+def pager_html(prev_t, next_t):
+    left = (
+        '<a href="../%s/theory.html"><span class="dir">Предыдущая тема</span>%s</a>'
+        % (prev_t["slug"], html.escape(prev_t["title"]))
+        if prev_t else '<span style="flex:1 1 200px"></span>'
+    )
+    right = (
+        '<a class="next" href="../%s/theory.html"><span class="dir">Следующая тема</span>%s</a>'
+        % (next_t["slug"], html.escape(next_t["title"]))
+        if next_t else ""
+    )
+    return '<nav class="pager">%s%s</nav>' % (left, right)
+
+
+# --------------------------------------------------------------------------- #
+#  Страницы
+# --------------------------------------------------------------------------- #
+
+def build_home(data):
+    site = data["site"]
+    cards = []
+    for grade_dir in ("7-class", "8-class", "9-class", "10-class", "11-class"):
+        g = data[grade_dir]
+        cards.append(
+            '<a href="%s/index.html" class="card %s">\n'
+            '  <div class="class-num">%s</div>\n'
+            '  <div class="class-label">класс</div>\n'
+            '  <div class="topics">%s</div>\n'
+            "</a>" % (grade_dir, g["accent"], g["classNum"], g["cardTopics"])
+        )
+
+    trainers = []
+    for t in data["trainers"]:
+        trainers.append(
+            '<a href="trainers/%s.html" class="card %s">\n'
+            '  <div class="class-num">%s</div>\n'
+            '  <div class="class-label">%s</div>\n'
+            '  <div class="topics">%s</div>\n'
+            "</a>" % (t["slug"], t["accent"], t["icon"], t["label"], t["desc"])
+        )
+
+    body = (
+        '<body class="page-home">\n'
+        "<header>\n"
+        "  <h1>%s</h1>\n"
+        '  <p class="subtitle">%s</p>\n'
+        "</header>\n"
+        '<main class="classes">\n'
+        "%s\n"
+        "</main>\n"
+        '<section class="trainers">\n'
+        '  <div class="trainers-head">\n'
+        "    <h2>🎮 Тренажёры</h2>\n"
+        '    <p>Проверь себя в интерактивной форме</p>\n'
+        "  </div>\n"
+        '  <div class="trainer-grid" style="margin-top:24px">\n'
+        "%s\n"
+        "  </div>\n"
+        "</section>\n"
+        "<footer>© Информатика 7–11 · Базовый уровень · %s</footer>\n"
+        "</body>\n</html>\n"
+        % (site["title"], site["subtitle"], "\n".join(cards), "\n".join(trainers), site["author"])
+    )
+    page = head(site["title"] + " — 7–11 класс", "", "Школьный сайт по информатике: теория и практика для 7–11 классов.")
+    (ROOT / "index.html").write_text(page + body, encoding="utf-8")
+
+
+def build_grade(grade_dir, g):
+    rows = []
+    for chapter in g.get("chapters", []):
+        topics_html = []
+        for t in chapter["topics"]:
+            topics_html.append(
+                '<div class="topic">\n'
+                '  <div class="topic-num">%s</div>\n'
+                '  <div class="topic-info"><h3>%s</h3><p>%s</p></div>\n'
+                '  <div class="topic-links">'
+                '<a href="%s/theory.html">📖 Теория</a>'
+                '<a href="%s/practice.html" class="practice-link">🎯 Практика</a>'
+                "</div>\n"
+                "</div>" % (t["num"], html.escape(t["title"]), html.escape(t["desc"]), t["slug"], t["slug"])
+            )
+        rows.append(
+            '<div class="chapter">\n'
+            '  <div class="chapter-title">%s</div>\n'
+            '  <div class="topics">\n%s\n  </div>\n'
+            "</div>" % (html.escape(chapter["title"]), "\n".join(topics_html))
+        )
+
+    if not rows:
+        planned = g.get("cardTopics", "").replace("<br>", " · ")
+        body_inner = (
+            '<div class="soon-wrap">\n'
+            '  <div class="soon-icon">🚧</div>\n'
+            "  <p>Материалы для этого класса ещё готовятся. Совсем скоро здесь появятся конспекты и задания.</p>\n"
+            "  <p class=\"muted\" style=\"margin-top:8px\">Планируется: %s</p>\n"
+            '  <a href="../index.html" class="practice-btn secondary">На главную</a>\n'
+            "</div>" % html.escape(planned)
+        )
+    else:
+        body_inner = "\n".join(rows)
+
+    page = head("%s — Информатика" % g["title"], "../", g.get("subtitle", "")) + (
+        "<body>\n"
+        '<div class="container">\n'
+        '<a href="../index.html" class="back">← На главную</a>\n'
+        "<h1>%s</h1>\n"
+        '<p class="subtitle">%s</p>\n'
+        "%s\n"
+        "</div>\n"
+        "</body>\n</html>\n" % (g["title"], html.escape(g.get("subtitle", "")), body_inner)
+    )
+    target = ROOT / grade_dir / "index.html"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(page, encoding="utf-8")
+
+
+def build_lessons(grade_dir, g):
+    flat = []
+    for chapter in g.get("chapters", []):
+        flat.extend(chapter["topics"])
+
+    missing = []
+    for idx, t in enumerate(flat):
+        slug = t["slug"]
+        topic_dir = ROOT / grade_dir / slug
+        (topic_dir).mkdir(parents=True, exist_ok=True)
+
+        src_dir = CONTENT / grade_dir / slug
+        prev_t = flat[idx - 1] if idx > 0 else None
+        next_t = flat[idx + 1] if idx + 1 < len(flat) else None
+
+        theory_src = src_dir / "theory.md"
+        practice_src = src_dir / "practice.md"
+        theory_manual = src_dir / "theory.html"
+        practice_manual = src_dir / "practice.html"
+
+        if theory_manual.exists():
+            # ручная страница важнее собранной из Markdown
+            shutil.copyfile(str(theory_manual), str(topic_dir / "theory.html"))
+        elif theory_src.exists():
+            body = render_md(theory_src.read_text(encoding="utf-8"))
+            (topic_dir / "theory.html").write_text(
+                lesson_page(t["title"], t["num"], g["classNum"], t["desc"], body, "../../", "theory"),
+                encoding="utf-8",
+            )
+        else:
+            missing.append(str(theory_src.relative_to(ROOT)))
+
+        if practice_manual.exists():
+            shutil.copyfile(str(practice_manual), str(topic_dir / "practice.html"))
+        elif practice_src.exists():
+            body = render_md(practice_src.read_text(encoding="utf-8"))
+            (topic_dir / "practice.html").write_text(
+                lesson_page(t["title"], t["num"], g["classNum"], t["desc"], body, "../../", "practice",
+                            pager_html(prev_t, next_t)),
+                encoding="utf-8",
+            )
+        else:
+            missing.append(str(practice_src.relative_to(ROOT)))
+
+    return missing
+
+
+def check_links():
+    problems = []
+    for path in sorted(ROOT.rglob("*.html")):
+        rel = path.relative_to(ROOT)
+        if any(part.startswith(".") for part in rel.parts):
+            continue
+        # исходники в content/ лежат «не на своих» местах — их не проверяем
+        if rel.parts and rel.parts[0] == "content":
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for m in re.finditer(r'(?:href|src)="([^"]+)"', text):
+            target = m.group(1)
+            if target.startswith(("http://", "https://", "mailto:", "data:", "#", "tel:")):
+                continue
+            clean = target.split("#")[0].split("?")[0]
+            if not clean:
+                continue
+            resolved = (path.parent / clean).resolve()
+            if not resolved.exists():
+                problems.append("%s -> %s" % (rel.as_posix(), target))
+    return problems
+
+
+def main():
+    data = json.loads((CONTENT / "topics.json").read_text(encoding="utf-8"))
+
+    build_home(data)
+    print("  index.html")
+
+    for grade_dir in ("7-class", "8-class", "9-class", "10-class", "11-class"):
+        g = data[grade_dir]
+        build_grade(grade_dir, g)
+        print("  %s/index.html" % grade_dir)
+
+    missing = []
+    for grade_dir in ("7-class", "8-class"):
+        missing.extend(build_lessons(grade_dir, data[grade_dir]))
+
+    total = len(list(ROOT.rglob("*.html")))
+    print("\nГотово: %d HTML-страниц" % total)
+
+    if missing:
+        print("Нет исходников (%d):" % len(missing))
+        for m in missing:
+            print("  -", m)
+
+    if "--check" in sys.argv:
+        problems = check_links()
+        if problems:
+            print("\nБитые ссылки (%d):" % len(problems))
+            for p in problems:
+                print("  -", p)
+            return 1
+        print("\nСсылки в порядке.")
+
+
+if __name__ == "__main__":
+    sys.exit(main() or 0)

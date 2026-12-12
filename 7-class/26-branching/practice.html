@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ветвление. Разветвляющиеся алгоритмы — 7 класс · Информатика</title>
+<meta name="description" content="Полная и неполная форма ветвления, условия, вложенные ветвления.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 7 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Ветвление. Разветвляющиеся алгоритмы</h1>
+<p class="subtitle">§ 6.4 · 7 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Сначала определите, какие условия нужно проверить и какие ветки предусмотреть. Ответы открываются кнопкой — проверяйтесь после того, как записали свой вариант.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Запишите на Python условия:</p>
+<ul>
+<li>число <code>a</code> больше числа <code>b</code>;</li>
+<li>число <code>n</code> чётное;</li>
+<li>число <code>x</code> находится в диапазоне от 1 до 10 включительно;</li>
+<li>число <code>k</code> не равно нулю.</li>
+</ul>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<ul>
+<li><code>a &gt; b</code></li>
+<li><code>n % 2 == 0</code></li>
+<li><code>x &gt;= 1 and x &lt;= 10</code> (или <code>1 &lt;= x &lt;= 10</code>)</li>
+<li><code>k != 0</code></li>
+</ul>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Определите, что получится в результате: <code>True</code> или <code>False</code>?</p>
+<ul>
+<li><code>10 &gt; 3 and 2 &gt; 7</code></li>
+<li><code>not (4 == 4)</code></li>
+<li><code>5 != 5 or 7 &gt; 2</code></li>
+</ul>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<ul>
+<li><code>False</code>: первое условие истинно, второе ложно, а <code>and</code> требует истинности обоих.</li>
+<li><code>False</code>: <code>4 == 4</code> — истина, <code>not</code> её меняет.</li>
+<li><code>True</code>: первое ложно, но второе истинно, а <code>or</code> достаточно одного.</li>
+</ul>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Напишите программу: пользователь вводит пароль, и если он равен <code>python</code>, программа выводит <code>Доступ разрешён</code>, иначе — <code>Доступ запрещён</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>parol = input(&quot;Пароль: &quot;)
+if parol == &quot;python&quot;:
+    print(&quot;Доступ разрешён&quot;)
+else:
+    print(&quot;Доступ запрещён&quot;)</code></pre>
+<p>Сравнивать нужно через <code>==</code>; сравнение строк учитывает регистр, поэтому <code>Python</code> пароль не подойдёт.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Выполните трассировку программы при <code>ball = 15</code>:</p>
+<pre><code>ball = 15
+if ball &gt;= 18:
+    mark = 5
+elif ball &gt;= 14:
+    mark = 4
+elif ball &gt;= 10:
+    mark = 3
+else:
+    mark = 2
+print(mark)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Шаг</th><th>Проверка</th><th>Результат</th><th>Что происходит</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>15 &gt;= 18</code></td><td>False</td><td>идём к следующей проверке</td></tr>
+<tr><td>2</td><td><code>15 &gt;= 14</code></td><td>True</td><td><code>mark = 4</code>, остальные ветки пропускаются</td></tr>
+<tr><td>3</td><td><code>15 &gt;= 10</code></td><td>не проверяется</td><td>—</td></tr>
+<tr><td>4</td><td>else</td><td>не выполняется</td><td>—</td></tr>
+</tbody></table></div>
+<p>Программа выведет <code>4</code>. Если бы баллов было 20, сработала бы первая проверка и вывелось <code>5</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Найдите две ошибки в программе:</p>
+<pre><code>a = 5
+if a = 5:
+print(&quot;Пять&quot;)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Первая ошибка: вместо сравнения записано присваивание. Нужно <code>if a == 5:</code>.</p>
+<p>Вторая ошибка: у команды <code>print</code> нет отступа, поэтому Python не считает её частью ветки.</p>
+<p>Исправленный вариант:</p>
+<pre><code>a = 5
+if a == 5:
+    print(&quot;Пять&quot;)</code></pre>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Напишите программу, которая вводит три числа и выводит наибольшее из них.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = int(input())
+b = int(input())
+c = int(input())
+if a &gt;= b and a &gt;= c:
+    print(&quot;Наибольшее:&quot;, a)
+elif b &gt;= c:
+    print(&quot;Наибольшее:&quot;, b)
+else:
+    print(&quot;Наибольшее:&quot;, c)</code></pre>
+<p>Можно решить и вложенными ветвлениями: сначала сравнить <code>a</code> и <code>b</code>, затем победителя — с <code>c</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Ученик сдал работу, если набрал не меньше 10 баллов. Напишите программу с неполной формой ветвления: при достаточном количестве баллов печатается <code>Сдал</code>, а при недостаточном — ничего. Что выведет программа при 7 баллах?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>ball = int(input(&quot;Баллы: &quot;))
+if ball &gt;= 10:
+    print(&quot;Сдал&quot;)</code></pre>
+<p>При 7 баллах условие <code>7 &gt;= 10</code> ложно, ветка не выполняется, и программа не выведет ничего — окно просто закроется без сообщения.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Выполните трассировку и запишите, что будет выведено:</p>
+<pre><code>a = 3
+b = 10
+if a &gt; b:
+    a = a + 1
+if b &gt; 5:
+    b = b - 2
+print(a, b)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Шаг</th><th>Проверка или команда</th><th>a</th><th>b</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>a = 3</code></td><td>3</td><td>—</td></tr>
+<tr><td>2</td><td><code>b = 10</code></td><td>3</td><td>10</td></tr>
+<tr><td>3</td><td><code>a &gt; b</code> → <code>3 &gt; 10</code></td><td>3</td><td>10</td></tr>
+<tr><td>4</td><td>условие ложно, <code>a</code> не меняется</td><td>3</td><td>10</td></tr>
+<tr><td>5</td><td><code>b &gt; 5</code> → <code>10 &gt; 5</code></td><td>3</td><td>10</td></tr>
+<tr><td>6</td><td><code>b = b - 2</code></td><td>3</td><td>8</td></tr>
+</tbody></table></div>
+<p>Выведено будет <code>3 8</code>. Ветвления независимы друг от друга: ложное первое условие не мешает выполниться второму.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Проверяя программу с ветвлением, придумайте данные для <b>каждой</b> ветки: когда условие истинно и когда ложно. Если какая-то ветка ни разу не выполнилась при проверке, ошибка может прятаться именно там.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../25-linear-algorithms/theory.html"><span class="dir">Предыдущая тема</span>Следование. Линейные алгоритмы</a><a class="next" href="../27-cycles/theory.html"><span class="dir">Следующая тема</span>Повторение. Циклические алгоритмы</a></nav>
+</div>
+</body>
+</html>

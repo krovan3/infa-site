@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Синтаксис Python — 8 класс · Информатика</title>
+<meta name="description" content="Структура программы, отступы, комментарии, ввод и вывод данных, ошибки.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Синтаксис Python</h1>
+<p class="subtitle">§ 3.2 · 8 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Здесь важно уметь читать программу «как компьютер»: сверху вниз, строка за строкой. Там, где нужен ввод, считайте, что пользователь набрал указанное в задаче значение.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Что выведет программа?</p>
+<pre><code>print(&quot;2 + 2&quot;)
+print(2 + 2)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Первая команда печатает текст в кавычках, вторая — результат сложения.</p>
+<pre><code>2 + 2
+4</code></pre>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Что выведет программа?</p>
+<pre><code>name = &quot;Аня&quot;
+grade = 8
+print(f&quot;{name} учится в {grade} классе&quot;)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>f-строка подставляет значения переменных вместо <code>{name}</code> и <code>{grade}</code>:</p>
+<p><code>Аня учится в 8 классе</code></p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Что выведет программа?</p>
+<pre><code>a = 7
+b = 3
+print(f&quot;{a} + {b} = {a + b}&quot;)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Внутри фигурных скобок стоит выражение <code>a + b</code>, оно вычисляется: 7 + 3 = 10.</p>
+<p><code>7 + 3 = 10</code></p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Почему эта программа не запустится и как её исправить?</p>
+<pre><code>if 5 &gt; 3:
+print(&quot;Да&quot;)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Пропущен отступ после строки с условием — Python выдаст <code>IndentationError: expected an indented block</code>.</p>
+<p>Правильно:</p>
+<pre><code>if 5 &gt; 3:
+    print(&quot;Да&quot;)</code></pre>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Что выведет программа, если пользователь введёт имя «Мир»?</p>
+<pre><code>name = input()
+print(&quot;Привет,&quot;, name)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>input()</code> прочитает введённый текст, а <code>print</code> выведет его через пробел после слова «Привет,».</p>
+<p><code>Привет, Мир</code></p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Что выведет программа?</p>
+<pre><code># print(&quot;Это не выполнится&quot;)
+print(&quot;Это выполнится&quot;)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Первая строка — комментарий, Python её пропускает. Выполнится только вторая команда.</p>
+<p><code>Это выполнится</code></p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Что выведет программа?</p>
+<pre><code>print(&quot;a&quot;, &quot;b&quot;, sep=&quot;-&quot;)
+print(&quot;Ответ: &quot;, end=&quot;&quot;)
+print(42)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>sep="-"</code> ставит дефис между аргументами, а <code>end=""</code> отменяет перевод строки после второго вывода.</p>
+<pre><code>a-b
+Ответ: 42</code></pre>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Напишите программу, которая спрашивает имя и возраст и выводит строку вида: «Коля, тебе 13 лет». Используйте f-строку.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>name = input(&quot;Ваше имя: &quot;)
+age = int(input(&quot;Ваш возраст: &quot;))
+print(f&quot;{name}, тебе {age} лет&quot;)</code></pre>
+<p>Если ввести «Коля» и 13, программа выведет <code>Коля, тебе 13 лет</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>Что выведет программа?</p>
+<pre><code>x = 5
+x = 10
+print(x)
+print(x + 1)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Команды выполняются сверху вниз: сначала в x записывается 5, затем значение заменяется на 10. Поэтому первый <code>print</code> выведет <code>10</code>, второй — <code>11</code>.</p>
+<pre><code>10
+11</code></pre>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Выполняйте программу построчно и ведите таблицу: слева строка, справа то, что попадает на экран. Тогда легко увидеть, что <code>print("5")</code> печатает текст, а <code>print(5)</code> — число, и что отступ после <code>if</code> обязателен.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../09-programming-basics/theory.html"><span class="dir">Предыдущая тема</span>Основы программирования</a><a class="next" href="../11-variables-types/theory.html"><span class="dir">Следующая тема</span>Переменные и типы данных</a></nav>
+</div>
+</body>
+</html>

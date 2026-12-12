@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Формирование изображения на экране — 7 класс · Информатика</title>
+<meta name="description" content="Пиксель, разрешение, глубина цвета, видеопамять и частота обновления экрана.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 7 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Формирование изображения на экране</h1>
+<p class="subtitle">§ 4.1 · 7 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Сначала выпишите, что дано: W, H и i. Потом подставьте числа в формулу V = W × H × i и только после этого переводите биты в байты и килобайты.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Изображение имеет размер 640 × 480 пикселей, глубина цвета — 8 бит. Найдите его объём в байтах и килобайтах.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>V = 640 × 480 × 8 = 2 457 600 бит.</p>
+<p>2 457 600 ÷ 8 = <b>307 200 байт</b>; 307 200 ÷ 1024 = <b>300 Кбайт</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Экран работает в режиме 1280 × 1024 при глубине цвета 32 бита. Сколько видеопамяти требуется для одной страницы? Ответ дайте в мегабайтах.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>V = 1280 × 1024 × 32 = 41 943 040 бит.</p>
+<p>41 943 040 ÷ 8 = 5 242 880 байт = 5120 Кбайт = <b>5 Мбайт</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Сколько цветов может содержать изображение, если на один пиксель отводится 6 бит? А если 10 бит?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>N = 2⁶ = <b>64 цвета</b>; N = 2¹⁰ = <b>1024 цвета</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Изображение размером 512 × 512 пикселей содержит 256 цветов. Найдите его объём в килобайтах.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>256 цветов ⇒ i = 8 бит. V = 512 × 512 × 8 = 2 097 152 бит.</p>
+<p>2 097 152 ÷ 8 = 262 144 байт; 262 144 ÷ 1024 = <b>256 Кбайт</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Сколько видеопамяти займёт кадр Full HD (1920 × 1080) при глубине цвета 24 бита? Ответ дайте в мегабайтах, округлив до сотых.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>V = 1920 × 1080 × 24 = 49 766 400 бит.</p>
+<p>49 766 400 ÷ 8 = 6 220 800 байт; 6 220 800 ÷ 1024 = 6075 Кбайт; 6075 ÷ 1024 ≈ <b>5,93 Мбайт</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Монитор обновляет изображение с частотой 75 Гц. Сколько кадров он покажет за 1 минуту?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>За одну секунду — 75 кадров, за минуту — 75 × 60 = <b>4500 кадров</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Сравните объёмы двух изображений: первое — 1024 × 768 при глубине 8 бит, второе — 512 × 384 при глубине 32 бита. Какое из них больше?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Первое: 1024 × 768 × 8 = 6 291 456 бит.</p>
+<p>Второе: 512 × 384 × 32 = 6 291 456 бит.</p>
+<p>Объёмы <b>равны</b>: 6 291 456 бит = 786 432 байта = 768 Кбайт у каждого.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Изображение 128 × 128 пикселей занимает 16 Кбайт. Определите глубину цвета и число цветов.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>16 Кбайт = 16 384 байта = 131 072 бита; пикселей: 128 × 128 = 16 384.</p>
+<p>i = 131 072 ÷ 16 384 = <b>8 бит</b>, значит N = 2⁸ = <b>256 цветов</b>.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Порядок перевода: биты → байты (÷ 8) → Кбайты (÷ 1024) → Мбайты (÷ 1024). Если число цветов не является степенью двойки, проверьте условие задачи: возможно, там указана глубина цвета, а не количество цветов.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../17-text-params/theory.html"><span class="dir">Предыдущая тема</span>Оценка параметров текстовых документов</a><a class="next" href="../19-computer-graphics/theory.html"><span class="dir">Следующая тема</span>Компьютерная графика</a></nav>
+</div>
+</body>
+</html>

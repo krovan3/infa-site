@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Условный оператор — 8 класс · Информатика</title>
+<meta name="description" content="if, elif, else, операции сравнения, and/or/not, вложенные условия.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Условный оператор</h1>
+<p class="subtitle">§ 3.5 · 8 класс · базовый уровень</p>
+<div class="theory-block">
+<h2>📖 Что такое условие</h2>
+<p>До сих пор программы выполнялись по порядку, строка за строкой. Но часто нужно, чтобы программа <b>выбирала</b>, что делать дальше. Такой выбор называется <b>ветвлением</b>, а команда, которая его выполняет, — <b>условным оператором</b>.</p>
+<p><b>Условие</b> — это выражение, которое может быть истинным или ложным. В Python для этого есть тип <b>bool</b> с двумя значениями: <code>True</code> (истина) и <code>False</code> (ложь). Например, <code>5 &gt; 3</code> — истина, а <code>2 == 7</code> — ложь.</p>
+</div>
+<div class="theory-block">
+<h2>⚖️ Операции сравнения</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Операция</th><th>Знак</th><th>Пример</th><th>Результат</th></tr></thead>
+<tbody>
+<tr><td>больше</td><td><code>&gt;</code></td><td><code>7 &gt; 4</code></td><td><code>True</code></td></tr>
+<tr><td>меньше</td><td><code>&lt;</code></td><td><code>7 &lt; 4</code></td><td><code>False</code></td></tr>
+<tr><td>больше или равно</td><td><code>&gt;=</code></td><td><code>5 &gt;= 5</code></td><td><code>True</code></td></tr>
+<tr><td>меньше или равно</td><td><code>&lt;=</code></td><td><code>5 &lt;= 4</code></td><td><code>False</code></td></tr>
+<tr><td>равно</td><td><code>==</code></td><td><code>3 == 3</code></td><td><code>True</code></td></tr>
+<tr><td>не равно</td><td><code>!=</code></td><td><code>3 != 3</code></td><td><code>False</code></td></tr>
+</tbody></table></div>
+<p>Сравнение записывается знаком <code>==</code>, а присваивание — знаком <code>=</code>. Это разные операции, и путать их нельзя.</p>
+</div>
+<div class="theory-block">
+<h2>🔀 Операторы if, elif и else</h2>
+<p>После слова <b>if</b> (если) записывается условие, затем двоеточие, а тело — с отступом. Простой выбор из двух вариантов:</p>
+<pre><code>age = int(input(&quot;Сколько вам лет? &quot;))
+if age &gt;= 18:
+    print(&quot;Взрослый&quot;)
+else:
+    print(&quot;Ребёнок&quot;)</code></pre>
+<p>Если вариантов больше двух, используют <b>elif</b> (сокращение от else if). Проверки идут сверху вниз и останавливаются на первом истинном условии:</p>
+<pre><code>mark = int(input(&quot;Оценка: &quot;))
+if mark == 5:
+    print(&quot;Отлично&quot;)
+elif mark == 4:
+    print(&quot;Хорошо&quot;)
+else:
+    print(&quot;Нужно повторить&quot;)</code></pre>
+</div>
+<div class="theory-block">
+<h2>🔗 Логические операции and, or, not</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Операция</th><th>Запись</th><th>Истинна, когда...</th></tr></thead>
+<tbody>
+<tr><td>И</td><td><code>and</code></td><td>истинны оба условия</td></tr>
+<tr><td>ИЛИ</td><td><code>or</code></td><td>истинно хотя бы одно условие</td></tr>
+<tr><td>НЕ</td><td><code>not</code></td><td>условие ложно</td></tr>
+</tbody></table></div>
+<p>Так, при <code>x = 7</code> выражение <code>x &gt; 5 and x &lt; 10</code> даёт <code>True</code>, <code>x &lt; 5 or x &gt; 6</code> — тоже <code>True</code>, а <code>not (x == 7)</code> — <code>False</code>.</p>
+<div class="example">
+<div class="example-title">Пример 1: попадание в диапазон</div>
+<pre><code>n = int(input(&quot;Введите число: &quot;))
+if n &gt;= 1 and n &lt;= 10:
+    print(&quot;Число в диапазоне&quot;)
+else:
+    print(&quot;Число вне диапазона&quot;)</code></pre>
+<p>Для <code>n = 5</code> истинны обе части условия, поэтому выводится <code>Число в диапазоне</code>. Для <code>n = 15</code> вторая часть ложна — программа ответит <code>Число вне диапазона</code>.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>🪆 Вложенные условия</h2>
+<p>Внутри одного <code>if</code> можно записать другой <code>if</code>. Каждый уровень вложенности добавляет отступ, и внутренняя проверка выполняется только тогда, когда истинна внешняя.</p>
+<div class="example">
+<div class="example-title">Пример 2: двойная проверка</div>
+<pre><code>score = int(input(&quot;Баллы: &quot;))
+if score &gt;= 50:
+    if score &gt;= 80:
+        print(&quot;Отлично&quot;)
+    else:
+        print(&quot;Зачёт&quot;)
+else:
+    print(&quot;Незачёт&quot;)</code></pre>
+<p>При <code>score = 85</code> внешняя проверка истинна, затем истинна и внутренняя — вывод <code>Отлично</code>. При <code>score = 60</code> внутренняя ложна — вывод <code>Зачёт</code>. При <code>score = 30</code> до внутренней проверки дело не доходит: вывод <code>Незачёт</code>.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>⚠️ Типичные ошибки</h2>
+<div class="warning">
+<ul>
+<li><code>=</code> — присваивание, <code>==</code> — сравнение. Запись <code>if x = 5:</code> вызовет ошибку.</li>
+<li>После условия нужно двоеточие, а тело — с отступом, иначе появится <code>IndentationError</code>.</li>
+<li>В цепочке <code>if</code>–<code>elif</code> более «сильные» условия ставьте выше, иначе до них не дойдёт очередь.</li>
+<li>Логическое И записывается словом <code>and</code>, а не значком <code>&amp;</code>.</li>
+</ul>
+</div>
+</div>
+<div class="theory-block">
+<h2>✅ Что нужно запомнить</h2>
+<ul>
+<li>Условие принимает одно из значений: <code>True</code> или <code>False</code>.</li>
+<li><code>if</code> выполняет блок при истине, <code>else</code> — при лжи, <code>elif</code> добавляет новые варианты.</li>
+<li>Сравнение — это <code>==</code>, присваивание — <code>=</code>, а тело любого блока пишется с отступом.</li>
+<li><code>and</code>, <code>or</code>, <code>not</code> объединяют и изменяют условия.</li>
+<li>Вложенные условия нужны, когда внутри одного выбора появляется второй.</li>
+</ul>
+</div>
+<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>
+
+</div>
+</body>
+</html>

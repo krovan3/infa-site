@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Законы алгебры логики — 8 класс · Информатика</title>
+<meta name="description" content="Тождества и упрощение выражений, законы де Моргана, доказательство равносильности.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Законы алгебры логики</h1>
+<p class="subtitle">§ 1.5 · 8 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В каждом задании записывайте, какой закон вы применили на каждом шаге. Так решение можно проверить, а ошибку — найти сразу. Проверять ответ удобно подстановкой крайних значений: A = 0 и A = 1.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Упростите выражение A ∧ (A ∨ B).</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>По закону поглощения A ∧ (A ∨ B) = <b>A</b>.</p>
+<p>Проверка: если A = 1, то (1 ∨ B) = 1 и 1 ∧ 1 = 1; если A = 0, то 0 ∧ (0 ∨ B) = 0. Значение всегда равно A.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Упростите выражение A ∨ (A ∧ B).</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>По второму закону поглощения A ∨ (A ∧ B) = <b>A</b>.</p>
+<p>Проверка: при A = 1 выражение равно 1; при A = 0 равно 0 ∨ 0 = 0. Совпадает с A.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Упростите выражение ¬(¬A).</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>По закону двойного отрицания ¬(¬A) = <b>A</b>.</p>
+<p>Отрицание, применённое дважды, возвращает исходное значение.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Упростите выражение ¬(A ∨ B).</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>По второму закону де Моргана ¬(A ∨ B) = <b>¬A ∧ ¬B</b>.</p>
+<p>Проверка: при A = 0, B = 0 левая часть равна ¬0 = 1, правая — 1 ∧ 1 = 1. При A = 1, B = 0: слева ¬1 = 0, справа 0 ∧ 1 = 0.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Упростите выражение A ∧ (B ∨ ¬B).</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>По закону исключённого третьего B ∨ ¬B = 1. Тогда выражение равно A ∧ 1 = <b>A</b>.</p>
+<p>Проверка: A ∧ (B ∨ ¬B) истинно только тогда, когда A = 1, — это и есть A.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Упростите выражение (A ∧ B) ∨ (¬A ∧ B).</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Применим распределительный закон в обратную сторону — вынесем B за скобки:</p>
+<p>(A ∧ B) ∨ (¬A ∧ B) = B ∧ (A ∨ ¬A).</p>
+<p>Так как A ∨ ¬A = 1, получаем B ∧ 1 = <b>B</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Упростите выражение (A ∨ B) ∧ (A ∨ ¬B).</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вынесем A за скобки по распределительному закону:</p>
+<p>(A ∨ B) ∧ (A ∨ ¬B) = A ∨ (B ∧ ¬B).</p>
+<p>По закону противоречия B ∧ ¬B = 0, значит A ∨ 0 = <b>A</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Докажите таблицей истинности, что A → B ≡ ¬A ∨ B.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>A → B</th><th>¬A</th><th>¬A ∨ B</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p>Столбцы «A → B» и «¬A ∨ B» совпадают на всех наборах, значит выражения равносильны.</p>
+<p>Это очень полезное тождество: импликацию всегда можно заменить на дизъюнкцию с отрицанием.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>Упростите выражение ¬A ∨ (A ∧ B).</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>По распределительному закону:</p>
+<p>¬A ∨ (A ∧ B) = (¬A ∨ A) ∧ (¬A ∨ B).</p>
+<p>Так как ¬A ∨ A = 1, остаётся 1 ∧ (¬A ∨ B) = <b>¬A ∨ B</b>.</p>
+<p>Ответ можно записать и как A → B. Проверка: при A = 0 выражение равно 1, при A = 1 равно B — так же ведёт себя ¬A ∨ B.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>При упрощении помогают два вопроса: «можно ли вынести общий множитель?» и «есть ли пара вида X ∨ ¬X?». Чаще всего достаточно этих двух шагов, а законы де Моргана нужны, чтобы перенести отрицание на отдельные переменные.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../04-logic-basics/theory.html"><span class="dir">Предыдущая тема</span>Основы логики</a><a class="next" href="../06-logic-elements/theory.html"><span class="dir">Следующая тема</span>Логические элементы</a></nav>
+</div>
+</body>
+</html>

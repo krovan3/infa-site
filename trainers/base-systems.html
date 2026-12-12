@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр: Системы счисления</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    min-height: 100vh; color: #e2e8f0;
+    display: flex; flex-direction: column; align-items: center; padding: 24px; gap: 24px;
+  }
+  h1 {
+    font-size: clamp(22px, 4vw, 34px); font-weight: 800;
+    background: linear-gradient(90deg, #fbbf24, #f472b6);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; text-align: center;
+  }
+  .back { color: #94a3b8; text-decoration: none; font-size: 14px; }
+  .back:hover { color: #fbbf24; }
+  .stats {
+    display: flex; gap: 24px; flex-wrap: wrap; justify-content: center;
+    background: rgba(30,41,59,0.7); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 16px; padding: 14px 28px;
+  }
+  .stat { text-align: center; }
+  .stat-value { font-size: 24px; font-weight: 800; color: #fbbf24; }
+  .stat-value.good { color: #34d399; }
+  .stat-value.bad { color: #f87171; }
+  .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #64748b; margin-top: 4px; }
+  .difficulty {
+    display: flex; gap: 8px; justify-content: center;
+    background: rgba(30,41,59,0.9); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 4px;
+  }
+  .difficulty button {
+    background: none; border: none; color: #94a3b8;
+    padding: 8px 18px; font-size: 14px; border-radius: 8px;
+    cursor: pointer; font-family: inherit; transition: all 0.2s;
+  }
+  .difficulty button.active { background: #fbbf24; color: #0f172a; font-weight: 700; }
+  .task-card {
+    max-width: 620px; width: 100%;
+    background: rgba(15,23,42,0.8); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 20px; padding: 44px 32px; text-align: center;
+  }
+  .task-label { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: #64748b; margin-bottom: 16px; }
+  .task-question { font-size: clamp(24px, 5vw, 40px); font-weight: 700; font-family: 'Courier New', monospace; margin-bottom: 24px; }
+  .task-question .num { color: #fbbf24; }
+  .task-question .arrow { color: #64748b; margin: 0 16px; font-size: 0.7em; }
+  .task-question .target { color: #f472b6; }
+  .attempts { font-size: 13px; color: #64748b; margin-bottom: 16px; min-height: 18px; }
+  .attempts .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 3px; background: rgba(148,163,184,0.3); transition: background 0.2s; }
+  .attempts .dot.used { background: #f87171; }
+  .answer-wrap { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  input[type="text"] {
+    background: rgba(30,41,59,0.9); border: 2px solid rgba(148,163,184,0.3);
+    color: #e2e8f0; padding: 14px 20px; border-radius: 12px; font-size: 22px;
+    font-family: 'Courier New', monospace; text-align: center; width: 200px;
+    outline: none; transition: border-color 0.2s;
+  }
+  input[type="text"]:focus { border-color: #fbbf24; }
+  input[type="text"].correct { border-color: #34d399; background: rgba(52,211,153,0.1); }
+  input[type="text"].wrong { border-color: #f87171; background: rgba(248,113,113,0.1); animation: shake 0.3s; }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+  button.primary {
+    background: #fbbf24; color: #0f172a; border: none; padding: 14px 32px;
+    border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer;
+    font-family: inherit; transition: transform 0.15s;
+  }
+  button.primary:hover { transform: scale(1.05); }
+  button.primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .feedback { margin-top: 20px; font-size: 16px; min-height: 24px; font-weight: 600; }
+  .feedback.ok { color: #34d399; }
+  .feedback.err { color: #f87171; }
+  .feedback.reveal { color: #fbbf24; }
+  .hint { margin-top: 8px; font-size: 14px; color: #64748b; }
+</style>
+</head>
+<body>
+  <a href="../index.html" class="back">← На главную</a>
+  <h1>🔢 Системы счисления</h1>
+
+  <div class="difficulty" id="difficulty">
+    <button data-level="easy" class="active">Легко</button>
+    <button data-level="medium">Средне</button>
+    <button data-level="hard">Сложно</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-value good" id="sScore">0</div><div class="stat-label">Верно</div></div>
+    <div class="stat"><div class="stat-value bad" id="sWrong">0</div><div class="stat-label">Ошибок</div></div>
+    <div class="stat"><div class="stat-value bad" id="sGiveUp">0</div><div class="stat-label">Сдался</div></div>
+    <div class="stat"><div class="stat-value" id="sStreak">0</div><div class="stat-label">Серия</div></div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-label">Переведи число</div>
+    <div class="task-question" id="question">…</div>
+    <div class="attempts" id="attempts"></div>
+    <div class="answer-wrap">
+      <input type="text" id="answer" autocomplete="off" spellcheck="false" placeholder="Ответ">
+      <button class="primary" id="checkBtn">Проверить</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+<script>
+  let level = 'easy';
+  let score = 0, wrong = 0, giveUp = 0, streak = 0;
+  let current = null;
+  let attemptOnTask = 0;
+  const MAX_ATTEMPTS = 3;
+
+  const questionEl = document.getElementById('question');
+  const answerEl = document.getElementById('answer');
+  const feedbackEl = document.getElementById('feedback');
+  const hintEl = document.getElementById('hint');
+  const attemptsEl = document.getElementById('attempts');
+  const checkBtn = document.getElementById('checkBtn');
+
+  const BASE_NAMES = { 2: '2-ю', 8: '8-ю', 10: '10-ю', 16: '16-ю' };
+
+  function randomInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+  function generateTask() {
+    let fromBase, toBase, decimalValue;
+    const easyPairs = [[10,2],[2,10],[10,8],[8,10],[10,16],[16,10]];
+    const mediumPairs = [[2,8],[8,2],[2,16],[16,2],[8,16],[16,8],[10,16],[16,10]];
+
+    if (level === 'easy') {
+      const pair = easyPairs[randomInt(0, easyPairs.length - 1)];
+      [fromBase, toBase] = pair;
+      decimalValue = randomInt(1, 31);
+    } else if (level === 'medium') {
+      const pair = mediumPairs[randomInt(0, mediumPairs.length - 1)];
+      [fromBase, toBase] = pair;
+      decimalValue = randomInt(1, 63);
+    } else {
+      const pair = mediumPairs[randomInt(0, mediumPairs.length - 1)];
+      [fromBase, toBase] = pair;
+      decimalValue = randomInt(1, 255);
+    }
+
+    const displayValue = decimalValue.toString(fromBase).toUpperCase();
+    const answer = decimalValue.toString(toBase).toUpperCase();
+
+    current = { fromBase, toBase, value: displayValue, answer };
+    attemptOnTask = 0;
+
+    questionEl.innerHTML =
+      `<span class="num">${displayValue}</span><sub style="font-size:0.5em;color:#64748b">${fromBase}</sub>` +
+      `<span class="arrow">→</span>` +
+      `<span class="target">?</span><sub style="font-size:0.5em;color:#64748b">${toBase}</sub>`;
+
+    answerEl.value = '';
+    answerEl.className = '';
+    answerEl.disabled = false;
+    answerEl.focus();
+    feedbackEl.textContent = '';
+    feedbackEl.className = 'feedback';
+    hintEl.textContent = `Переведи из ${BASE_NAMES[fromBase]} в ${BASE_NAMES[toBase]} систему счисления`;
+    checkBtn.disabled = false;
+    renderAttempts();
+  }
+
+  function renderAttempts() {
+    let html = 'Попытка ' + (attemptOnTask + 1) + ' из ' + MAX_ATTEMPTS + '&nbsp;&nbsp;';
+    for (let i = 0; i < MAX_ATTEMPTS; i++) {
+      html += `<span class="dot${i < attemptOnTask ? ' used' : ''}"></span>`;
+    }
+    attemptsEl.innerHTML = html;
+  }
+
+  function checkAnswer() {
+    if (!current || answerEl.disabled) return;
+    const userAnswer = answerEl.value.trim().toUpperCase();
+    if (!userAnswer) return;
+
+    if (userAnswer === current.answer) {
+      score++; streak++;
+      answerEl.classList.add('correct');
+      feedbackEl.textContent = '✅ Верно!';
+      feedbackEl.className = 'feedback ok';
+      answerEl.disabled = true; checkBtn.disabled = true;
+      setTimeout(generateTask, 800);
+      updateStats();
+      return;
+    }
+
+    wrong++; streak = 0; attemptOnTask++;
+    answerEl.classList.add('wrong');
+    setTimeout(() => answerEl.classList.remove('wrong'), 400);
+
+    if (attemptOnTask >= MAX_ATTEMPTS) {
+      giveUp++;
+      answerEl.disabled = true; checkBtn.disabled = true;
+      feedbackEl.textContent = `❌ Правильный ответ: ${current.answer}`;
+      feedbackEl.className = 'feedback reveal';
+      hintEl.textContent = 'Не расстраивайся — следующее задание будет новым.';
+      setTimeout(generateTask, 2000);
+    } else {
+      feedbackEl.textContent = `❌ Неверно. Осталось попыток: ${MAX_ATTEMPTS - attemptOnTask}`;
+      feedbackEl.className = 'feedback err';
+      answerEl.value = '';
+      answerEl.focus();
+    }
+
+    renderAttempts();
+    updateStats();
+  }
+
+  function updateStats() {
+    document.getElementById('sScore').textContent = score;
+    document.getElementById('sWrong').textContent = wrong;
+    document.getElementById('sGiveUp').textContent = giveUp;
+    document.getElementById('sStreak').textContent = streak;
+  }
+
+  checkBtn.addEventListener('click', checkAnswer);
+  answerEl.addEventListener('keydown', e => { if (e.key === 'Enter') checkAnswer(); });
+
+  document.getElementById('difficulty').addEventListener('click', e => {
+    if (e.target.tagName !== 'BUTTON') return;
+    document.querySelectorAll('#difficulty button').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    level = e.target.dataset.level;
+    generateTask();
+  });
+
+  generateTask();
+</script>
+</body>
+</html>

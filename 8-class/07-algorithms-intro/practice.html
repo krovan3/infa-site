@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Практикум: Исполнитель Робот — 8 класс</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    min-height: 100vh; color: #e2e8f0; padding: 24px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .container { max-width: 1000px; width: 100%; }
+  .back { display: inline-block; color: #94a3b8; text-decoration: none; font-size: 14px; margin-bottom: 16px; }
+  .back:hover { color: #34d399; }
+  h1 {
+    font-size: clamp(24px, 4vw, 34px); font-weight: 800;
+    background: linear-gradient(90deg, #34d399, #38bdf8);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; margin-bottom: 8px;
+  }
+  .subtitle { color: #94a3b8; font-size: 15px; margin-bottom: 24px; }
+  .game-area { display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; margin-bottom: 24px; }
+  .grid-container { background: rgba(15,23,42,0.8); border: 2px solid rgba(52,211,153,0.3); border-radius: 16px; padding: 16px; display: flex; justify-content: center; align-items: center; position: relative; }
+  .grid { display: grid; gap: 4px; }
+  .cell { width: 44px; height: 44px; border-radius: 8px; background: rgba(30,41,59,0.9); display: flex; align-items: center; justify-content: center; font-size: 22px; transition: background 0.2s; }
+  .cell.wall { background: rgba(71,85,105,0.8); font-size: 18px; border: 1px solid #334155; }
+  .cell.pit { background: rgba(248,113,113,0.2); font-size: 20px; }
+  .cell.goal { background: rgba(56,189,248,0.2); border: 2px dashed #38bdf8; }
+  .cell.robot { background: rgba(52,211,153,0.3); border: 2px solid #34d399; z-index: 10; box-shadow: 0 0 15px rgba(52,211,153,0.4); }
+  .cell.crash { background: rgba(248,113,113,0.4); border: 2px solid #f87171; animation: shake 0.4s; }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .controls { flex: 1; min-width: 320px; max-width: 420px; display: flex; flex-direction: column; gap: 12px; }
+  .controls textarea {
+    background: rgba(30,41,59,0.9); border: 2px solid rgba(148,163,184,0.3);
+    color: #e2e8f0; padding: 12px 16px; border-radius: 12px; font-size: 15px;
+    font-family: 'Courier New', monospace; outline: none; resize: vertical;
+    min-height: 150px; transition: border-color 0.2s; line-height: 1.6;
+  }
+  .controls textarea:focus { border-color: #34d399; }
+  .help-text { font-size: 13px; color: #64748b; line-height: 1.7; background: rgba(30,41,59,0.5); padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.15); }
+  .help-text b { color: #94a3b8; }
+  .help-text code { color: #38bdf8; background: rgba(56,189,248,0.1); padding: 1px 5px; border-radius: 4px; font-family: 'Courier New', monospace; }
+  .help-text .accent { color: #fbbf24; }
+  .btn {
+    background: #34d399; color: #0f172a; border: none; padding: 12px 24px;
+    border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer;
+    font-family: inherit; transition: transform 0.15s, opacity 0.15s;
+  }
+  .btn:hover { transform: scale(1.02); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .btn.secondary { background: transparent; border: 1px solid rgba(148,163,184,0.3); color: #94a3b8; }
+  .btn.secondary:hover { border-color: #34d399; color: #34d399; }
+  .task-header { background: rgba(30,41,59,0.7); border: 1px solid rgba(148,163,184,0.2); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; text-align: center; width: 100%; max-width: 800px; }
+  .task-header h2 { font-size: 18px; color: #fbbf24; margin-bottom: 8px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+  .task-header p { font-size: 14px; color: #cbd5e1; }
+  .level-badge { background: rgba(251,191,36,0.15); color: #fbbf24; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+  .log { background: rgba(15,23,42,0.6); border-radius: 12px; padding: 12px 16px; font-family: 'Courier New', monospace; font-size: 13px; color: #94a3b8; max-height: 140px; overflow-y: auto; border: 1px solid rgba(148,163,184,0.15); line-height: 1.5; }
+  .log .ok { color: #34d399; font-weight: bold; }
+  .log .err { color: #f87171; font-weight: bold; }
+  .log .step { color: #94a3b8; }
+  .log .sys { color: #a78bfa; font-style: italic; }
+  .progress-bar { width: 100%; height: 6px; background: rgba(30,41,59,0.9); border-radius: 3px; margin-top: 10px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #34d399, #38bdf8); width: 0%; transition: width 0.3s; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="../index.html" class="back">← К темам 8 класса</a>
+  &nbsp;·&nbsp;
+  <a href="theory.html" class="back">📖 К теории</a>
+  <h1>Практикум: Исполнитель Робот</h1>
+  <p class="subtitle">10 уровней · циклы и повторения · 8 класс</p>
+
+  <div style="display:flex; justify-content:center; width:100%;">
+    <div class="task-header" id="taskHeader">
+      <h2><span class="level-badge" id="levelBadge">Уровень 1 / 10</span> <span id="taskName">Разминка</span></h2>
+      <p id="taskDesc">Доведи робота 🤖 до финиша 🏁.</p>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+
+  <div class="game-area">
+    <div class="grid-container"><div class="grid" id="grid"></div></div>
+    <div class="controls">
+      <div class="help-text">
+        <b>Доступные команды:</b><br>
+        <code>вправо</code> · <code>влево</code> · <code>вверх</code> · <code>вниз</code><br><br>
+        <b>Циклы (повторения):</b><br>
+        <code>3 вправо</code> — повторить «вправо» 3 раза<br>
+        <code>5 повторить: вниз</code> — другой вариант<br>
+        <span class="accent">Совет:</span> длинные пути записывай циклами!<br><br>
+        <span style="color:#f87171">⚠</span> Нельзя наступать на стены 🧱 и в ямы 💀.<br>
+        <span style="color:#64748b">Ctrl+Enter — быстрый запуск.</span>
+      </div>
+      <textarea id="commandsInput" placeholder="2 вниз&#10;3 вправо&#10;4 вниз"></textarea>
+      <div style="display:flex; gap:10px;">
+        <button class="btn" id="runBtn" style="flex:1">▶ Выполнить</button>
+        <button class="btn secondary" id="resetBtn">⟳ Сброс</button>
+      </div>
+      <div class="log" id="log">Готов к выполнению...</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SIZE = 7;
+  const levels = [
+    { name: "Разминка", start: {r:6, c:0}, goal: {r:0, c:0}, walls: [], pits: [] },
+    { name: "Прямая с помехой", start: {r:0, c:0}, goal: {r:6, c:0}, walls: [{r:3, c:1}, {r:3, c:2}, {r:3, c:3}], pits: [] },
+    { name: "Обход по дуге", start: {r:6, c:6}, goal: {r:6, c:0}, walls: [{r:5, c:4}, {r:5, c:5}, {r:4, c:5}, {r:3, c:5}, {r:2, c:5}], pits: [{r:4, c:4}] },
+    { name: "Коридор вниз", start: {r:0, c:3}, goal: {r:6, c:3}, walls: [{r:0, c:2}, {r:0, c:4}, {r:1, c:2}, {r:1, c:4}, {r:2, c:2}, {r:2, c:4}, {r:3, c:2}, {r:3, c:4}, {r:4, c:2}, {r:4, c:4}, {r:5, c:2}, {r:5, c:4}], pits: [{r:2, c:3}, {r:4, c:3}] },
+    { name: "Змейка", start: {r:0, c:0}, goal: {r:6, c:6}, walls: [{r:1, c:0}, {r:1, c:1}, {r:1, c:2}, {r:1, c:3}, {r:1, c:4}, {r:3, c:2}, {r:3, c:3}, {r:3, c:4}, {r:3, c:5}, {r:3, c:6}, {r:5, c:0}, {r:5, c:1}, {r:5, c:2}, {r:5, c:3}, {r:5, c:4}], pits: [{r:2, c:4}, {r:4, c:2}] },
+    { name: "Ловушка", start: {r:6, c:0}, goal: {r:0, c:6}, walls: [{r:4, c:2}, {r:4, c:3}, {r:4, c:4}, {r:2, c:2}, {r:2, c:3}, {r:2, c:4}], pits: [{r:3, c:1}, {r:3, c:2}, {r:3, c:3}, {r:3, c:4}, {r:3, c:5}] },
+    { name: "Крепость", start: {r:0, c:0}, goal: {r:3, c:3}, walls: [{r:1, c:1}, {r:1, c:3}, {r:1, c:5}, {r:2, c:1}, {r:2, c:5}, {r:3, c:1}, {r:3, c:5}, {r:4, c:1}, {r:4, c:3}, {r:4, c:5}, {r:5, c:2}, {r:5, c:4}], pits: [{r:2, c:3}, {r:4, c:2}, {r:4, c:4}, {r:3, c:2}, {r:3, c:4}] },
+    { name: "Лабиринт", start: {r:6, c:0}, goal: {r:0, c:6}, walls: [{r:5, c:1}, {r:5, c:2}, {r:5, c:3}, {r:4, c:3}, {r:3, c:3}, {r:3, c:4}, {r:3, c:5}, {r:2, c:5}, {r:1, c:5}, {r:1, c:4}, {r:1, c:3}, {r:1, c:2}, {r:1, c:1}], pits: [{r:2, c:2}, {r:4, c:5}, {r:5, c:5}] },
+    { name: "Зигзаг", start: {r:0, c:0}, goal: {r:0, c:6}, walls: [{r:1, c:1}, {r:1, c:2}, {r:1, c:3}, {r:1, c:4}, {r:1, c:5}, {r:1, c:6}, {r:3, c:0}, {r:3, c:1}, {r:3, c:2}, {r:3, c:3}, {r:3, c:4}, {r:3, c:5}, {r:5, c:0}, {r:5, c:1}, {r:5, c:2}, {r:5, c:3}, {r:5, c:4}, {r:5, c:5}, {r:5, c:6}], pits: [{r:2, c:0}, {r:4, c:0}, {r:6, c:0}, {r:2, c:6}, {r:4, c:6}, {r:6, c:6}] },
+    { name: "Финальный босс", start: {r:6, c:6}, goal: {r:0, c:0}, walls: [{r:5, c:5}, {r:4, c:5}, {r:4, c:4}, {r:4, c:3}, {r:3, c:3}, {r:2, c:3}, {r:2, c:2}, {r:2, c:1}, {r:3, c:1}, {r:4, c:1}, {r:5, c:1}, {r:6, c:1}, {r:6, c:2}, {r:6, c:3}, {r:6, c:4}], pits: [{r:2, c:4}, {r:2, c:5}, {r:3, c:5}, {r:5, c:2}, {r:5, c:3}, {r:5, c:4}, {r:1, c:1}, {r:1, c:2}] }
+  ];
+
+  let currentLevel = 0;
+  let robot = { r: 0, c: 0 };
+  let isRunning = false;
+  let highlightCells = [];
+
+  const gridEl = document.getElementById('grid');
+  const logEl = document.getElementById('log');
+  const inputEl = document.getElementById('commandsInput');
+  const runBtn = document.getElementById('runBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const levelBadge = document.getElementById('levelBadge');
+  const taskName = document.getElementById('taskName');
+  const taskDesc = document.getElementById('taskDesc');
+  const progressFill = document.getElementById('progressFill');
+
+  function renderGrid() {
+    const level = levels[currentLevel];
+    gridEl.style.gridTemplateColumns = `repeat(${SIZE}, 44px)`;
+    gridEl.innerHTML = '';
+    for (let r = 0; r < SIZE; r++) {
+      for (let c = 0; c < SIZE; c++) {
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        cell.dataset.r = r; cell.dataset.c = c;
+        if (level.walls.some(w => w.r === r && w.c === c)) { cell.classList.add('wall'); cell.textContent = '🧱'; }
+        else if (level.pits.some(p => p.r === r && p.c === c)) { cell.classList.add('pit'); cell.textContent = '💀'; }
+        else if (level.goal.r === r && level.goal.c === c) { cell.classList.add('goal'); cell.textContent = '🏁'; }
+        if (robot.r === r && robot.c === c) { cell.classList.add('robot'); cell.textContent = '🤖'; }
+        if (highlightCells.some(h => h.r === r && h.c === c) && !(robot.r === r && robot.c === c)) { cell.style.background = 'rgba(56,189,248,0.15)'; }
+        gridEl.appendChild(cell);
+      }
+    }
+  }
+
+  function updateHeader() {
+    const level = levels[currentLevel];
+    levelBadge.textContent = `Уровень ${currentLevel + 1} / ${levels.length}`;
+    taskName.textContent = level.name;
+    taskDesc.textContent = `Доведи робота 🤖 до финиша 🏁. Стены: 🧱, ямы: 💀.`;
+    progressFill.style.width = `${((currentLevel) / levels.length) * 100}%`;
+  }
+
+  function resetLevel() {
+    if (isRunning) return;
+    const level = levels[currentLevel];
+    robot = { ...level.start };
+    highlightCells = [];
+    logEl.innerHTML = '<span class="sys">Готов к выполнению...</span>';
+    inputEl.disabled = false; runBtn.disabled = false;
+    updateHeader(); renderGrid();
+  }
+
+  function parseCommands(text) {
+    const parts = text.toLowerCase().split(/[\n,]+/).map(s => s.trim()).filter(s => s);
+    const result = [];
+    for (const part of parts) {
+      let match = part.match(/^(\d+)\s*(?:раза?\s*)?(вправо|влево|вверх|вниз)$/);
+      if (match) { for (let i = 0; i < parseInt(match[1]); i++) result.push(match[2]); continue; }
+      match = part.match(/^(?:повторить\s*(\d+)|(\d+)\s*повторить)\s*:\s*(вправо|влево|вверх|вниз)$/);
+      if (match) { for (let i = 0; i < parseInt(match[1] || match[2]); i++) result.push(match[3]); continue; }
+      result.push(part);
+    }
+    return result;
+  }
+
+  function log(text) { logEl.innerHTML = text; logEl.scrollTop = logEl.scrollHeight; }
+  function addLog(text) { logEl.innerHTML += '<br>' + text; logEl.scrollTop = logEl.scrollHeight; }
+
+  function getObstacle(r, c) {
+    const level = levels[currentLevel];
+    if (r < 0 || r >= SIZE || c < 0 || c >= SIZE) return 'border';
+    if (level.walls.some(w => w.r === r && w.c === c)) return 'wall';
+    if (level.pits.some(p => p.r === r && p.c === c)) return 'pit';
+    return null;
+  }
+
+  function run() {
+    if (isRunning) return;
+    const commands = parseCommands(inputEl.value);
+    if (commands.length === 0) { log('<span class="err">Введи хотя бы одну команду.</span>'); return; }
+    isRunning = true;
+    inputEl.disabled = true; runBtn.disabled = true;
+    highlightCells = [];
+    log(`<span class="sys">Запуск. Всего шагов: ${commands.length}.</span>`);
+    let step = 0;
+    const validCommands = ['вправо', 'влево', 'вверх', 'вниз'];
+
+    function nextStep() {
+      if (step >= commands.length) {
+        isRunning = false; inputEl.disabled = false; runBtn.disabled = false;
+        const level = levels[currentLevel];
+        if (robot.r === level.goal.r && robot.c === level.goal.c) {
+          addLog('<span class="ok">🎉 Успех! Робот достиг цели.</span>');
+          progressFill.style.width = `${((currentLevel + 1) / levels.length) * 100}%`;
+          if (currentLevel < levels.length - 1) { setTimeout(() => { currentLevel++; resetLevel(); }, 1200); }
+          else {
+            addLog('<span class="ok">🏆 ПОЗДРАВЛЯЮ! Все 10 уровней пройдены!</span>');
+            levelBadge.textContent = 'Победа!';
+            levelBadge.style.background = 'rgba(52,211,153,0.2)';
+            levelBadge.style.color = '#34d399';
+            taskName.textContent = 'Все уровни пройдены';
+            taskDesc.textContent = 'Ты научился строить алгоритмы для исполнителя!';
+          }
+        } else {
+          addLog('<span class="err">Робот не дошёл до цели. Попробуй снова.</span>');
+          setTimeout(() => { highlightCells = []; renderGrid(); }, 1000);
+        }
+        return;
+      }
+      const cmd = commands[step];
+      const stepNum = step + 1;
+      step++;
+      if (!validCommands.includes(cmd)) {
+        log(`<span class="err">Шаг ${stepNum}: неизвестная команда «${cmd}». Отказ.</span>`);
+        isRunning = false; inputEl.disabled = false; runBtn.disabled = false; return;
+      }
+      let nr = robot.r, nc = robot.c;
+      if (cmd === 'вправо') nc++;
+      if (cmd === 'влево') nc--;
+      if (cmd === 'вверх') nr--;
+      if (cmd === 'вниз') nr++;
+      const obstacle = getObstacle(nr, nc);
+      if (obstacle) {
+        let errorMsg = obstacle === 'border' ? 'врезался в границу' : obstacle === 'wall' ? 'врезался в стену' : 'упал в яму';
+        log(`<span class="err">Шаг ${stepNum} («${cmd}»): робот ${errorMsg}. ОТКАЗ.</span>`);
+        const crashedCell = document.querySelector(`.cell[data-r="${Math.max(0, Math.min(SIZE-1, nr))}"][data-c="${Math.max(0, Math.min(SIZE-1, nc))}"]`);
+        if (crashedCell) crashedCell.classList.add('crash');
+        isRunning = false; inputEl.disabled = false; runBtn.disabled = false; return;
+      }
+      highlightCells.push({ r: robot.r, c: robot.c });
+      robot = { r: nr, c: nc };
+      renderGrid();
+      addLog(`<span class="step">Шаг ${stepNum} («${cmd}»): робот в (${nr}, ${nc})</span>`);
+      setTimeout(nextStep, 200);
+    }
+    nextStep();
+  }
+
+  runBtn.addEventListener('click', run);
+  resetBtn.addEventListener('click', () => { if (isRunning) return; inputEl.value = ''; resetLevel(); });
+  inputEl.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); }
+  });
+
+  resetLevel();
+</script>
+</body>
+</html>

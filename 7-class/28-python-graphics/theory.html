@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Графика в Python — 7 класс · Информатика</title>
+<meta name="description" content="Первая программа на Python, модуль turtle, команды рисования, циклы в графике.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 7 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Графика в Python</h1>
+<p class="subtitle">§ 6.6 · 7 класс · базовый уровень</p>
+<div class="theory-block">
+<h2>📖 Первая программа на Python</h2>
+<p>Программа на Python — это текстовый файл с расширением <code>.py</code>. Его набирают в редакторе (например, в IDLE) и запускают: компьютер выполняет команды по порядку. Самая первая программа состоит из одной команды вывода:</p>
+<pre><code>print(&quot;Привет, мир!&quot;)</code></pre>
+<p>Строки, которые начинаются со знака <code>#</code>, — <b>комментарии</b>: они объясняют программу и не выполняются.</p>
+<p>Программа, которая что-то рисует, состоит из нескольких команд:</p>
+<pre><code>import turtle
+
+turtle.forward(100)
+turtle.done()</code></pre>
+<p>Строка <code>import turtle</code> подключает <b>модуль</b> — набор готовых команд. Без неё Python не знает слова <code>turtle</code>. Команды модуля вызывают через точку: <code>turtle.forward(100)</code>.</p>
+</div>
+<div class="theory-block">
+<h2>🐢 Модуль turtle: окно и черепашка</h2>
+<p>После запуска появляется окно с <b>черепашкой</b>, которая умеет ходить и оставлять за собой линию. Окно — это координатная плоскость: ось <code>x</code> направлена вправо, ось <code>y</code> — вверх. Черепашка стартует в точке <code>(0, 0)</code> и смотрит вправо. Пока перо опущено, при движении рисуется линия; если перо поднято, черепашка перемещается, не оставляя следа.</p>
+<div class="warning">
+<p>Команды записывают через точку: <code>turtle.forward(50)</code>. Без префикса вызов <code>forward(50)</code> приведёт к ошибке.</p>
+<p>Углы измеряются в градусах, а повороты <code>right</code> и <code>left</code> отсчитываются от текущего направления, а не от осей координат.</p>
+<p>В конце программы ставят <code>turtle.done()</code>, иначе в некоторых средах окно закроется сразу после выполнения.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>➡️ Команды движения</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Команда</th><th>Что делает</th></tr></thead>
+<tbody>
+<tr><td><code>forward(n)</code></td><td>пройти вперёд на n пикселей</td></tr>
+<tr><td><code>backward(n)</code></td><td>пройти назад на n пикселей</td></tr>
+<tr><td><code>right(a)</code></td><td>повернуть направо (по часовой стрелке) на a градусов</td></tr>
+<tr><td><code>left(a)</code></td><td>повернуть налево (против часовой стрелки) на a градусов</td></tr>
+<tr><td><code>circle(r)</code></td><td>нарисовать окружность радиуса r</td></tr>
+<tr><td><code>penup()</code></td><td>поднять перо: линия не рисуется</td></tr>
+<tr><td><code>pendown()</code></td><td>опустить перо: линия снова рисуется</td></tr>
+<tr><td><code>goto(x, y)</code></td><td>перейти в точку с координатами x и y</td></tr>
+<tr><td><code>color("red")</code></td><td>задать цвет пера</td></tr>
+<tr><td><code>begin_fill()</code> и <code>end_fill()</code></td><td>начать и закончить заливку фигуры</td></tr>
+<tr><td><code>speed(0)</code></td><td>самая быстрая скорость рисования</td></tr>
+<tr><td><code>done()</code></td><td>завершить работу, оставив окно открытым</td></tr>
+</tbody></table></div>
+<div class="example">
+<div class="example-title">Пример 1. Квадрат без цикла</div>
+<pre><code>import turtle
+
+turtle.forward(100)
+turtle.right(90)
+turtle.forward(100)
+turtle.right(90)
+turtle.forward(100)
+turtle.right(90)
+turtle.forward(100)
+turtle.done()</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Шаг</th><th>Команда</th><th>Направление после команды</th><th>Положение</th></tr></thead>
+<tbody>
+<tr><td>—</td><td>старт</td><td>вправо</td><td>(0, 0)</td></tr>
+<tr><td>1</td><td><code>forward(100)</code></td><td>вправо</td><td>(100, 0)</td></tr>
+<tr><td>2</td><td><code>right(90)</code></td><td>вниз</td><td>(100, 0)</td></tr>
+<tr><td>3</td><td><code>forward(100)</code></td><td>вниз</td><td>(100, -100)</td></tr>
+<tr><td>4</td><td><code>right(90)</code></td><td>влево</td><td>(100, -100)</td></tr>
+<tr><td>5</td><td><code>forward(100)</code></td><td>влево</td><td>(0, -100)</td></tr>
+<tr><td>6</td><td><code>right(90)</code></td><td>вверх</td><td>(0, -100)</td></tr>
+<tr><td>7</td><td><code>forward(100)</code></td><td>вверх</td><td>(0, 0)</td></tr>
+</tbody></table></div>
+<p>Четыре поворота по 90 градусов дают в сумме 360 — полный оборот, поэтому черепашка возвращается в начало, а на экране остаётся квадрат со стороной 100 пикселей.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>🔁 Циклы для рисования</h2>
+<p>Рисунок состоит из повторяющихся действий, поэтому здесь удобен цикл <code>for</code>:</p>
+<pre><code>import turtle
+
+for i in range(4):
+    turtle.forward(80)
+    turtle.right(90)
+turtle.done()</code></pre>
+<p><code>range(4)</code> означает «повторить 4 раза». Тело цикла занимает две строки вместо восьми одинаковых команд. Заменяя число повторений и угол, получают другие фигуры: <code>range(3)</code> и поворот <code>right(120)</code> — треугольник, <code>range(6)</code> и <code>right(60)</code> — шестиугольник, <code>range(5)</code> и <code>right(144)</code> — пятиконечная звезда. Угол правильной фигуры равен 360, делённому на число сторон.</p>
+</div>
+<div class="theory-block">
+<h2>🎨 Окружности и перо</h2>
+<p>Команда <code>circle(r)</code> рисует окружность радиуса <code>r</code> против часовой стрелки. Центр окружности находится слева от направления движения: если черепашка смотрит вправо, центр будет выше точки старта. Чтобы нарисовать отдельные фигуры, перо поднимают и переносят черепашку командой <code>goto</code>.</p>
+<div class="example">
+<div class="example-title">Пример 2. Две окружности</div>
+<pre><code>import turtle
+
+turtle.circle(50)
+turtle.penup()
+turtle.goto(120, 0)
+turtle.pendown()
+turtle.circle(50)
+turtle.done()</code></pre>
+<p>Первая окружность радиуса 50 рисуется от точки (0, 0). Затем перо поднимается, черепашка переходит в точку (120, 0) и рисует вторую окружность. На экране — две окружности на одном уровне с центрами на расстоянии 120 пикселей.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>✅ Что нужно запомнить</h2>
+<ul>
+<li>Программа на Python — файл <code>.py</code>; команды выполняются сверху вниз, комментарий начинается с <code>#</code>.</li>
+<li>Модуль подключают командой <code>import turtle</code>, команды вызывают через точку: <code>turtle.forward(100)</code>.</li>
+<li>Движение: <code>forward</code> и <code>backward</code>; поворот: <code>right</code> и <code>left</code>, углы — в градусах.</li>
+<li><code>penup</code> и <code>pendown</code> управляют пером, <code>goto</code> переносит черепашку в точку, <code>circle</code> рисует окружность.</li>
+<li>Повторяющиеся действия оформляют циклом <code>for i in range(n)</code>; угол фигуры равен 360, делённому на число сторон.</li>
+<li>В конце программы ставят <code>turtle.done()</code>, чтобы окно с рисунком не закрылось сразу.</li>
+</ul>
+</div>
+<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>
+
+</div>
+</body>
+</html>

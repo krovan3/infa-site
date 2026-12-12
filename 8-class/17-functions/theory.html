@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Функции — 8 класс · Информатика</title>
+<meta name="description" content="Определение и вызов, аргументы и параметры, return, локальные переменные, рекурсия.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Функции</h1>
+<p class="subtitle">§ 3.9 · 8 класс · базовый уровень</p>
+<div class="theory-block">
+<h2>📖 Зачем нужны функции</h2>
+<p><b>Функция</b> — это именованный блок команд, который можно вызывать много раз. Встроенными функциями вы уже пользуетесь: <code>print()</code>, <code>input()</code>, <code>len()</code>, <code>range()</code>. Своя функция помогает не повторять один и тот же код и делает программу понятнее.</p>
+</div>
+<div class="theory-block">
+<h2>✏️ Определение и вызов: def</h2>
+<pre><code>def hello():
+    print(&quot;Привет, мир!&quot;)
+    print(&quot;Это наша первая функция&quot;)
+hello()
+hello()</code></pre>
+<p>Слово <code>def</code> начинает описание функции. Дальше идут имя, круглые скобки и двоеточие, а тело — с отступом. Определение только <b>учит</b> программу, а команды выполняются при <b>вызове</b> <code>hello()</code>. Здесь приветствие появится дважды.</p>
+</div>
+<div class="theory-block">
+<h2>📦 Параметры и аргументы</h2>
+<p>Чтобы функция работала с разными данными, ей передают значения:</p>
+<pre><code>def greet(name):
+    print(&quot;Привет,&quot;, name)
+greet(&quot;Аня&quot;)
+greet(&quot;Игорь&quot;)</code></pre>
+<p><code>name</code> в описании — <b>параметр</b>, а <code>"Аня"</code> при вызове — <b>аргумент</b>. Параметров может быть несколько, и аргументов при вызове должно быть столько же.</p>
+<div class="example">
+<div class="example-title">Пример 1: прямоугольник из звёздочек</div>
+<pre><code>def rectangle(width, height):
+    for i in range(height):
+        print(&quot;*&quot; * width)
+rectangle(6, 3)</code></pre>
+<p>Вывод — три строки по шесть звёздочек. Функция объединила цикл и работу со строкой: звёздочка, повторённая <code>width</code> раз, даёт строку нужной длины.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>🔙 Возврат значения: return</h2>
+<pre><code>def area(width, height):
+    return width * height
+print(area(3, 4))</code></pre>
+<p><code>return</code> возвращает результат и сразу завершает функцию, поэтому код после него не выполняется. Результат можно сохранить: <code>s = area(3, 4)</code>. Если <code>return</code> в функции нет, она возвращает <code>None</code>.</p>
+</div>
+<div class="theory-block">
+<h2>📦 Локальные переменные</h2>
+<pre><code>def square(x):
+    result = x * x
+    return result
+print(square(5))
+print(result)</code></pre>
+<div class="note">
+<p>Переменная <code>result</code> — <b>локальная</b>: она существует только внутри функции, поэтому последняя строка вызовет ошибку <code>NameError</code>. Параметры функции тоже локальные. Благодаря этому разные функции могут использовать одинаковые имена и не мешать друг другу.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>🪜 Рекурсия: факториал</h2>
+<p><b>Рекурсия</b> — это вызов функцией самой себя. В рекурсивной функции обязательны <b>базовый случай</b> (когда ответ известен и новых вызовов нет) и <b>шаг</b>, приближающий к этому случаю.</p>
+<p>Факториал числа n — произведение всех чисел от 1 до n:</p>
+<div class="formula">
+n! = 1 × 2 × 3 × ... × n
+</div>
+<div class="example">
+<div class="example-title">Пример 2: факториал</div>
+<pre><code>def factorial(n):
+    if n == 1:
+        return 1
+    return n * factorial(n - 1)
+print(factorial(5))</code></pre>
+<p>Вывод: <code>120</code>. Работает это так: <code>factorial(5)</code> возвращает <code>5 <i> factorial(4)</code>, затем <code>4 </i> factorial(3)</code> и так до базового случая <code>n == 1</code>, где возвращается 1.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>✅ Что нужно запомнить</h2>
+<ul>
+<li>Функцию описывают словом <code>def</code>, а выполняют вызовом по имени.</li>
+<li>Параметры задаются в описании, аргументы передаются при вызове.</li>
+<li><code>return</code> возвращает результат и завершает функцию; без <code>return</code> результат — <code>None</code>.</li>
+<li>Переменные внутри функции локальные и снаружи не видны.</li>
+<li>Рекурсия — вызов функцией себя; нужны базовый случай и приближение к нему.</li>
+</ul>
+</div>
+<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>
+
+</div>
+</body>
+</html>

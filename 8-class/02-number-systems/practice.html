@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Системы счисления — 8 класс · Информатика</title>
+<meta name="description" content="Позиционные и непозиционные системы, основание, развёрнутая форма, перевод чисел.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Системы счисления</h1>
+<p class="subtitle">§ 1.2 · 8 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Сначала определите, что нужно сделать: записать число в развёрнутой форме или перевести его делением. Не забывайте проверять ответ обратным переводом.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Запишите число 1101₂ в развёрнутой форме и найдите его значение.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>1101₂ = 1 × 2³ + 1 × 2² + 0 × 2¹ + 1 × 2⁰ = 8 + 4 + 0 + 1 = <b>13</b>.</p>
+<p>Ответ: <b>13₁₀</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Переведите 101101₂ в десятичную систему счисления.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>101101₂ = 1 × 2⁵ + 0 × 2⁴ + 1 × 2³ + 1 × 2² + 0 × 2¹ + 1 × 2⁰ = 32 + 8 + 4 + 1 = <b>45</b>.</p>
+<p>Ответ: <b>45₁₀</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Переведите число 27₁₀ в двоичную систему последовательным делением на 2.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>27 ÷ 2 = 13 (ост. 1); 13 ÷ 2 = 6 (ост. 1); 6 ÷ 2 = 3 (ост. 0); 3 ÷ 2 = 1 (ост. 1); 1 ÷ 2 = 0 (ост. 1).</p>
+<p>Остатки снизу вверх: <b>11011₂</b>.</p>
+<p>Проверка: 16 + 8 + 2 + 1 = 27.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Переведите число 100₁₀ в восьмеричную и шестнадцатеричную системы.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Восьмеричная: 100 ÷ 8 = 12 (ост. 4); 12 ÷ 8 = 1 (ост. 4); 1 ÷ 8 = 0 (ост. 1) → <b>144₈</b>.</p>
+<p>Шестнадцатеричная: 100 ÷ 16 = 6 (ост. 4); 6 ÷ 16 = 0 (ост. 6) → <b>64₁₆</b>.</p>
+<p>Проверка: 144₈ = 64 + 32 + 4 = 100; 64₁₆ = 96 + 4 = 100.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Переведите число 2F₁₆ в десятичную систему счисления.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>2F₁₆ = 2 × 16¹ + 15 × 16⁰ = 32 + 15 = <b>47</b>.</p>
+<p>Ответ: <b>47₁₀</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Переведите число 57₈ в десятичную систему счисления.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>57₈ = 5 × 8¹ + 7 × 8⁰ = 40 + 7 = <b>47</b>.</p>
+<p>Ответ: <b>47₁₀</b> — то же число, что и в задаче 5, но записанное по-другому.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Переведите 11110000₂ в десятичную систему счисления.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>11110000₂ = 128 + 64 + 32 + 16 = <b>240</b>.</p>
+<p>Ответ: <b>240₁₀</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>В какой системе счисления верно равенство 31ₓ = 25₁₀?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>В системе с основанием x запись 31ₓ означает 3 × x¹ + 1 × x⁰ = 3x + 1.</p>
+<p>Получаем уравнение 3x + 1 = 25, откуда 3x = 24 и <b>x = 8</b>.</p>
+<p>Проверка: 31₈ = 3 × 8 + 1 = 25. Цифра 3 допустима в восьмеричной системе, ведь там есть цифры от 0 до 7.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Основание системы всегда <b>больше</b> любой цифры, которая в ней встречается: цифра 7 допустима в восьмеричной системе, а цифра 8 — уже нет. И помните: остаток при делении на основание q всегда меньше q — это самый быстрый способ проверить перевод.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../01-math-basics/theory.html"><span class="dir">Предыдущая тема</span>Математические основы информатики</a><a class="next" href="../03-binary-arithmetic/theory.html"><span class="dir">Следующая тема</span>Двоичная арифметика</a></nav>
+</div>
+</body>
+</html>

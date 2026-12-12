@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Основы логики — 8 класс · Информатика</title>
+<meta name="description" content="Высказывания, логические операции И, ИЛИ, НЕ, таблицы истинности.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Основы логики</h1>
+<p class="subtitle">§ 1.4 · 8 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Сначала определите число переменных и порядок действий, затем заполняйте таблицу. Итоговый столбец удобно проверять на «крайних» наборах: все нули и все единицы.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Постройте таблицу истинности для выражения ¬A ∧ B.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>¬A</th><th>¬A ∧ B</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<p>Выражение истинно только при A = 0, B = 1.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Постройте таблицу истинности для выражения A ∨ ¬B.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>¬B</th><th>A ∨ ¬B</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p>Выражение ложно только при A = 0, B = 1.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Постройте таблицу истинности для импликации A → B.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>A → B</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+<p>Импликация ложна только в одном случае: A = 1, B = 0.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Постройте таблицу истинности для выражения (A ∧ B) ∨ ¬A.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>A ∧ B</th><th>¬A</th><th>(A ∧ B) ∨ ¬A</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p>Выражение ложно только при A = 1, B = 0 — так же, как импликация A → B.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Вычислите значение выражения (A → B) ∨ C при A = 1, B = 0, C = 1.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Сначала импликация: 1 → 0 = 0. Затем дизъюнкция: 0 ∨ 1 = <b>1</b>.</p>
+<p>Ответ: <b>1</b> (истина).</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Вычислите значение выражения ¬(A ∧ B) ∨ C при A = 1, B = 1, C = 0.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>A ∧ B = 1 ∧ 1 = 1, значит ¬(A ∧ B) = 0. Тогда 0 ∨ 0 = <b>0</b>.</p>
+<p>Ответ: <b>0</b> (ложь).</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Сколько строк в таблице истинности для трёх переменных? А для четырёх?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Число строк равно 2ⁿ, где n — число переменных.</p>
+<p>Для трёх переменных: 2³ = <b>8 строк</b>. Для четырёх: 2⁴ = <b>16 строк</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Упростите выражение ¬(¬A) ∧ B.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Двойное отрицание снимается: ¬(¬A) = A. Получаем <b>A ∧ B</b>.</p>
+<p>Проверка по таблице: при любых значениях A и B выражение ¬(¬A) ∧ B совпадает с A ∧ B.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>Истинно ли высказывание «Если 5 &gt; 8, то 2 + 2 = 5»?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Это импликация A → B, где A — «5 &gt; 8» (ложь, A = 0), а B — «2 + 2 = 5» (ложь, B = 0).</p>
+<p>По таблице истинности 0 → 0 = <b>1</b>. Импликация с ложной посылкой истинна.</p>
+<p>Ответ: <b>высказывание истинно</b>.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>В таблице истинности последний столбец — не единственный, что нужно проверять: промежуточные столбцы помогают найти ошибку. Если выражение «не совпало» с ожидаемым, пересчитайте один набор вручную: подставьте 0 и 1 прямо в формулу, не заглядывая в таблицу.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../03-binary-arithmetic/theory.html"><span class="dir">Предыдущая тема</span>Двоичная арифметика</a><a class="next" href="../05-logic-laws/theory.html"><span class="dir">Следующая тема</span>Законы алгебры логики</a></nav>
+</div>
+</body>
+</html>

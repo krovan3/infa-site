@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Арифметические операции — 8 класс · Информатика</title>
+<meta name="description" content="Сложение, вычитание, умножение, деление, остаток и целочисленное деление, приоритеты.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Арифметические операции</h1>
+<p class="subtitle">§ 3.4 · 8 класс · базовый уровень</p>
+<div class="theory-block">
+<h2>➕ Основные арифметические операции</h2>
+<p>Python считает почти как калькулятор, но знаки немного другие:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Операция</th><th>Знак</th><th>Пример</th><th>Результат</th></tr></thead>
+<tbody>
+<tr><td>сложение</td><td><code>+</code></td><td>7 + 2</td><td>9</td></tr>
+<tr><td>вычитание</td><td><code>-</code></td><td>7 - 2</td><td>5</td></tr>
+<tr><td>умножение</td><td><code>*</code></td><td>7 * 2</td><td>14</td></tr>
+<tr><td>деление</td><td><code>/</code></td><td>7 / 2</td><td>3.5</td></tr>
+<tr><td>целочисленное деление</td><td><code>//</code></td><td>7 // 2</td><td>3</td></tr>
+<tr><td>остаток от деления</td><td><code>%</code></td><td>7 % 2</td><td>1</td></tr>
+<tr><td>возведение в степень</td><td><code>**</code></td><td>7 ** 2</td><td>49</td></tr>
+</tbody></table></div>
+</div>
+<div class="theory-block">
+<h2>➗ Деление: <code>/</code> и <code>//</code></h2>
+<p>Оператор <code>/</code> всегда даёт вещественное число: <code>10 / 5</code> даёт <code>2.0</code>, хотя делится нацело.</p>
+<p>Оператор <code>//</code> отбрасывает дробную часть и оставляет целое: <code>7 // 2</code> даёт <code>3</code>. Это <b>деление нацело</b> — оно отвечает на вопрос «сколько целых двоек помещается в семёрке».</p>
+<div class="example">
+<div class="example-title">Пример 1</div>
+<pre><code>print(7 / 2)      # 3.5
+print(7 // 2)     # 3
+print(10 / 5)     # 2.0
+print(10 // 5)    # 2</code></pre>
+<p>Обратите внимание на третью строку: <code>/</code> даёт <code>2.0</code>, а не <code>2</code>, потому что тип результата — <code>float</code>.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>🧮 Остаток от деления</h2>
+<p>Оператор <code>%</code> возвращает остаток: <code>7 % 2</code> даёт <code>1</code>. Деление нацело и остаток связаны:</p>
+<div class="formula">
+a = (a // b) × b + (a % b)
+</div>
+<p>Остаток нужен чаще, чем кажется:</p>
+<ul>
+<li>проверка чётности: число чётное, если <code>n % 2 == 0</code>;</li>
+<li>последняя цифра числа: <code>n % 10</code>;</li>
+<li>отбрасывание последней цифры: <code>n // 10</code>;</li>
+<li>перевод единиц: <code>550 % 100</code> — это копейки, <code>550 // 100</code> — рубли.</li>
+</ul>
+<div class="warning">
+<p>Деление на ноль в Python недопустимо: <code>10 / 0</code> и <code>10 // 0</code> прерывают программу ошибкой <code>ZeroDivisionError</code>. А <code>%</code> и <code>//</code> для отрицательных чисел работают непривычно — в 8 классе достаточно положительных.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>⬆️ Возведение в степень</h2>
+<p>Оператор степени записывают двумя звёздочками: <code>**</code>. Он возводит число в степень, причём делает это раньше умножения:</p>
+<pre><code>print(2 ** 10)        # 1024
+print(2 * 3 ** 2)     # 18, а не 36</code></pre>
+<p>Во второй строке сначала вычисляется 3 в квадрате, и только потом результат умножается на 2.</p>
+</div>
+<div class="theory-block">
+<h2>🎯 Порядок выполнения операций</h2>
+<ol>
+<li>Скобки.</li>
+<li>Возведение в степень <code>**</code>.</li>
+<li>Умножение, деление, деление нацело и остаток: <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code>.</li>
+<li>Сложение и вычитание: <code>+</code>, <code>-</code>.</li>
+</ol>
+<div class="example">
+<div class="example-title">Пример 2</div>
+<pre><code>print(2 + 3 * 4)        # 14
+print((2 + 3) * 4)      # 20
+print(2 ** 3 ** 2)      # 512</code></pre>
+<p>В первой строке сначала умножают, потом складывают. Во второй скобки меняют порядок. В третьей степени считаются справа налево: сначала 3 <b> 2 = 9, затем 2 </b> 9 = 512.</p>
+</div>
+<div class="example">
+<div class="example-title">Пример 3</div>
+<p>Переведём 5000 секунд в часы, минуты и секунды:</p>
+<pre><code>s = 5000
+print(s // 3600)              # 1 час
+print((s % 3600) // 60)       # 23 минуты
+print(s % 60)                 # 20 секунд</code></pre>
+<p>Сначала узнаём, сколько целых часов, потом из остатка берём минуты, а остаток от деления на 60 — это секунды.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>✅ Что нужно запомнить</h2>
+<ul>
+<li>Знаки операций: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code>, <code>**</code>.</li>
+<li><code>/</code> всегда даёт вещественное число, <code>//</code> — целое (деление нацело).</li>
+<li><code>%</code> даёт остаток от деления: он проверяет чётность и берёт последнюю цифру.</li>
+<li><code>**</code> возводит в степень и выполняется раньше умножения.</li>
+<li>Порядок: скобки, степень, умножение и деление, сложение и вычитание.</li>
+<li>Скобки меняют результат: <code>(2 + 3) * 4</code> равно 20, а без скобок получилось бы 14.</li>
+</ul>
+</div>
+<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>
+
+</div>
+</body>
+</html>

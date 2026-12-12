@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Логические элементы — 8 класс · Информатика</title>
+<meta name="description" content="Вентили И, ИЛИ, НЕ, схемы из элементов, формула по схеме и схема по формуле.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Логические элементы</h1>
+<p class="subtitle">§ 1.6 · 8 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Сначала определите, какая операция выполняется в каждом элементе, и только потом считайте. Для схемы удобно подписывать выход каждого элемента отдельно — так ошибку видно сразу.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Что будет на выходе элемента И, если на входы поданы сигналы A = 1 и B = 0?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Элемент И даёт 1 только при двух единицах на входах. Здесь 1 ∧ 0 = <b>0</b>.</p>
+<p>Ответ: <b>0</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Что будет на выходе элемента ИЛИ, если A = 0 и B = 0?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Элемент ИЛИ даёт 0 только тогда, когда на обоих входах нули. Здесь 0 ∨ 0 = <b>0</b>.</p>
+<p>Ответ: <b>0</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Что будет на выходе элемента НЕ, если на вход подан сигнал 1?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Элемент НЕ инвертирует сигнал: ¬1 = <b>0</b>.</p>
+<p>Ответ: <b>0</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Схема: входы A и B поданы на элемент И, его выход — на элемент НЕ, выход схемы обозначен F. Запишите формулу и заполните таблицу истинности.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Выход элемента И равен A ∧ B, после инверсии получаем <b>F = ¬(A ∧ B)</b>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>A ∧ B</th><th>F</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+</tbody></table></div>
+<p>Схема даёт 0 только на наборе A = 1, B = 1.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Схема: входы A и B поданы на элемент ИЛИ, его выход вместе с входом C — на элемент И. Запишите формулу и вычислите F при A = 1, B = 0, C = 1.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Выход ИЛИ равен A ∨ B; он и C поступают на И, значит <b>F = (A ∨ B) ∧ C</b>.</p>
+<p>При A = 1, B = 0, C = 1: (1 ∨ 0) ∧ 1 = 1 ∧ 1 = <b>1</b>.</p>
+<p>Ответ: <b>F = (A ∨ B) ∧ C, значение равно 1</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Постройте схему по формуле F = ¬A ∨ B и вычислите значение при A = 1, B = 0.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Порядок построения:</p>
+<ol>
+<li>Вход A подаём на элемент НЕ — получаем ¬A.</li>
+<li>Выход элемента НЕ и вход B подаём на элемент ИЛИ.</li>
+</ol>
+<p>В схеме два элемента: НЕ и ИЛИ.</p>
+<p>Вычисление: ¬1 ∨ 0 = 0 ∨ 0 = <b>0</b>.</p>
+<p>Ответ: <b>схема из НЕ и ИЛИ; значение равно 0</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Вычислите значение выражения F = (A ∧ B) ∨ ¬C при A = 1, B = 1, C = 1.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>A ∧ B = 1 ∧ 1 = 1; ¬C = ¬1 = 0.</p>
+<p>Тогда F = 1 ∨ 0 = <b>1</b>.</p>
+<p>Ответ: <b>1</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Сколько элементов понадобится для схемы F = ¬(A ∨ B) ∧ C? Вычислите значение при A = 0, B = 0, C = 1.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Нужны три элемента: ИЛИ (для A ∨ B), НЕ (для отрицания) и И (чтобы умножить результат на C).</p>
+<p>Вычисление: A ∨ B = 0 ∨ 0 = 0; ¬0 = 1; 1 ∧ 1 = <b>1</b>.</p>
+<p>Ответ: <b>3 элемента; значение равно 1</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>Схема: вход A подан на элемент НЕ, вход B — тоже на элемент НЕ; оба выхода поданы на элемент И. Запишите формулу и найдите F при A = 0, B = 0.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>F = ¬A ∧ ¬B.</p>
+<p>При A = 0, B = 0: ¬0 ∧ ¬0 = 1 ∧ 1 = <b>1</b>.</p>
+<p>По закону де Моргана это же выражение равно ¬(A ∨ B): схема даёт 1 только тогда, когда оба входа равны 0.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если в схеме больше одного элемента, подписывайте каждый провод: например, «x = A ∧ B», «F = ¬x ∨ C». Тогда формула собирается по частям, и путаницы со скобками почти не возникает. Проверку делайте на наборе, где все входы равны 0, и на наборе из одних единиц.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../05-logic-laws/theory.html"><span class="dir">Предыдущая тема</span>Законы алгебры логики</a><a class="next" href="../07-algorithms-intro/theory.html"><span class="dir">Следующая тема</span>Алгоритмы: повторение и углубление</a></nav>
+</div>
+</body>
+</html>

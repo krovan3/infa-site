@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Повторение. Циклические алгоритмы — 7 класс · Информатика</title>
+<meta name="description" content="Циклы с предусловием и постусловием, счётчик, тело цикла, трассировка.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 7 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Повторение. Циклические алгоритмы</h1>
+<p class="subtitle">§ 6.5 · 7 класс · базовый уровень</p>
+<div class="theory-block">
+<h2>📖 Зачем нужны циклы</h2>
+<p>Многие действия приходится повторять: сложить сто чисел, нарисовать десять одинаковых фигур. Записывать одну и ту же команду сто раз неудобно, поэтому в алгоритмах используют <b>цикл</b> — конструкцию, в которой группа команд выполняется несколько раз.</p>
+<ul>
+<li><b>Тело цикла</b> — команды, которые повторяются.</li>
+<li><b>Условие</b> — проверка, продолжать ли повторения.</li>
+<li><b>Счётчик</b> — переменная, которая меняется на каждом повторе.</li>
+<li><b>Итерация</b> — одно выполнение тела.</li>
+</ul>
+<p>Алгоритм с циклом называют <b>циклическим</b>. Он обязан когда-нибудь закончиться, иначе программа будет работать бесконечно.</p>
+</div>
+<div class="theory-block">
+<h2>🔁 Цикл с предусловием</h2>
+<p>В цикле с <b>предусловием</b> условие проверяется <b>до</b> выполнения тела, поэтому при ложном условии тело не выполнится ни разу. Общая запись: слово <code>while</code>, условие, двоеточие, а с новой строки и с отступом — тело цикла.</p>
+<div class="example">
+<div class="example-title">Пример 1. Числа от 1 до 5</div>
+<pre><code>i = 1
+while i &lt;= 5:
+    print(i)
+    i = i + 1</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Повторение</th><th>Проверка i &lt;= 5</th><th>Вывод</th><th>i после тела</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1 ≤ 5 — да</td><td>1</td><td>2</td></tr>
+<tr><td>2</td><td>2 ≤ 5 — да</td><td>2</td><td>3</td></tr>
+<tr><td>3</td><td>3 ≤ 5 — да</td><td>3</td><td>4</td></tr>
+<tr><td>4</td><td>4 ≤ 5 — да</td><td>4</td><td>5</td></tr>
+<tr><td>5</td><td>5 ≤ 5 — да</td><td>5</td><td>6</td></tr>
+<tr><td>6</td><td>6 ≤ 5 — нет</td><td>—</td><td>выход из цикла</td></tr>
+</tbody></table></div>
+<p>После выхода из цикла <code>i</code> равно 6: счётчик всегда уходит на один шаг дальше последнего нужного значения.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>🔂 Цикл с постусловием</h2>
+<p>В цикле с <b>постусловием</b> тело выполняется, а условие проверяется <b>после</b> него. Поэтому тело гарантированно выполнится хотя бы один раз — это удобно, когда данные нужно сначала получить, а потом решать, продолжать ли работу.</p>
+<p>В учебном алгоритмическом языке такая конструкция записывается словами «повторять … до тех пор, пока …», в Pascal — <code>repeat … until</code>. В Python отдельной команды для неё нет, поэтому постусловие моделируют бесконечным циклом с выходом через <code>break</code>:</p>
+<pre><code>while True:
+    x = int(input(&quot;Число (0 — выход): &quot;))
+    if x == 0:
+        break
+    print(&quot;Вы ввели&quot;, x)</code></pre>
+<div class="example">
+<div class="example-title">Пример 2. Постусловие со счётчиком</div>
+<pre><code>k = 1
+while True:
+    print(k)
+    k = k + 1
+    if k &gt; 3:
+        break</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Повторение</th><th>Вывод</th><th>k после тела</th><th>Проверка k &gt; 3</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>2</td><td>2 &gt; 3 — нет</td></tr>
+<tr><td>2</td><td>2</td><td>3</td><td>3 &gt; 3 — нет</td></tr>
+<tr><td>3</td><td>3</td><td>4</td><td>4 &gt; 3 — да, выход</td></tr>
+</tbody></table></div>
+<p>На экране 1, 2, 3: проверка стоит после тела, поэтому тело выполнилось три раза.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>🔢 Счётчик и накопление</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Переменная</th><th>Роль</th><th>Как изменяется</th></tr></thead>
+<tbody>
+<tr><td><code>i</code></td><td>счётчик повторений</td><td><code>i = i + 1</code>, коротко <code>i += 1</code></td></tr>
+<tr><td><code>s</code></td><td>накопитель суммы</td><td><code>s = s + x</code>, коротко <code>s += x</code></td></tr>
+</tbody></table></div>
+<p>Накопитель обнуляют до цикла: <code>s = 0</code>. Иначе при первой же попытке прибавить число программа выдаст ошибку, потому что переменная ещё не создана. Если число повторений известно заранее, вместо <code>while</code> удобно использовать цикл <code>for</code>.</p>
+</div>
+<div class="theory-block">
+<h2>🧾 Трассировка цикла</h2>
+<p>Трассируя цикл, записывают состояние переменных на <b>каждом</b> повторении: номер повторения, проверку условия, что вывелось и какими стали переменные после тела.</p>
+<div class="example">
+<div class="example-title">Пример 3. Сумма чисел от 1 до 4</div>
+<pre><code>s = 0
+i = 1
+while i &lt;= 4:
+    s = s + i
+    i += 1
+print(s)</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Повторение</th><th>Проверка</th><th>s после тела</th><th>i после тела</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1 ≤ 4 — да</td><td>1</td><td>2</td></tr>
+<tr><td>2</td><td>2 ≤ 4 — да</td><td>3</td><td>3</td></tr>
+<tr><td>3</td><td>3 ≤ 4 — да</td><td>6</td><td>4</td></tr>
+<tr><td>4</td><td>4 ≤ 4 — да</td><td>10</td><td>5</td></tr>
+<tr><td>5</td><td>5 ≤ 4 — нет</td><td>—</td><td>выход из цикла</td></tr>
+</tbody></table></div>
+<p>Программа выведет <code>10</code>. Проверка: 1 + 2 + 3 + 4 = 10.</p>
+</div>
+<div class="warning">
+<p>Если забыть изменить счётчик в теле цикла, условие никогда не станет ложным и программа зациклится.</p>
+<p>Проверяйте границу: <code>while i &lt;= 5</code> даёт 5 повторений, а <code>while i &lt; 5</code> — только 4.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>✅ Что нужно запомнить</h2>
+<ul>
+<li>Цикл повторяет тело, пока условие истинно; тело, условие и счётчик — его обязательные части.</li>
+<li>В цикле с предусловием (<code>while</code>) тело может не выполниться ни разу.</li>
+<li>В цикле с постусловием тело выполняется минимум один раз; в Python его моделируют через <code>while True</code> и <code>break</code>.</li>
+<li>Счётчик изменяют в теле цикла (<code>i += 1</code>), накопитель обнуляют до цикла (<code>s = 0</code>).</li>
+<li>Трассировка цикла — таблица с номером повторения и значениями переменных после каждого тела.</li>
+</ul>
+</div>
+<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>
+
+</div>
+</body>
+</html>

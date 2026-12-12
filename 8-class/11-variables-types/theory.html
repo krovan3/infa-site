@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Переменные и типы данных — 8 класс · Информатика</title>
+<meta name="description" content="Имена переменных, int, float, str, bool, приведение типов, чтение чисел.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Переменные и типы данных</h1>
+<p class="subtitle">§ 3.3 · 8 класс · базовый уровень</p>
+<div class="theory-block">
+<h2>📦 Переменная и присваивание</h2>
+<p><b>Переменная</b> — это имя, под которым в памяти компьютера хранится значение. Переменная создаётся присваиванием:</p>
+<div class="formula">
+имя = значение
+</div>
+<p>Знак <code>=</code> в Python — это не «равно» из математики, а команда «положи в переменную». Поэтому запись <code>x = x + 1</code> законна: справа вычисляется старое значение, а результат записывается в ту же переменную.</p>
+<pre><code>x = 5
+x = x + 1
+print(x)          # 6</code></pre>
+</div>
+<div class="theory-block">
+<h2>🏷️ Имена переменных</h2>
+<ul>
+<li>используют латинские буквы, цифры и знак подчёркивания <code>_</code>;</li>
+<li>имена не начинаются с цифры: <code>2x</code> — ошибка, <code>x2</code> — можно, а пробелы и знаки <code>+</code>, <code>-</code>, <code>.</code> недопустимы;</li>
+<li>регистр важен: <code>summa</code> и <code>Summa</code> — разные переменные;</li>
+<li>нельзя брать служебные слова: <code>if</code>, <code>for</code>, <code>print</code> — они уже заняты;</li>
+<li>имя выбирают по смыслу: <code>price</code> понятнее, чем <code>p</code>.</li>
+</ul>
+</div>
+<div class="theory-block">
+<h2>🔢 Основные типы данных</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Тип</th><th>Название</th><th>Примеры</th><th>Признак в записи</th></tr></thead>
+<tbody>
+<tr><td><code>int</code></td><td>целые числа</td><td>5, −12, 0</td><td>без точки</td></tr>
+<tr><td><code>float</code></td><td>вещественные числа</td><td>3.5, 0.25, 2.0</td><td>с точкой</td></tr>
+<tr><td><code>str</code></td><td>строки</td><td>"Python", 'привет'</td><td>в кавычках</td></tr>
+<tr><td><code>bool</code></td><td>логический тип</td><td>True, False</td><td>два значения</td></tr>
+</tbody></table></div>
+<p>Тип значения показывает функция <code>type()</code>: <code>type(7)</code> даёт <code>int</code>, <code>type(7.0)</code> — <code>float</code>, <code>type("7")</code> — <code>str</code>.</p>
+</div>
+<div class="theory-block">
+<h2>🔄 Преобразование типов</h2>
+<p>Тип можно изменить функциями <code>int()</code>, <code>float()</code> и <code>str()</code>:</p>
+<pre><code>a = &quot;5&quot;
+b = &quot;3&quot;
+print(a + b)                # 53 — склеились две строки
+print(int(a) + int(b))      # 8 — числа сложились</code></pre>
+<div class="warning">
+<p><code>"5" + "3"</code> — это склейка строк, а не сложение чисел. И <code>int("3.5")</code> вызовет ошибку <code>ValueError</code>: строку с точкой можно преобразовать только в <code>float</code>. Дробное число вводят через <code>float(input())</code>.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>⌨️ Ввод чисел</h2>
+<p>Функция <code>input()</code> всегда возвращает строку, поэтому перед арифметикой её преобразуют:</p>
+<div class="formula">
+число = int(input("Подсказка: "))
+</div>
+<div class="example">
+<div class="example-title">Пример 1</div>
+<p>Сравните две программы. Первая складывает строки:</p>
+<pre><code>a = input()
+b = input()
+print(a + b)</code></pre>
+<p>Если ввести 5 и 3, на экране будет <code>53</code>. Вторая программа считает числа:</p>
+<pre><code>a = int(input())
+b = int(input())
+print(a + b)</code></pre>
+<p>При тех же данных получится <code>8</code>. Всё дело в <code>int()</code>.</p>
+</div>
+<div class="example">
+<div class="example-title">Пример 2</div>
+<p>Программа «цена и количество»:</p>
+<pre><code>price = float(input(&quot;Цена: &quot;))
+count = int(input(&quot;Количество: &quot;))
+print(f&quot;Итого: {price * count} рублей&quot;)</code></pre>
+<p>Цена может быть дробной, поэтому здесь нужен <code>float</code>, а количество — целое, значит <code>int</code>. При цене 12.5 и количестве 4 программа выведет <code>Итого: 50.0 рублей</code>.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>✅ Что нужно запомнить</h2>
+<ul>
+<li>Переменная — имя для значения, присваивание записывается знаком <code>=</code>.</li>
+<li>Основные типы: <code>int</code> (целые), <code>float</code> (вещественные), <code>str</code> (строки), <code>bool</code> (логический).</li>
+<li><code>type()</code> показывает тип значения.</li>
+<li><code>int()</code>, <code>float()</code>, <code>str()</code> преобразуют типы, но <code>int("3.5")</code> даёт ошибку.</li>
+<li><code>input()</code> возвращает строку, поэтому числа вводят через <code>int(input())</code> или <code>float(input())</code>.</li>
+<li>Строки склеиваются: <code>"5" + "3"</code> даёт <code>"53"</code>, а не <code>8</code>.</li>
+</ul>
+</div>
+<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>
+
+</div>
+</body>
+</html>

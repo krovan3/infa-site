@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Измерение информации — 7 класс</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    min-height: 100vh; color: #e2e8f0; padding: 24px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .container { max-width: 900px; width: 100%; }
+  .back { display: inline-block; color: #94a3b8; text-decoration: none; font-size: 14px; margin-bottom: 16px; }
+  .back:hover { color: #38bdf8; }
+  h1 {
+    font-size: clamp(24px, 4vw, 36px); font-weight: 800;
+    background: linear-gradient(90deg, #38bdf8, #a78bfa);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; margin-bottom: 8px;
+  }
+  .subtitle { color: #94a3b8; font-size: 15px; margin-bottom: 24px; }
+  .theory-block {
+    background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 16px; padding: 24px 28px; margin-bottom: 16px;
+  }
+  .theory-block h2 { font-size: 20px; color: #38bdf8; margin-bottom: 14px; }
+  .theory-block p { font-size: 15px; line-height: 1.8; color: #cbd5e1; margin-bottom: 12px; }
+  .theory-block p:last-child { margin-bottom: 0; }
+  .theory-block b { color: #fbbf24; }
+  .formula {
+    background: rgba(56, 189, 248, 0.08); border-left: 4px solid #38bdf8;
+    padding: 14px 20px; border-radius: 8px; font-family: 'Courier New', monospace;
+    font-size: 17px; color: #7dd3fc; margin: 14px 0; text-align: center;
+  }
+  .formula b { color: #fbbf24; }
+  .note {
+    background: rgba(167, 139, 250, 0.08); border-left: 4px solid #a78bfa;
+    padding: 12px 18px; border-radius: 8px; font-size: 14px; line-height: 1.7; color: #ddd6fe; margin: 14px 0;
+  }
+  .warning {
+    background: rgba(251, 191, 36, 0.08); border-left: 4px solid #fbbf24;
+    padding: 12px 18px; border-radius: 8px; font-size: 14px; line-height: 1.7; color: #fde68a; margin: 14px 0;
+  }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 10px 16px; text-align: left; border-bottom: 1px solid rgba(148, 163, 184, 0.15); }
+  th { color: #38bdf8; font-weight: 600; background: rgba(56, 189, 248, 0.05); }
+  td { color: #cbd5e1; }
+  .example {
+    background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 12px; padding: 16px 20px; margin: 14px 0;
+  }
+  .example-title { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #a78bfa; font-weight: 600; margin-bottom: 8px; }
+  .example p { font-size: 14px; line-height: 1.7; color: #cbd5e1; margin-bottom: 6px; }
+  .example .answer { color: #34d399; font-weight: 700; }
+  .practice-btn {
+    display: block; text-align: center; background: #38bdf8; color: #0f172a;
+    text-decoration: none; padding: 16px 32px; border-radius: 12px;
+    font-size: 17px; font-weight: 700; margin-top: 24px; transition: transform 0.2s;
+  }
+  .practice-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3); }
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="../index.html" class="back">← К темам 7 класса</a>
+  <a href="../../index.html" class="back">← На главную</a>
+  <h1>Измерение информации</h1>
+  <p class="subtitle">§ 1.5 · 7 класс · базовый уровень</p>
+
+  <div class="theory-block">
+    <h2>📖 Что такое информационный объём текста</h2>
+    <p>Текст — это последовательность символов. Каждый символ несёт определённое количество информации. Это количество называется <b>информационным весом символа</b> и измеряется в <b>битах</b>.</p>
+    <p>Если в тексте <b>K</b> символов, а каждый символ весит <b>i</b> бит, то весь текст несёт:</p>
+    <div class="formula">I = K × i</div>
+    <p>где <b>I</b> — информационный объём текста (в битах),<br><b>K</b> — количество символов в тексте,<br><b>i</b> — информационный вес одного символа (в битах).</p>
+  </div>
+
+  <div class="theory-block">
+    <h2>🔤 Мощность алфавита и вес символа</h2>
+    <p><b>Мощность алфавита N</b> — это количество различных символов, которые используются для записи текста.</p>
+    <p>Вес одного символа <b>i</b> связан с мощностью алфавита формулой:</p>
+    <div class="formula">N = 2<sup>i</sup> &nbsp;&nbsp;⇒&nbsp;&nbsp; i = log₂N</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Мощность алфавита N</th><th>Вес символа i (бит)</th><th>Пример</th></tr>
+        <tr><td>2</td><td>1</td><td>двоичный код</td></tr>
+        <tr><td>4</td><td>2</td><td>4 символа</td></tr>
+        <tr><td>8</td><td>3</td><td>восьмеричные цифры</td></tr>
+        <tr><td>16</td><td>4</td><td>шестнадцатеричные цифры</td></tr>
+        <tr><td>32</td><td>5</td><td>русские строчные буквы без ё</td></tr>
+        <tr><td>64</td><td>6</td><td>русские буквы + цифры + знаки</td></tr>
+        <tr><td>128</td><td>7</td><td>ASCII (базовая часть)</td></tr>
+        <tr><td>256</td><td>8</td><td>расширенный ASCII (1 байт)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📏 Единицы измерения информации</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Единица</th><th>Обозначение</th><th>Сколько бит</th></tr>
+        <tr><td>Бит</td><td>бит</td><td>1</td></tr>
+        <tr><td>Байт</td><td>Б</td><td>8 бит</td></tr>
+        <tr><td>Килобайт</td><td>Кбайт</td><td>1024 байт = 2¹⁰ байт</td></tr>
+        <tr><td>Мегабайт</td><td>Мбайт</td><td>1024 Кбайт = 2²⁰ байт</td></tr>
+        <tr><td>Гигабайт</td><td>Гбайт</td><td>1024 Мбайт = 2³⁰ байт</td></tr>
+      </table>
+    </div>
+    <div class="warning">⚠️ <b>Важно!</b> В информатике 1 Кбайт = <b>1024</b> байт, а не 1000.</div>
+  </div>
+
+  <div class="theory-block">
+    <h2>✏️ Примеры решения задач</h2>
+    <div class="example">
+      <div class="example-title">Пример 1</div>
+      <p><b>Задача:</b> текст содержит 256 символов, каждый символ кодируется 8 битами. Найди объём.</p>
+      <p><b>Решение:</b> I = K × i = 256 × 8 = 2048 бит = 256 байт.</p>
+      <p class="answer">Ответ: 2048 бит = 256 байт.</p>
+    </div>
+    <div class="example">
+      <div class="example-title">Пример 2</div>
+      <p><b>Задача:</b> алфавит содержит 32 символа. Сколько бит нужно для кодирования одного символа?</p>
+      <p><b>Решение:</b> N = 32 = 2⁵, значит i = 5 бит.</p>
+      <p class="answer">Ответ: 5 бит.</p>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🧭 Алгоритм решения задач</h2>
+    <p><b>Шаг 1.</b> Выпиши, что дано: K, i, N или I.</p>
+    <p><b>Шаг 2.</b> Если дана N — найди i = log₂N.</p>
+    <p><b>Шаг 3.</b> Используй формулу I = K × i.</p>
+    <p><b>Шаг 4.</b> Переведи в нужные единицы: биты → байты (÷8), байты → Кбайты (÷1024).</p>
+  </div>
+
+  <a href="practice.html" class="practice-btn">🎯 Перейти к практикуму (7 заданий) →</a>
+</div>
+</body>
+</html>

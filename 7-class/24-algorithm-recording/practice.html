@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Способы записи алгоритмов — 7 класс · Информатика</title>
+<meta name="description" content="Словесное описание, блок-схема, псевдокод и программа. Базовые алгоритмические структуры.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 7 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Способы записи алгоритмов</h1>
+<p class="subtitle">§ 6.2 · 7 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на блок-схемы описывайте фигуры словами и следите за стрелками: именно они показывают, какой шаг выполняется следующим.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Запишите словесно алгоритм вычисления периметра прямоугольника со сторонами a и b.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<ol>
+<li>Ввести значения сторон a и b.</li>
+<li>Вычислить периметр: P := 2 × (a + b).</li>
+<li>Вывести значение P.</li>
+</ol>
+<p>Всего три шага, структура — <b>следование</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Составьте блок-схему алгоритма «вывести большее из двух чисел». Назовите фигуры в нужном порядке.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<ol>
+<li>Овал «начало».</li>
+<li>Параллелограмм «ввод a, b».</li>
+<li>Ромб «a &gt; b?».</li>
+<li>Ветвь «да» — прямоугольник «max := a»; ветвь «нет» — прямоугольник «max := b».</li>
+<li>Параллелограмм «вывод max».</li>
+<li>Овал «конец».</li>
+</ol>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Дан алгоритм: ввод a; ввод b; c := a + b; вывод c. Что будет выведено при a = 7, b = 5?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>c = 7 + 5 = <b>12</b>. Будет выведено число <b>12</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Что выведет алгоритм?</p>
+<ul>
+<li><code>s := 0</code></li>
+<li><code>для i от 1 до 5: s := s + 2 × i</code></li>
+<li><code>вывод s</code></li>
+</ul>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>i = 1 ⇒ s = 2; i = 2 ⇒ s = 6; i = 3 ⇒ s = 12; i = 4 ⇒ s = 20; i = 5 ⇒ s = 30.</p>
+<p>Будет выведено <b>30</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Найдите ошибки в описании блок-схемы: «начало → ввод a → a &gt; 0? → вывод "положительное" → конец». Условие задачи: нужно вывести «положительное» или «не положительное».</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Ошибки: у ромба <b>нет второй ветви</b> для случая «нет», поэтому при a ≤ 0 алгоритм не знает, что делать; кроме того, не указано, куда ведёт стрелка после вывода — к «концу».</p>
+<p>Исправление: добавить ветвь «нет» с выводом «не положительное», обе ветви соединить стрелкой с овалом «конец».</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Определите, какая структура использована: а) «ввести рост; вывести "высокий", если рост больше 170, иначе "средний"»; б) «повторить 10 раз: шаг вперёд»; в) «ввести a; ввести b; s := a + b; вывод s».</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>а) <b>ветвление</b>; б) <b>повторение (цикл)</b>; в) <b>следование</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Запишите алгоритм проверки чётности числа двумя способами: словесно и псевдокодом.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Словесно:</p>
+<ol>
+<li>Ввести число n.</li>
+<li>Найти остаток от деления n на 2.</li>
+<li>Если остаток равен 0, вывести «чётное», иначе вывести «нечётное».</li>
+</ol>
+<p>Псевдокод:</p>
+<ul>
+<li><code>ввод n</code></li>
+<li><code>если n mod 2 = 0</code></li>
+<li><code>то вывод «чётное»</code></li>
+<li><code>иначе вывод «нечётное»</code></li>
+</ul>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Почему одну и ту же программу записывают и блок-схемой, и текстом программы?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Это разные цели. <b>Блок-схема</b> нужна человеку: она наглядно показывает логику и помогает найти ошибку до написания кода. <b>Программа</b> нужна компьютеру: только она может быть выполнена. Поэтому сначала рисуют схему или пишут псевдокод, а затем переводят алгоритм в программу.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Проверяя блок-схему, задайте себе два вопроса: «у каждой ли фигуры есть вход и выход?» и «все ли ветви условия ведут к концу?» Если на схеме есть фигура без стрелки или ветвь, обрывающаяся в пустоте, алгоритм содержит ошибку.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../23-algorithms-executors/theory.html"><span class="dir">Предыдущая тема</span>Алгоритмы и исполнители</a><a class="next" href="../25-linear-algorithms/theory.html"><span class="dir">Следующая тема</span>Следование. Линейные алгоритмы</a></nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Переменные и типы данных — 8 класс · Информатика</title>
+<meta name="description" content="Имена переменных, int, float, str, bool, приведение типов, чтение чисел.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Переменные и типы данных</h1>
+<p class="subtitle">§ 3.3 · 8 класс · практика</p>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Определяйте тип до того, как смотрите ответ: это главный навык темы. Помните, что <code>input()</code> всегда даёт строку, а <code>int()</code> и <code>float()</code> превращают её в число.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Определите тип каждого значения: <code>7</code>, <code>7.0</code>, <code>"7"</code>, <code>True</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<ul>
+<li><code>7</code> — <code>int</code>, целое число.</li>
+<li><code>7.0</code> — <code>float</code>, вещественное число (есть точка).</li>
+<li><code>"7"</code> — <code>str</code>, строка (есть кавычки).</li>
+<li><code>True</code> — <code>bool</code>, логическое значение.</li>
+</ul>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Что выведет программа?</p>
+<pre><code>x = 5
+x = x + 1
+print(x)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Сначала в x записано 5. Затем справа вычисляется 5 + 1 = 6, и результат записывается обратно в x.</p>
+<p>Ответ: <code>6</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Что выведет программа?</p>
+<pre><code>print(&quot;5&quot; + &quot;3&quot;)
+print(5 + 3)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Первая строка склеивает две строки — получится <code>53</code>. Вторая складывает числа — получится <code>8</code>.</p>
+<pre><code>53
+8</code></pre>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Что выведет программа, если пользователь введёт 5, а затем 3?</p>
+<pre><code>a = input()
+b = input()
+print(a + b)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>input()</code> возвращает строку, поэтому <code>a</code> и <code>b</code> — это <code>"5"</code> и <code>"3"</code>. Строки склеиваются.</p>
+<p>Ответ: <code>53</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Исправьте предыдущую программу так, чтобы она складывала введённые числа.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = int(input())
+b = int(input())
+print(a + b)</code></pre>
+<p>Теперь при вводе 5 и 3 программа выведет <code>8</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Что выведет программа?</p>
+<pre><code>print(int(&quot;12&quot;) + int(&quot;8&quot;))
+print(&quot;12&quot; + &quot;8&quot;)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>int("12")</code> и <code>int("8")</code> — это числа 12 и 8, их сумма равна 20. Во второй строке складываются строки.</p>
+<pre><code>20
+128</code></pre>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Что выведет программа?</p>
+<pre><code>print(10 &gt; 3)
+print(10 &lt; 3)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Сравнения дают логический тип <code>bool</code>.</p>
+<pre><code>True
+False</code></pre>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Что выведет программа?</p>
+<pre><code>a = 4
+b = 2.5
+print(a * b)
+print(type(a * b))</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>При умножении целого числа на вещественное получается вещественное: 4 × 2.5 = 10.0.</p>
+<pre><code>10.0
+&lt;class &#x27;float&#x27;&gt;</code></pre>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>Напишите программу, которая спрашивает длину и ширину комнаты (ширина может быть дробной) и выводит площадь.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = float(input(&quot;Длина: &quot;))
+b = float(input(&quot;Ширина: &quot;))
+print(f&quot;Площадь: {a * b}&quot;)</code></pre>
+<p>Например, при длине 4 и ширине 2.5 программа выведет <code>Площадь: 10.0</code>.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если в ответе получилось <code>53</code> вместо <code>8</code>, значит вы сложили строки: забыли про <code>int()</code>. Если появилась ошибка <code>ValueError</code>, проверьте, нет ли в строке точки — для дробных чисел нужен <code>float()</code>.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../10-python-syntax/theory.html"><span class="dir">Предыдущая тема</span>Синтаксис Python</a><a class="next" href="../12-arithmetic-operations/theory.html"><span class="dir">Следующая тема</span>Арифметические операции</a></nav>
+</div>
+</body>
+</html>
