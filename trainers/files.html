@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>Тренажёр: Файлы, папки и пути</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --accent: #38bdf8;
+    --accent-2: #a78bfa;
+    --accent-soft: rgba(56, 189, 248, 0.12);
+    --good: #34d399;
+    --bad: #f87171;
+    --warn: #fbbf24;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    min-height: 100vh;
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+    gap: 18px;
+  }
+  [hidden] { display: none !important; }
+  button, input { font: inherit; }
+  button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  ::selection { background: rgba(56, 189, 248, 0.35); color: #fff; }
+
+  .topbar { width: 100%; max-width: 720px; }
+  .back { color: #94a3b8; text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .back:hover { color: var(--accent); }
+
+  .page-head { display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; }
+  h1 {
+    font-size: clamp(22px, 4.6vw, 34px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    background: linear-gradient(90deg, #38bdf8, #a78bfa 55%, #f472b6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+  }
+  h1 .emoji { -webkit-text-fill-color: initial; }
+  .subtitle { font-size: 13.5px; color: #64748b; max-width: 560px; }
+
+  .stats {
+    display: flex;
+    gap: 38px;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 16px;
+    padding: 14px 32px;
+  }
+  .stat { text-align: center; min-width: 58px; }
+  .stat-value { font-size: 26px; font-weight: 800; color: var(--accent); line-height: 1.1; }
+  .stat-value.good { color: var(--good); }
+  .stat-value.bad { color: var(--bad); }
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #64748b;
+    margin-top: 4px;
+    white-space: nowrap;
+  }
+
+  .task-card {
+    position: relative;
+    max-width: 720px;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 20px;
+    padding: 26px 30px 22px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+    min-height: 340px;
+  }
+  .task-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 20px 20px 0 0;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    opacity: 0.9;
+  }
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 14px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .task-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #64748b;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .progress { font-size: 12.5px; color: #64748b; white-space: nowrap; }
+  .progress b { color: var(--accent); font-weight: 700; }
+  .progress-track {
+    height: 4px;
+    background: rgba(148, 163, 184, 0.15);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width 0.3s ease;
+  }
+
+  .task-question {
+    font-size: clamp(17px, 3.6vw, 23px);
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    color: #e2e8f0;
+  }
+  .task-question b { color: #fff; }
+  .q-target {
+    font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+    font-size: 0.94em;
+    color: #7dd3fc;
+    background: var(--accent-soft);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    padding: 1px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .q-num {
+    font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+    font-size: 0.94em;
+    font-weight: 800;
+    color: #fff;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 1px 8px;
+    border-radius: 7px;
+    white-space: nowrap;
+  }
+  code {
+    font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+    background: rgba(148, 163, 184, 0.14);
+    color: #bae6fd;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 0.92em;
+    white-space: nowrap;
+  }
+  .task-question code { white-space: nowrap; }
+
+  .block-caption {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: #64748b;
+    font-weight: 600;
+    margin: 0 0 8px 2px;
+  }
+  .block {
+    background: #0b1220;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin: 0 0 18px;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(56, 189, 248, 0.45) transparent;
+  }
+  .block::-webkit-scrollbar { height: 6px; }
+  .block::-webkit-scrollbar-thumb {
+    background: rgba(56, 189, 248, 0.4);
+    border-radius: 99px;
+  }
+  .tree-block { padding: 13px 15px; }
+  pre.tree {
+    margin: 0;
+    font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #cbd5e1;
+    white-space: pre;
+    width: max-content;
+    font-variant-ligatures: none;
+  }
+  .path-block {
+    font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+    font-size: clamp(13px, 3.3vw, 15.5px);
+    line-height: 1.6;
+    color: #bae6fd;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .files-block {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    overflow: visible;
+    padding: 13px 14px;
+  }
+  .file-chip {
+    font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: #bae6fd;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    padding: 5px 9px;
+    border-radius: 7px;
+    white-space: nowrap;
+  }
+  .rows-block { padding: 6px 0; }
+  .row-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 7px 16px;
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.13);
+  }
+  .row-item:last-child { border-bottom: none; }
+  .row-key {
+    flex: 0 0 auto;
+    color: #64748b;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+  }
+  .row-name, .row-val {
+    font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #e2e8f0;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+  .row-name { text-align: left; color: #cbd5e1; }
+  .row-val { flex: 0 0 auto; color: #bae6fd; }
+
+  .answer-wrap { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+  input[type="text"] {
+    flex: 1 1 240px;
+    min-width: 0;
+    background: rgba(30, 41, 59, 0.9);
+    border: 2px solid rgba(148, 163, 184, 0.3);
+    color: #e2e8f0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+  input[type="text"]::placeholder { color: #475569; font-size: 15px; }
+  input[type="text"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.13);
+  }
+  input[type="text"].correct {
+    border-color: var(--good);
+    background: rgba(52, 211, 153, 0.08);
+  }
+  input[type="text"].wrong {
+    border-color: var(--bad);
+    background: rgba(248, 113, 113, 0.08);
+    animation: shake 0.3s;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    75% { transform: translateX(7px); }
+  }
+  button.primary {
+    background: var(--accent);
+    color: #082f49;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.15s;
+    white-space: nowrap;
+  }
+  button.primary:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+  button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .feedback {
+    display: none;
+    margin-top: 14px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    overflow-wrap: anywhere;
+  }
+  .feedback:not(:empty) { display: block; padding: 12px 14px; }
+  .feedback.ok {
+    background: rgba(52, 211, 153, 0.08);
+    border-color: rgba(52, 211, 153, 0.38);
+    color: #a7f3d0;
+  }
+  .feedback.err {
+    background: rgba(248, 113, 113, 0.08);
+    border-color: rgba(248, 113, 113, 0.38);
+    color: #fecaca;
+  }
+  .feedback.warn {
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.35);
+    color: #fde68a;
+  }
+  .fb-title { font-weight: 800; font-size: 15px; margin-bottom: 3px; }
+  .fb-answer {
+    font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+    font-size: 15px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .fb-answer code { white-space: normal; overflow-wrap: anywhere; background: rgba(255, 255, 255, 0.08); }
+  .fb-explain { font-size: 13.5px; color: #94a3b8; }
+  .feedback.err .fb-explain { color: #fca5a5; }
+  .fb-explain code { white-space: normal; overflow-wrap: anywhere; }
+
+  .hint {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #64748b;
+  }
+  .hint-label { color: #94a3b8; font-weight: 700; }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+  }
+  button.ghost {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    color: #cbd5e1;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  button.ghost:hover { color: #fff; border-color: var(--accent); }
+  button.ghost.danger:hover { color: #fca5a5; border-color: var(--bad); }
+  button.ghost.ready {
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+    animation: readyPulse 1.8s ease-out infinite;
+  }
+  @keyframes readyPulse {
+    0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.35); }
+    70% { box-shadow: 0 0 0 7px rgba(56, 189, 248, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+  }
+
+  .result { text-align: center; padding: 18px 0 8px; }
+  .result-emoji { font-size: 46px; line-height: 1; margin-bottom: 12px; }
+  .result h2 { font-size: clamp(22px, 4vw, 30px); font-weight: 800; margin-bottom: 8px; }
+  .result-sub { color: #94a3b8; font-size: 14px; }
+  .result-stats {
+    display: flex;
+    justify-content: center;
+    gap: 34px;
+    flex-wrap: wrap;
+    margin: 22px 0 16px;
+  }
+  .result-stat { display: flex; flex-direction: column; gap: 4px; }
+  .result-stat b { font-size: 30px; font-weight: 800; line-height: 1; }
+  .result-stat span {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #64748b;
+  }
+  .good { color: var(--good); }
+  .bad { color: var(--bad); }
+  .accent { color: var(--accent); }
+  .result-note {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 500px;
+    margin: 0 auto 22px;
+  }
+
+  .memo {
+    max-width: 720px;
+    width: 100%;
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 14px;
+    padding: 0 18px;
+    font-size: 13.5px;
+    color: #94a3b8;
+  }
+  .memo summary {
+    cursor: pointer;
+    padding: 14px 0;
+    font-weight: 700;
+    color: #cbd5e1;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .memo summary::-webkit-details-marker { display: none; }
+  .memo summary::after {
+    content: '▾';
+    margin-left: auto;
+    color: #64748b;
+    transition: transform 0.2s;
+  }
+  .memo[open] summary::after { transform: rotate(180deg); }
+  .memo-body { padding: 0 0 16px; line-height: 1.7; }
+  .memo-body p { margin-bottom: 8px; }
+  .memo-body ul { margin: 4px 0 0 18px; }
+  .memo-body li { margin: 6px 0; }
+  .memo-body code { color: #bae6fd; }
+
+  @media (max-width: 600px) {
+    body { padding: 16px 14px; gap: 14px; }
+    .task-card { padding: 21px 16px 18px; border-radius: 16px; min-height: 0; }
+    .stats { gap: 24px; padding: 12px 20px; border-radius: 14px; }
+    .stat-value { font-size: 23px; }
+    .progress-track { margin-bottom: 17px; }
+    pre.tree { font-size: 13px; }
+    .block { margin-bottom: 16px; }
+    .memo { padding: 0 15px; }
+    .result-stats { gap: 26px; }
+  }
+
+  @media (max-width: 480px) {
+    .answer-wrap { flex-direction: column; }
+    .answer-wrap button.primary { width: 100%; }
+    .task-card::before { border-radius: 16px 16px 0 0; }
+  }
+
+  @media (max-width: 380px) {
+    body { padding: 10px; gap: 12px; }
+    .task-card { padding: 18px 12px 16px; }
+    .stats { gap: 17px; padding: 10px 14px; }
+    .stat { min-width: 50px; }
+    .stat-value { font-size: 20px; }
+    .stat-label { font-size: 10px; letter-spacing: 0.4px; }
+    .task-label { letter-spacing: 1.3px; font-size: 11px; }
+    .progress { font-size: 11.5px; }
+    pre.tree { font-size: 12px; line-height: 1.5; }
+    .block { padding: 12px; border-radius: 12px; }
+    .tree-block { padding: 11px 12px; }
+    .files-block { padding: 11px 12px; gap: 6px; }
+    .file-chip { font-size: 12.5px; padding: 4px 7px; }
+    .row-item { padding: 7px 12px; gap: 10px; }
+    .row-name, .row-val { font-size: 13px; }
+    .memo { padding: 0 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="../index.html" class="back">← На главную</a>
+  </div>
+
+  <header class="page-head">
+    <h1><span class="emoji">📁</span> Файлы, папки и пути</h1>
+    <p class="subtitle">7 класс · Компьютер как универсальное устройство · 10 заданий в раунде</p>
+  </header>
+
+  <section class="stats" aria-label="Статистика">
+    <div class="stat"><div class="stat-value good" id="sCorrect">0</div><div class="stat-label">Верно</div></div>
+    <div class="stat"><div class="stat-value bad" id="sWrong">0</div><div class="stat-label">Ошибок</div></div>
+    <div class="stat"><div class="stat-value" id="sStreak">0</div><div class="stat-label">Серия</div></div>
+  </section>
+
+  <main class="task-card">
+    <div id="taskView">
+      <div class="card-head">
+        <div class="task-label" id="taskLabel">Задание</div>
+        <div class="progress" id="progressText">Задание <b>1</b> из 10</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="task-question" id="question">…</div>
+      <div id="taskBlock"></div>
+
+      <div class="answer-wrap">
+        <input type="text" id="answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+               placeholder="Ваш ответ" aria-label="Ваш ответ">
+        <button type="button" class="primary" id="checkBtn">Проверить</button>
+      </div>
+
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      <div class="hint" id="taskHint"></div>
+
+      <div class="actions">
+        <button type="button" class="ghost" id="newBtn">Новое задание</button>
+        <button type="button" class="ghost danger" id="resetBtn">Заново</button>
+      </div>
+    </div>
+
+    <div id="resultView" hidden>
+      <div class="result">
+        <div class="result-emoji">🏁</div>
+        <h2>Раунд завершён!</h2>
+        <p class="result-sub">10 заданий · файлы, пути, маски и размеры</p>
+        <div class="result-stats" id="resultStats"></div>
+        <p class="result-note" id="resultNote"></p>
+        <button type="button" class="primary" id="againBtn">Новый раунд</button>
+      </div>
+    </div>
+  </main>
+
+  <details class="memo">
+    <summary>💡 Подсказка</summary>
+    <div class="memo-body">
+      <p>Путь начинается с имени диска (например, <code>C:</code>), папки разделяются обратной косой чертой <code>\</code>, а расширение стоит после последней точки в имени файла.</p>
+      <ul>
+        <li>В маске <code>*</code> заменяет любое количество символов (в том числе ни одного), <code>?</code> — ровно один символ.</li>
+        <li>1 Кбайт = 1024 байта, 1 Мбайт = 1024 Кбайт, 1 Гбайт = 1024 Мбайт.</li>
+        <li>Windows не различает регистр букв: <code>C:</code> и <code>c:</code>, <code>DOCX</code> и <code>docx</code> — одно и то же.</li>
+      </ul>
+    </div>
+  </details>
+
+<script>
+(function () {
+  'use strict';
+
+  var ROUND_SIZE = 10;
+
+  /* ---------- вспомогательные функции ---------- */
+
+  function rnd(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function pick(arr) { return arr[rnd(0, arr.length - 1)]; }
+
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = rnd(0, i);
+      var tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function pluralRu(n, one, few, many) {
+    var mod10 = n % 10;
+    var mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return one;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return few;
+    return many;
+  }
+  function filesWord(n) { return pluralRu(n, 'файл', 'файла', 'файлов'); }
+  function bytesWord(n) { return pluralRu(n, 'байт', 'байта', 'байт'); }
+
+  function normalizePath(value) {
+    return String(value).trim()
+      .replace(/[\\/]+/g, '\\')
+      .replace(/\s*\\\s*/g, '\\')
+      .replace(/\s*:\s*/g, ':')
+      .replace(/\\+$/, '')
+      .toLowerCase();
+  }
+
+  function normalizeName(value) {
+    return String(value).trim().replace(/\s+/g, ' ').toLowerCase();
+  }
+
+  function normalizeExt(value) {
+    return String(value).trim().replace(/^\.+/, '').toLowerCase();
+  }
+
+  function parseNumber(value) {
+    var text = String(value).trim().toLowerCase()
+      .replace(/[\s\u00A0]/g, '')
+      .replace(',', '.')
+      .replace(/[.!]+$/, '');
+    text = text.replace(/(кбайт(а|ов)?|мбайт(а|ов)?|гбайт(а|ов)?|байт(а|ов)?|кб|мб|гб|файл(ов|а)?|штук|шт\.?)$/, '');
+    if (!/^\d+$/.test(text)) return null;
+    return parseInt(text, 10);
+  }
+
+  function isCorrect(task, raw) {
+    var value = String(raw).trim();
+    if (!value) return false;
+    if (task.kind === 'number') return parseNumber(value) === task.answer;
+    if (task.kind === 'path') return normalizePath(value) === task.answerNorm;
+    if (task.kind === 'ext') return normalizeExt(value) === task.answerNorm;
+    return normalizeName(value) === task.answerNorm;
+  }
+
+  function makeTask(cfg) {
+    var answerNorm;
+    if (cfg.kind === 'number') answerNorm = cfg.answer;
+    else if (cfg.kind === 'path') answerNorm = normalizePath(cfg.answer);
+    else if (cfg.kind === 'ext') answerNorm = normalizeExt(cfg.answer);
+    else answerNorm = normalizeName(cfg.answer);
+
+    var task = {
+      label: cfg.label,
+      question: cfg.question,
+      block: cfg.block || '',
+      hint: cfg.hint || '',
+      placeholder: cfg.placeholder || 'Ваш ответ',
+      kind: cfg.kind || 'name',
+      answer: cfg.answer,
+      answerNorm: answerNorm,
+      display: cfg.display || String(cfg.answer),
+      explain: cfg.explain || ''
+    };
+    task.check = function (raw) { return isCorrect(task, raw); };
+    return task;
+  }
+
+  /* ---------- деревья каталогов ---------- */
+
+  var TREES = [
+    {
+      drive: 'C',
+      nodes: [
+        { name: 'Учёба', children: [
+          { name: 'Информатика', children: [
+            { name: 'Практика', children: [
+              { name: 'Отчёт.docx' },
+              { name: 'Схема.png' }
+            ] },
+            { name: 'Конспект.txt' }
+          ] },
+          { name: 'Математика', children: [
+            { name: 'Контрольная.doc' },
+            { name: 'Формулы.pdf' }
+          ] }
+        ] },
+        { name: 'Фото', children: [
+          { name: 'Лето.jpg' },
+          { name: 'Друзья.png' }
+        ] },
+        { name: 'readme.txt' }
+      ]
+    },
+    {
+      drive: 'D',
+      nodes: [
+        { name: 'Проекты', children: [
+          { name: 'Сайт', children: [
+            { name: 'index.html' },
+            { name: 'style.css' },
+            { name: 'Картинки', children: [
+              { name: 'Логотип.png' },
+              { name: 'Фон.jpg' }
+            ] }
+          ] },
+          { name: 'Игра', children: [
+            { name: 'main.py' },
+            { name: 'Уровни', children: [
+              { name: 'level1.txt' }
+            ] }
+          ] }
+        ] },
+        { name: 'Музыка', children: [
+          { name: 'Рок', children: [
+            { name: 'Песня.mp3' }
+          ] },
+          { name: 'Классика', children: [
+            { name: 'Вальс.mp3' }
+          ] }
+        ] },
+        { name: 'Заметки.txt' }
+      ]
+    },
+    {
+      drive: 'E',
+      nodes: [
+        { name: '7 класс', children: [
+          { name: 'Информатика', children: [
+            { name: 'Таблицы.xlsx' },
+            { name: 'Презентация.pptx' }
+          ] },
+          { name: 'История', children: [
+            { name: 'Доклад.docx' },
+            { name: 'Карты', children: [
+              { name: 'Древний мир.png' },
+              { name: 'Средние века.jpg' }
+            ] }
+          ] }
+        ] },
+        { name: 'Архив', children: [
+          { name: '2023', children: [
+            { name: 'Итоги.doc' }
+          ] },
+          { name: '2024', children: [
+            { name: 'Планы.docx' }
+          ] }
+        ] },
+        { name: 'Фото.jpg' }
+      ]
+    },
+    {
+      drive: 'C',
+      nodes: [
+        { name: 'Документы', children: [
+          { name: 'Личное', children: [
+            { name: 'Резюме.docx' },
+            { name: 'Фото.png' }
+          ] },
+          { name: 'Работа', children: [
+            { name: 'Отчёт.xlsx' },
+            { name: 'Письма', children: [
+              { name: 'Письмо1.doc' },
+              { name: 'Письмо2.doc' }
+            ] }
+          ] }
+        ] },
+        { name: 'Загрузки', children: [
+          { name: 'setup.exe' },
+          { name: 'archive.zip' }
+        ] },
+        { name: 'Музыка.mp3' }
+      ]
+    }
+  ];
+
+  function collectTree(tree) {
+    var files = [];
+    var folders = [];
+
+    function walk(nodes, parentPath) {
+      nodes.forEach(function (node) {
+        var fullPath = parentPath + '\\' + node.name;
+        if (node.children) {
+          folders.push({ name: node.name, path: fullPath });
+          walk(node.children, fullPath);
+        } else {
+          files.push({ name: node.name, path: fullPath });
+        }
+      });
+    }
+
+    walk(tree.nodes, tree.drive + ':');
+    return { files: files, folders: folders };
+  }
+
+  function treeToText(tree) {
+    var lines = [tree.drive + ':\\'];
+
+    function walk(nodes, prefix) {
+      nodes.forEach(function (node, index) {
+        var last = index === nodes.length - 1;
+        lines.push(prefix + (last ? '└── ' : '├── ') + node.name);
+        if (node.children) walk(node.children, prefix + (last ? '    ' : '│   '));
+      });
+    }
+
+    walk(tree.nodes, '');
+    return lines.join('\n');
+  }
+
+  var TREE_DATA = TREES.map(function (tree) {
+    var info = collectTree(tree);
+    return {
+      drive: tree.drive,
+      text: treeToText(tree),
+      files: info.files,
+      folders: info.folders
+    };
+  });
+
+  var PART_PATHS = [];
+  TREE_DATA.forEach(function (tree) {
+    tree.files.forEach(function (file) {
+      if (file.path.split('\\').length >= 3) PART_PATHS.push(file.path);
+    });
+  });
+
+  function treeBlock(tree) {
+    return '<div class="block-caption">Дерево каталогов · диск ' + escapeHtml(tree.drive) + ':</div>' +
+      '<div class="block tree-block"><pre class="tree">' + escapeHtml(tree.text) + '</pre></div>';
+  }
+
+  function pathBlock(path) {
+    return '<div class="block-caption">Путь к файлу</div>' +
+      '<div class="block path-block">' + escapeHtml(path) + '</div>';
+  }
+
+  function filesBlock(files) {
+    return '<div class="block-caption">Файлы в папке</div>' +
+      '<div class="block files-block">' +
+      files.map(function (file) {
+        return '<span class="file-chip">' + escapeHtml(file) + '</span>';
+      }).join('') +
+      '</div>';
+  }
+
+  function rowsBlock(rows) {
+    return '<div class="block rows-block">' +
+      rows.map(function (row) {
+        return '<div class="row-item"><span class="row-key">' + escapeHtml(row[0]) +
+          '</span><span class="row-val">' + escapeHtml(row[1]) + '</span></div>';
+      }).join('') +
+      '</div>';
+  }
+
+  /* ---------- задания: дерево и пути ---------- */
+
+  function genTreePathFile() {
+    var tree = pick(TREE_DATA);
+    var target = pick(tree.files);
+    var chain = target.path.split('\\').map(escapeHtml).join(' → ');
+    return makeTask({
+      label: 'Путь к файлу',
+      question: 'Запишите полный путь к файлу <span class="q-target">' + escapeHtml(target.name) + '</span>.',
+      block: treeBlock(tree),
+      hint: 'Путь начинается с имени диска, папки разделяются <code>\\</code>, в конце ставится имя файла с расширением.',
+      placeholder: 'C:\\Папка\\файл.txt',
+      kind: 'path',
+      answer: target.path,
+      display: target.path,
+      explain: 'Идём по дереву сверху вниз: <code>' + chain + '</code>. Путь начинается с диска <code>' +
+        escapeHtml(tree.drive + ':\\') + '</code> и заканчивается именем файла.'
+    });
+  }
+
+  function genTreePathFolder() {
+    var tree = pick(TREE_DATA);
+    var target = pick(tree.folders);
+    var chain = target.path.split('\\').map(escapeHtml).join(' → ');
+    return makeTask({
+      label: 'Путь к папке',
+      question: 'Запишите полный путь к папке <span class="q-target">' + escapeHtml(target.name) + '</span>.',
+      block: treeBlock(tree),
+      hint: 'Путь к папке — цепочка папок от диска до неё. В конце обратную косую черту не ставьте.',
+      placeholder: 'C:\\Папка\\Вложенная папка',
+      kind: 'path',
+      answer: target.path,
+      display: target.path,
+      explain: 'Идём по дереву: <code>' + chain + '</code>. Путь к папке заканчивается именем самой папки, без <code>\\</code> в конце.'
+    });
+  }
+
+  function genPathFileName() {
+    var path = pick(PART_PATHS);
+    var parts = path.split('\\');
+    var fileName = parts[parts.length - 1];
+    var dot = fileName.lastIndexOf('.');
+    var ext = dot >= 0 ? fileName.slice(dot + 1) : '';
+    return makeTask({
+      label: 'Имя файла',
+      question: 'По пути определите имя файла <b>вместе с расширением</b>.',
+      block: pathBlock(path),
+      hint: 'Имя файла — последняя часть пути после <code>\\</code>. Расширение входит в имя файла.',
+      placeholder: 'имя.docx',
+      kind: 'name',
+      answer: fileName,
+      display: fileName,
+      explain: 'Последний элемент пути после <code>\\</code> — <code>' + escapeHtml(fileName) +
+        '</code>. Это имя файла вместе с расширением <code>.' + escapeHtml(ext) +
+        '</code>; имя без расширения — <code>' + escapeHtml(fileName.slice(0, dot)) + '</code>.'
+    });
+  }
+
+  var EXT_NOTES = {
+    docx: 'документ Word',
+    doc: 'документ Word',
+    xlsx: 'таблица Excel',
+    pptx: 'презентация PowerPoint',
+    pdf: 'документ PDF',
+    txt: 'текстовый файл',
+    jpg: 'изображение JPEG',
+    png: 'изображение PNG',
+    mp3: 'звуковой файл MP3',
+    html: 'веб-страница',
+    css: 'файл стилей',
+    py: 'программа на Python',
+    exe: 'исполняемый файл программы',
+    zip: 'архив ZIP'
+  };
+
+  function genPathExtension() {
+    var path = pick(PART_PATHS);
+    var fileName = path.split('\\').pop();
+    var ext = fileName.slice(fileName.lastIndexOf('.') + 1);
+    var note = EXT_NOTES[ext.toLowerCase()] ? ' Такое расширение обычно означает: ' + EXT_NOTES[ext.toLowerCase()] + '.' : '';
+    return makeTask({
+      label: 'Расширение',
+      question: 'По пути определите расширение файла.',
+      block: pathBlock(path),
+      hint: 'Расширение — часть имени после последней точки. Точку в ответе можно не писать.',
+      placeholder: 'docx',
+      kind: 'ext',
+      answer: ext,
+      display: '.' + ext,
+      explain: 'Расширение — это часть после последней точки: <code>.' + escapeHtml(ext) + '</code>.' + note
+    });
+  }
+
+  function genPathParent() {
+    var path = pick(PART_PATHS);
+    var cut = path.lastIndexOf('\\');
+    var parent = path.slice(0, cut);
+    var fileName = path.slice(cut + 1);
+    return makeTask({
+      label: 'Папка файла',
+      question: 'Запишите полный путь к папке, в которой лежит файл.',
+      block: pathBlock(path),
+      hint: 'Папка файла — это путь без последнего элемента, то есть без имени файла.',
+      placeholder: 'C:\\Папка\\Вложенная папка',
+      kind: 'path',
+      answer: parent,
+      display: parent,
+      explain: 'Всё, что стоит в пути до последнего <code>\\</code>, — это папка файла: <code>' +
+        escapeHtml(parent) + '</code>. В ней лежит файл <code>' + escapeHtml(fileName) + '</code>.'
+    });
+  }
+
+  function genPathBuild() {
+    var path = pick(PART_PATHS);
+    var parts = path.split('\\');
+    var drive = parts[0];
+    var fileName = parts[parts.length - 1];
+    var folders = parts.slice(1, -1);
+    var rows = [['Диск', drive]];
+    folders.forEach(function (folder, index) {
+      rows.push(['Папка ' + (index + 1), folder]);
+    });
+    rows.push(['Файл', fileName]);
+    var formula = [drive].concat(folders).concat([fileName]).map(escapeHtml).join('\\');
+    return makeTask({
+      label: 'Сборка пути',
+      question: 'Соберите полный путь к файлу из перечисленных элементов.',
+      block: rowsBlock(rows),
+      hint: 'После имени диска ставится <code>:</code> и <code>\\</code>. Все папки и файл соединяются обратной косой чертой.',
+      placeholder: 'D:\\Папка\\файл.txt',
+      kind: 'path',
+      answer: path,
+      display: path,
+      explain: 'Соединяем элементы через <code>\\</code>: <code>' + formula + '</code>.'
+    });
+  }
+
+  /* ---------- задания: маски ---------- */
+
+  function maskToRegExp(mask) {
+    var source = mask.replace(/[.+^${}()|[\]\\]/g, '\\$&')
+      .replace(/\*/g, '.*')
+      .replace(/\?/g, '.');
+    return new RegExp('^' + source + '$', 'i');
+  }
+
+  var MASK_TASKS = [
+    { files: ['Урок.txt', 'Урок.doc', 'Урок.pdf', 'Таблица.xlsx'], mask: '*.txt' },
+    { files: ['doc1.doc', 'doc10.doc', 'doc.doc', 'dok.doc', 'документ.doc'], mask: 'doc?.doc' },
+    { files: ['cat.pdf', 'dog.pdf', 'report.doc', 'music.mp3'], mask: '*a*.pdf' },
+    { files: ['plan.xlsx', 'plan.doc', 'plan1.xlsx', 'план.xlsx'], mask: 'plan.?lsx' },
+    { files: ['readme.txt', 'readme.txt.bak', 'readme.doc', 'readme'], mask: '*.txt' },
+    { files: ['photo.jpg', 'photo.jpeg', 'photo.png', 'photo.gif'], mask: '*.jpg' },
+    { files: ['img1.png', 'img10.png', 'img.png', 'img1.jpg'], mask: 'img?.png' },
+    { files: ['setup.exe', 'install.exe', 'setup.zip', 'setup.msi'], mask: '*.zip' },
+    { files: ['a.pdf', 'fa.pdf', 'cat.pdf', 'dog.pdf', 'report.doc'], mask: '*a*.pdf' },
+    { files: ['data.txt', 'readme.txt', 'Notes.TXT', 'Урок.txt', 'report.doc', 'photo.jpg'], mask: '*.txt' },
+    { files: ['test1.doc', 'test2.doc', 'test10.doc', 'test.doc', 'итог.doc'], mask: '*1*.doc' },
+    { files: ['photo.jpg', 'рисунок.jpg', 'схема.png', 'music.mp3', 'обложка.jpg'], mask: '*.jpg' },
+    { files: ['dok.doc', 'doc1.doc', 'doc10.doc', 'dokument.doc', 'doklad.doc', 'docx.txt'], mask: 'd*.doc' },
+    { files: ['fa.pdf', 'a.pdf', 'cat.pdf', 'dog.pdf', 'map.pdf'], mask: '?a*.pdf' },
+    { files: ['archive.zip', 'setup.zip', 'setup.exe', 'install.exe', 'readme.txt'], mask: '*.zip' },
+    { files: ['письмо1.doc', 'письмо2.doc', 'письмо10.doc', 'письмо.doc', 'отчёт.doc'], mask: 'письмо?.doc' },
+    { files: ['img1.png', 'img2.png', 'img10.png', 'img.png', 'img1.jpg'], mask: 'img?.png' },
+    { files: ['Data.TXT', 'data.txt', 'data.doc', 'data.csv', 'data.zip'], mask: '*.txt' }
+  ];
+
+  var MASK_DATA = MASK_TASKS.map(function (item) {
+    var regex = maskToRegExp(item.mask);
+    return {
+      files: item.files,
+      mask: item.mask,
+      matches: item.files.filter(function (file) { return regex.test(file); })
+    };
+  });
+
+  var MASK_PICK_DATA = MASK_DATA.filter(function (item) { return item.matches.length === 1; });
+  var MASK_COUNT_DATA = MASK_DATA.filter(function (item) { return item.matches.length >= 2; });
+
+  var MASK_WRITE_TASKS = [
+    {
+      files: ['Урок.txt', 'Урок.doc', 'Урок.pdf', 'Таблица.xlsx', 'Отчёт.txt'],
+      target: ['Урок.txt', 'Отчёт.txt'],
+      example: '*.txt',
+      question: 'все файлы с расширением <code>.txt</code>'
+    },
+    {
+      files: ['photo.jpg', 'рисунок.jpg', 'схема.png', 'music.mp3', 'обложка.jpg'],
+      target: ['photo.jpg', 'рисунок.jpg', 'обложка.jpg'],
+      example: '*.jpg',
+      question: 'все файлы с расширением <code>.jpg</code>'
+    },
+    {
+      files: ['doc1.doc', 'doc10.doc', 'doc.doc', 'dok.doc', 'report.doc'],
+      target: ['doc1.doc', 'doc10.doc', 'doc.doc'],
+      example: 'doc*.doc',
+      question: 'все файлы, имя которых начинается на <code>doc</code>'
+    },
+    {
+      files: ['img1.png', 'img2.png', 'img3.png', 'photo.png', 'img10.jpg'],
+      target: ['img1.png', 'img2.png', 'img3.png'],
+      example: 'img*.png',
+      question: 'все файлы <code>.png</code>, имя которых начинается на <code>img</code>'
+    },
+    {
+      files: ['cat.pdf', 'dog.pdf', 'map.pdf', 'report.pdf', 'music.mp3'],
+      target: ['cat.pdf', 'map.pdf'],
+      example: '*a*.pdf',
+      question: 'все файлы <code>.pdf</code>, в имени которых есть буква <code>a</code>'
+    },
+    {
+      files: ['test1.doc', 'test2.doc', 'test10.doc', 'test.doc', 'итог.doc'],
+      target: ['test1.doc', 'test2.doc', 'test10.doc', 'test.doc'],
+      example: 'test*.doc',
+      question: 'все файлы, имя которых начинается на <code>test</code>'
+    },
+    {
+      files: ['data.txt', 'data.csv', 'data.doc', 'data.zip', 'readme.txt'],
+      target: ['data.txt', 'data.csv', 'data.doc', 'data.zip'],
+      example: 'data.*',
+      question: 'все файлы, имя которых начинается на <code>data</code>'
+    },
+    {
+      files: ['report_2023.pdf', 'report_2024.pdf', 'plan.pdf', 'report.doc', 'photo.jpg'],
+      target: ['report_2023.pdf', 'report_2024.pdf'],
+      example: 'report*.pdf',
+      question: 'все файлы <code>.pdf</code>, имя которых начинается на <code>report</code>'
+    }
+  ];
+
+  function maskSelectsTarget(mask, files, target) {
+    var regex;
+    try {
+      regex = maskToRegExp(mask);
+    } catch (error) {
+      return false;
+    }
+    var selected = files.filter(function (file) { return regex.test(file); });
+    if (selected.length !== target.length) return false;
+    return target.every(function (file) {
+      return selected.some(function (name) { return normalizeName(name) === normalizeName(file); });
+    });
+  }
+
+  function genMaskPick() {
+    var item = pick(MASK_PICK_DATA);
+    var file = item.matches[0];
+    var others = item.files.filter(function (name) { return name !== file; });
+    return makeTask({
+      label: 'Маска · выбор',
+      question: 'Какой файл подходит под маску <code>' + escapeHtml(item.mask) + '</code>? Запишите его имя.',
+      block: filesBlock(item.files),
+      hint: '<code>*</code> заменяет любое количество символов, <code>?</code> — ровно один. Маска проверяется по всему имени, включая расширение.',
+      placeholder: 'имя.ext',
+      kind: 'name',
+      answer: file,
+      display: file,
+      explain: 'Под маску <code>' + escapeHtml(item.mask) + '</code> подходит только <code>' + escapeHtml(file) +
+        '</code>. Остальные имена не подходят: ' +
+        others.map(function (name) { return '<code>' + escapeHtml(name) + '</code>'; }).join(', ') +
+        '. Windows не различает регистр букв в именах файлов.'
+    });
+  }
+
+  function genMaskCount() {
+    var item = pick(MASK_COUNT_DATA);
+    var count = item.matches.length;
+    return makeTask({
+      label: 'Маска · количество',
+      question: 'Сколько файлов подходит под маску <code>' + escapeHtml(item.mask) + '</code>?',
+      block: filesBlock(item.files),
+      hint: '<code>*</code> — любое количество символов (в том числе ни одного), <code>?</code> — ровно один. Считайте все подходящие имена.',
+      placeholder: 'Число',
+      kind: 'number',
+      answer: count,
+      display: count + ' ' + filesWord(count),
+      explain: 'Подходят ' + count + ' ' + filesWord(count) + ': ' +
+        item.matches.map(function (name) { return '<code>' + escapeHtml(name) + '</code>'; }).join(', ') +
+        '. Маска проверяется по всему имени вместе с расширением и без учёта регистра.'
+    });
+  }
+
+  function genMaskWrite() {
+    var item = pick(MASK_WRITE_TASKS);
+    var task = makeTask({
+      label: 'Маска · запись',
+      question: 'Запишите маску, которая выберет из списка ' + item.question + '.',
+      block: filesBlock(item.files),
+      hint: '<code>*</code> заменяет любое количество символов, <code>?</code> — ровно один. Найдите общую часть в именах нужных файлов и не забудьте про расширение.',
+      placeholder: '*.txt',
+      kind: 'mask',
+      answer: item.example,
+      display: item.example,
+      explain: 'Маска должна выбирать только нужные файлы. Например, <code>' + escapeHtml(item.example) +
+        '</code> выбирает: ' +
+        item.target.map(function (name) { return '<code>' + escapeHtml(name) + '</code>'; }).join(', ') +
+        '. Звёздочка заменяет любую часть имени, поэтому подойдёт и другая верная маска.'
+    });
+    task.check = function (raw) {
+      return maskSelectsTarget(String(raw).trim(), item.files, item.target);
+    };
+    return task;
+  }
+
+  /* ---------- задания: размеры ---------- */
+
+  function genSizeConvert() {
+    var mode = pick(['kb2b', 'kb2b', 'kb2b', 'b2kb', 'b2kb', 'mb2kb']);
+    if (mode === 'kb2b') {
+      var kb = pick([2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 48, 64]);
+      var bytes = kb * 1024;
+      return makeTask({
+        label: 'Размер файла',
+        question: 'Сколько байт содержится в <span class="q-num">' + kb + ' Кбайт</span>?',
+        hint: '1 Кбайт = 1024 байта. Умножьте число килобайт на 1024.',
+        placeholder: 'Число',
+        kind: 'number',
+        answer: bytes,
+        display: bytes + ' ' + bytesWord(bytes),
+        explain: '1 Кбайт = 1024 байта, поэтому ' + kb + ' × 1024 = ' + bytes + ' ' + bytesWord(bytes) + '.'
+      });
+    }
+    if (mode === 'b2kb') {
+      var kb2 = pick([2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32]);
+      var bytes2 = kb2 * 1024;
+      return makeTask({
+        label: 'Размер файла',
+        question: 'Файл занимает <span class="q-num">' + bytes2 + ' ' + bytesWord(bytes2) + '</span>. Сколько это Кбайт?',
+        hint: '1024 байта = 1 Кбайт. Разделите число байт на 1024.',
+        placeholder: 'Число',
+        kind: 'number',
+        answer: kb2,
+        display: kb2 + ' Кбайт',
+        explain: '1024 байта = 1 Кбайт, поэтому ' + bytes2 + ' ÷ 1024 = ' + kb2 + ' Кбайт.'
+      });
+    }
+    var mb = pick([1, 2, 3, 4, 8, 16]);
+    var kb3 = mb * 1024;
+    return makeTask({
+      label: 'Размер файла',
+      question: 'Сколько Кбайт содержится в <span class="q-num">' + mb + ' Мбайт</span>?',
+      hint: '1 Мбайт = 1024 Кбайт.',
+      placeholder: 'Число',
+      kind: 'number',
+      answer: kb3,
+      display: kb3 + ' Кбайт',
+      explain: '1 Мбайт = 1024 Кбайт, поэтому ' + mb + ' × 1024 = ' + kb3 + ' Кбайт.'
+    });
+  }
+
+  function genFitCount() {
+    if (Math.random() < 0.5) {
+      var carrierMb = pick([1, 2, 4, 8]);
+      var fileKb = pick([64, 128, 256, 512]);
+      var totalKb = carrierMb * 1024;
+      var count = totalKb / fileKb;
+      return makeTask({
+        label: 'Место на диске',
+        question: 'Сколько файлов размером <span class="q-num">' + fileKb + ' Кбайт</span> поместится на носителе объёмом <span class="q-num">' + carrierMb + ' Мбайт</span>?',
+        hint: '1 Мбайт = 1024 Кбайт. Переведите объём носителя в килобайты и разделите на размер файла.',
+        placeholder: 'Число',
+        kind: 'number',
+        answer: count,
+        display: count + ' ' + filesWord(count),
+        explain: carrierMb + ' Мбайт = ' + carrierMb + ' × 1024 = ' + totalKb + ' Кбайт. ' +
+          totalKb + ' ÷ ' + fileKb + ' = ' + count + ' ' + filesWord(count) + '.'
+      });
+    }
+    var carrierGb = pick([1, 2, 4]);
+    var fileMb = pick([128, 256, 512]);
+    var totalMb = carrierGb * 1024;
+    var count2 = totalMb / fileMb;
+    return makeTask({
+      label: 'Место на диске',
+      question: 'Сколько файлов размером <span class="q-num">' + fileMb + ' Мбайт</span> поместится на носителе объёмом <span class="q-num">' + carrierGb + ' Гбайт</span>?',
+      hint: '1 Гбайт = 1024 Мбайт. Переведите объём носителя в мегабайты и разделите на размер файла.',
+      placeholder: 'Число',
+      kind: 'number',
+      answer: count2,
+      display: count2 + ' ' + filesWord(count2),
+      explain: carrierGb + ' Гбайт = ' + carrierGb + ' × 1024 = ' + totalMb + ' Мбайт. ' +
+        totalMb + ' ÷ ' + fileMb + ' = ' + count2 + ' ' + filesWord(count2) + '.'
+    });
+  }
+
+  var SIZE_FILES = [
+    ['Отчёт.docx', 120],
+    ['Схема.png', 45],
+    ['Конспект.txt', 18],
+    ['Письмо.doc', 64],
+    ['Таблица.xlsx', 96],
+    ['Презентация.pptx', 256],
+    ['Фото.jpg', 384],
+    ['Архив.zip', 512],
+    ['Инструкция.pdf', 75],
+    ['Музыка.mp3', 320],
+    ['Рисунок.png', 148],
+    ['Тест.txt', 12]
+  ];
+
+  function genTotalSize() {
+    var folder = pick(['Документы', 'Фото', 'Проекты', 'Учёба', 'Музыка']);
+    var items = shuffle(SIZE_FILES.slice()).slice(0, rnd(3, 4));
+    var total = items.reduce(function (sum, item) { return sum + item[1]; }, 0);
+    var formula = items.map(function (item) { return item[1]; }).join(' + ');
+    var list = items.map(function (item) {
+      return '<div class="row-item"><span class="row-name">' + escapeHtml(item[0]) +
+        '</span><span class="row-val">' + item[1] + ' Кбайт</span></div>';
+    }).join('');
+    return makeTask({
+      label: 'Размер папки',
+      question: 'Чему равен общий размер папки «' + escapeHtml(folder) + '» в килобайтах?',
+      block: '<div class="block-caption">Содержимое папки «' + escapeHtml(folder) + '»</div>' +
+        '<div class="block rows-block">' + list + '</div>',
+      hint: 'Общий размер — сумма размеров всех файлов. Единицы одинаковые, поэтому просто сложите числа.',
+      placeholder: 'Число',
+      kind: 'number',
+      answer: total,
+      display: total + ' Кбайт',
+      explain: 'Складываем размеры всех файлов: ' + formula + ' = ' + total + ' Кбайт.'
+    });
+  }
+
+  /* ---------- список типов заданий ---------- */
+
+  var TASK_TYPES = [
+    { group: 'tree', make: genTreePathFile },
+    { group: 'tree', make: genTreePathFolder },
+    { make: genPathFileName },
+    { make: genPathExtension },
+    { make: genPathParent },
+    { make: genPathBuild },
+    { group: 'mask', make: genMaskPick },
+    { group: 'mask', make: genMaskCount },
+    { group: 'mask', make: genMaskWrite },
+    { make: genSizeConvert },
+    { make: genFitCount },
+    { make: genTotalSize }
+  ];
+
+  function buildRound() {
+    var treeType = pick(TASK_TYPES.filter(function (type) { return type.group === 'tree'; }));
+    var maskType = pick(TASK_TYPES.filter(function (type) { return type.group === 'mask'; }));
+    var rest = shuffle(TASK_TYPES.filter(function (type) {
+      return type !== treeType && type !== maskType;
+    })).slice(0, ROUND_SIZE - 2);
+    return shuffle([treeType, maskType].concat(rest));
+  }
+
+  /* ---------- интерфейс ---------- */
+
+  var el = {
+    taskView: document.getElementById('taskView'),
+    resultView: document.getElementById('resultView'),
+    label: document.getElementById('taskLabel'),
+    progressText: document.getElementById('progressText'),
+    progressFill: document.getElementById('progressFill'),
+    question: document.getElementById('question'),
+    block: document.getElementById('taskBlock'),
+    input: document.getElementById('answer'),
+    checkBtn: document.getElementById('checkBtn'),
+    feedback: document.getElementById('feedback'),
+    hint: document.getElementById('taskHint'),
+    newBtn: document.getElementById('newBtn'),
+    resetBtn: document.getElementById('resetBtn'),
+    againBtn: document.getElementById('againBtn'),
+    resultStats: document.getElementById('resultStats'),
+    resultNote: document.getElementById('resultNote'),
+    sCorrect: document.getElementById('sCorrect'),
+    sWrong: document.getElementById('sWrong'),
+    sStreak: document.getElementById('sStreak')
+  };
+
+  var correct = 0;
+  var wrong = 0;
+  var streak = 0;
+  var bestStreak = 0;
+  var round = [];
+  var qIndex = 0;
+  var current = null;
+  var answered = false;
+  var finished = false;
+
+  function updateStats() {
+    el.sCorrect.textContent = correct;
+    el.sWrong.textContent = wrong;
+    el.sStreak.textContent = streak;
+  }
+
+  function showTask() {
+    if (qIndex >= round.length) {
+      finishRound();
+      return;
+    }
+
+    current = round[qIndex].make();
+    answered = false;
+
+    el.label.textContent = current.label;
+    el.question.innerHTML = current.question;
+    el.block.innerHTML = current.block;
+    el.hint.innerHTML = current.hint
+      ? '<span class="hint-label">Подсказка:</span> ' + current.hint
+      : '';
+
+    el.feedback.className = 'feedback';
+    el.feedback.innerHTML = '';
+
+    el.input.value = '';
+    el.input.disabled = false;
+    el.input.className = '';
+    el.input.placeholder = current.placeholder;
+    el.input.setAttribute('inputmode', current.kind === 'number' ? 'numeric' : 'text');
+
+    el.checkBtn.disabled = false;
+    el.newBtn.classList.remove('ready');
+
+    el.progressText.innerHTML = 'Задание <b>' + (qIndex + 1) + '</b> из ' + round.length;
+    el.progressFill.style.width = (qIndex / round.length * 100) + '%';
+
+    setTimeout(function () {
+      if (!answered && !finished) el.input.focus({ preventScroll: true });
+    }, 40);
+  }
+
+  function startGame() {
+    correct = 0;
+    wrong = 0;
+    streak = 0;
+    bestStreak = 0;
+    answered = false;
+    finished = false;
+    qIndex = 0;
+    round = buildRound();
+
+    el.resultView.hidden = true;
+    el.taskView.hidden = false;
+    updateStats();
+    showTask();
+  }
+
+  function checkAnswer() {
+    if (!current || answered || finished) return;
+
+    var raw = el.input.value;
+    if (!raw.trim()) {
+      el.feedback.className = 'feedback warn';
+      el.feedback.textContent = 'Сначала введите ответ.';
+      el.input.classList.add('wrong');
+      setTimeout(function () { el.input.classList.remove('wrong'); }, 400);
+      el.input.focus();
+      return;
+    }
+
+    answered = true;
+    var ok = current.check(raw);
+    var shownAnswer = ok && current.kind === 'mask' ? String(raw).trim() : current.display;
+    var answerHtml = '<code>' + escapeHtml(shownAnswer) + '</code>';
+
+    el.input.disabled = true;
+    el.checkBtn.disabled = true;
+
+    if (ok) {
+      correct += 1;
+      streak += 1;
+      if (streak > bestStreak) bestStreak = streak;
+      el.input.classList.add('correct');
+      el.feedback.className = 'feedback ok';
+      el.feedback.innerHTML =
+        '<div class="fb-title">✅ Верно!</div>' +
+        '<div class="fb-answer">Ответ: ' + answerHtml + '</div>' +
+        '<div class="fb-explain">' + current.explain + '</div>';
+    } else {
+      wrong += 1;
+      streak = 0;
+      el.input.classList.add('wrong');
+      el.feedback.className = 'feedback err';
+      el.feedback.innerHTML =
+        '<div class="fb-title">❌ Неверно</div>' +
+        '<div class="fb-answer">' + (current.kind === 'mask' ? 'Подходящая маска: ' : 'Правильный ответ: ') + answerHtml + '</div>' +
+        '<div class="fb-explain">' + current.explain + '</div>';
+    }
+
+    el.newBtn.classList.add('ready');
+    el.progressFill.style.width = ((qIndex + 1) / round.length * 100) + '%';
+    updateStats();
+  }
+
+  function nextTask() {
+    if (finished) return;
+    qIndex += 1;
+    showTask();
+  }
+
+  function finishRound() {
+    finished = true;
+    el.taskView.hidden = true;
+    el.resultView.hidden = false;
+
+    var answeredCount = correct + wrong;
+    el.resultStats.innerHTML =
+      '<div class="result-stat"><b class="good">' + correct + '</b><span>верно</span></div>' +
+      '<div class="result-stat"><b class="bad">' + wrong + '</b><span>ошибок</span></div>' +
+      '<div class="result-stat"><b class="accent">' + bestStreak + '</b><span>лучшая серия</span></div>';
+
+    var note;
+    if (correct >= 9) note = 'Отлично! Вы уверенно разбираетесь в файлах, путях и размерах.';
+    else if (correct >= 7) note = 'Хороший результат. Повторите задания, где были ошибки, — и станет ещё лучше.';
+    else if (correct >= 5) note = 'Неплохо! Стоит ещё раз пройтись по путям и маскам файлов.';
+    else note = 'Есть над чем поработать. Откройте подсказку, повторите правила и попробуйте снова.';
+
+    var skipped = round.length - answeredCount;
+    if (skipped > 0) {
+      note += ' Вы пропустили ' + skipped + ' ' + pluralRu(skipped, 'задание', 'задания', 'заданий') + '.';
+    }
+
+    el.resultNote.textContent = note;
+  }
+
+  el.checkBtn.addEventListener('click', checkAnswer);
+  el.newBtn.addEventListener('click', nextTask);
+  el.resetBtn.addEventListener('click', startGame);
+  el.againBtn.addEventListener('click', startGame);
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' || event.repeat) return;
+    if (finished) return;
+    var tag = event.target && event.target.tagName;
+    if (tag === 'BUTTON' || tag === 'SUMMARY' || tag === 'A' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    event.preventDefault();
+    if (answered) nextTask();
+    else checkAnswer();
+  });
+
+  startGame();
+})();
+</script>
+</body>
+</html>

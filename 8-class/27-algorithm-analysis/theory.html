@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анализ алгоритмов — 8 класс · Информатика</title>
+<meta name="description" content="Определение результата работы алгоритма и подбор входных данных под ответ.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Анализ алгоритмов</div>
+  <div class="ph-sub">§ 7.3 · 8 класс · конспект</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Анализ алгоритмов</h1>
+<p class="subtitle">§ 7.3 · 8 класс · базовый уровень</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="window.print()">🖨 Печать конспекта</button>
+</div>
+<div class="theory-block">
+<h2>📖 Что значит «анализировать алгоритм»</h2>
+<p><b>Анализ алгоритма</b> — это умение отвечать на вопросы о программе, не запуская её. Таких вопросов четыре: что выведет код, какие входные данные дадут нужный результат, сколько шагов сделает цикл и где спрятана ошибка.</p>
+</div>
+<div class="theory-block">
+<h2>🔎 Определяем результат: трассировка</h2>
+<pre><code>s = 0
+for i in range(1, 6):
+    if i % 2 == 0:
+        s = s + i
+print(s)</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Шаг</th><th>i</th><th>s</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>2</td><td>2</td><td>2</td></tr>
+<tr><td>3</td><td>3</td><td>2</td></tr>
+<tr><td>4</td><td>4</td><td>6</td></tr>
+<tr><td>5</td><td>5</td><td>6</td></tr>
+</tbody></table></div>
+<p>После цикла печатается 6: прибавились только чётные числа 2 и 4. Такой способ разбора называют <b>трассировкой</b> — значения переменных выписывают после каждого шага.</p>
+<div class="example">
+<div class="example-title">Пример 1: два цикла подряд</div>
+<pre><code>s = 0
+for i in range(1, 4):
+    s += i
+for j in range(1, 3):
+    s += j
+print(s)</code></pre>
+<p>Первый цикл даёт 6, второй — 3. Переменная <code>s</code> между циклами не обнуляется, поэтому 6 + 3 = <b>9</b>.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>🎯 Подбираем входные данные</h2>
+<p>Обратную задачу решают «от результата»: смотрят, какую формулу считает программа, и решают уравнение.</p>
+<div class="example">
+<div class="example-title">Пример 2: при каком n сумма равна 15?</div>
+<pre><code>n = int(input(&quot;n: &quot;))
+s = 0
+for i in range(1, n + 1):
+    s += i
+print(s)</code></pre>
+<p>Программа считает 1 + 2 + ... + n. Сумма 1 + 2 + 3 + 4 + 5 = 15, значит <b>n = 5</b>. Ответ 11 не получится ни при каком целом n: программа выдаёт только числа 1, 3, 6, 10, 15, ...</p>
+</div>
+<div class="note">
+<p>У обратной задачи ответ не всегда единственный. Если программа считает чётные числа от 1 до n и выводит 7, подойдут и 14, и 15. В ответе указывают все подходящие варианты или наименьший.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>🔢 Считаем шаги цикла</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Запись</th><th>Сколько шагов</th><th>Почему</th></tr></thead>
+<tbody>
+<tr><td><code>range(10)</code></td><td>10</td><td>0, 1, ..., 9</td></tr>
+<tr><td><code>range(0, 100, 5)</code></td><td>20</td><td>0, 5, ..., 95</td></tr>
+<tr><td><code>range(2, 20, 3)</code></td><td>6</td><td>2, 5, 8, 11, 14, 17</td></tr>
+<tr><td><code>range(10, 0, -1)</code></td><td>10</td><td>10, 9, ..., 1</td></tr>
+</tbody></table></div>
+<p>Для шага больше нуля работает формула:</p>
+<div class="formula">
+шаги = (stop − start + step − 1) // step
+</div>
+<p>Вложенные циклы <b>перемножаются</b>: 3 шага внешнего и 4 шага внутреннего дают 3 × 4 = 12 повторений. В <code>while</code> считают последнее значение, при котором условие ещё истинно: при <code>i = 1</code> и <code>i += 3</code> условие <code>i &lt;= 100</code> выполняется для 1, 4, ..., 97, то есть (97 − 1) ÷ 3 + 1 = 33 шага.</p>
+</div>
+<div class="theory-block">
+<h2>🐞 Разбираем ошибки</h2>
+<p>Ошибки бывают <b>синтаксические</b> (Python не запустит программу), <b>логические</b> (программа работает, но считает не то) и ошибки времени выполнения (деление на ноль). Для анализа важнее логические: их не видно без проверки.</p>
+<div class="example">
+<div class="example-title">Пример 3: где ошибка?</div>
+<pre><code>count = 0
+for i in range(1, 100):
+    if i % 10 == 0:
+        count += 1
+print(count)</code></pre>
+<p>Программа должна посчитать числа от 1 до 100, кратные 10, но выводит 9 вместо 10: <code>range(1, 100)</code> не включает сотню. Замена на <code>range(1, 101)</code> исправляет ошибку <b>на единицу</b>.</p>
+</div>
+<div class="warning">
+<ul>
+<li><code>range(1, 100)</code> вместо <code>range(1, 101)</code> — потеряно последнее число.</li>
+<li>Накопитель обнуляют в теле цикла — сумма сбрасывается на каждом шаге.</li>
+<li>В <code>while</code> не меняют переменную условия — бесконечный цикл.</li>
+<li><code>print</code> с отступом печатает результат на каждом шаге, без отступа — один раз.</li>
+<li>Путают <code>/</code> и <code>//</code>: 7 / 2 даёт 3.5, а 7 // 2 даёт 3.</li>
+</ul>
+</div>
+</div>
+<div class="theory-block">
+<h2>✅ Что нужно запомнить</h2>
+<ul>
+<li>Анализ алгоритма — ответы на вопросы о программе без её запуска.</li>
+<li>Для результата делают трассировку — таблицу значений переменных после каждого шага.</li>
+<li>Обратную задачу решают от результата и указывают все подходящие входы.</li>
+<li>Шаги <code>range</code> считают по границам, а шаги <code>while</code> — по последнему истинному условию.</li>
+<li>Вложенные циклы перемножают число повторений: 3 × 4 = 12.</li>
+<li>Логическую ошибку ищут по чек-листу: границы, накопитель, изменение условия, отступы, <code>/</code> и <code>//</code>.</li>
+</ul>
+</div>
+<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр: Алгоритмы и трассировка</title>
+<style>
+  :root {
+    --bg-1: #0f172a;
+    --bg-2: #1e293b;
+    --green: #34d399;
+    --blue: #38bdf8;
+    --red: #f87171;
+    --amber: #fbbf24;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --line: rgba(148, 163, 184, 0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  [hidden] { display: none !important; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+    min-height: 100vh;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+    gap: 20px;
+  }
+
+  .back {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .back:hover { color: var(--green); }
+
+  .hero { text-align: center; display: flex; flex-direction: column; gap: 6px; }
+
+  h1 {
+    font-size: clamp(21px, 5vw, 32px);
+    font-weight: 800;
+    line-height: 1.2;
+    background: linear-gradient(90deg, var(--green), var(--blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle { font-size: 13px; color: var(--muted); }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 26px;
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 26px;
+  }
+  .stat { text-align: center; min-width: 62px; }
+  .stat-value { font-size: 23px; font-weight: 800; line-height: 1.2; color: var(--blue); }
+  .stat-value.good { color: var(--green); }
+  .stat-value.bad { color: var(--red); }
+  .stat-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-top: 3px;
+    white-space: nowrap;
+  }
+
+  .task-card {
+    width: 100%;
+    max-width: 700px;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 26px 28px 22px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+  }
+
+  .task-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .task-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .task-type {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--blue);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  .question {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #cbd5e1;
+    margin-bottom: 16px;
+  }
+
+  .code-card {
+    background: #0b1220;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .code-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    background: rgba(30, 41, 59, 0.55);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  }
+  .code-head .dot { width: 9px; height: 9px; border-radius: 50%; background: #475569; }
+  .code-head .dot.red { background: #f87171; }
+  .code-head .dot.yellow { background: var(--amber); }
+  .code-head .dot.green { background: var(--green); }
+  .code-lang {
+    margin-left: auto;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  pre.code {
+    padding: 15px 16px;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Cascadia Code', 'Courier New', monospace;
+    font-size: clamp(13px, 3.2vw, 15.5px);
+    line-height: 1.75;
+    color: var(--text);
+    white-space: pre;
+    tab-size: 4;
+  }
+  .kw { color: var(--blue); font-weight: 600; }
+  .fn { color: var(--green); }
+  .num { color: var(--amber); }
+  .str { color: #f472b6; }
+  .op { color: #94a3b8; }
+  .var { color: #e2e8f0; }
+
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .choice {
+    background: rgba(30, 41, 59, 0.9);
+    border: 2px solid rgba(148, 163, 184, 0.3);
+    color: var(--text);
+    padding: 13px 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  }
+  .choice:hover:not(:disabled) { border-color: var(--blue); transform: translateY(-2px); }
+  .choice.selected {
+    border-color: var(--blue);
+    background: rgba(56, 189, 248, 0.14);
+    color: #f8fafc;
+  }
+  .choice.correct { background: var(--green); border-color: var(--green); color: #0f172a; }
+  .choice.wrong { background: var(--red); border-color: var(--red); color: #0f172a; animation: shake 0.3s; }
+  .choice:disabled { cursor: default; }
+  .choice:disabled:hover { transform: none; }
+
+  .answer-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  input.answer {
+    background: rgba(30, 41, 59, 0.9);
+    border: 2px solid rgba(148, 163, 184, 0.3);
+    color: var(--text);
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    text-align: center;
+    width: 180px;
+    max-width: 100%;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  input.answer::placeholder { color: #475569; font-size: 15px; }
+  input.answer:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14); }
+  input.answer.correct { border-color: var(--green); background: rgba(52, 211, 153, 0.1); }
+  input.answer.wrong { border-color: var(--red); background: rgba(248, 113, 113, 0.1); animation: shake 0.3s; }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    75% { transform: translateX(7px); }
+  }
+
+  button.primary {
+    background: var(--green);
+    color: #0f172a;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+  }
+  button.primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(52, 211, 153, 0.22);
+  }
+  button.primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  button.ghost {
+    background: transparent;
+    border: 1.5px solid rgba(148, 163, 184, 0.3);
+    color: #cbd5e1;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  button.ghost:hover { border-color: var(--blue); color: #f8fafc; }
+  button.ghost.reset:hover { border-color: var(--red); color: #fca5a5; }
+
+  button:focus-visible, input:focus-visible, .back:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  .feedback {
+    margin-top: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    min-height: 22px;
+  }
+  .feedback.ok { color: var(--green); }
+  .feedback.err { color: var(--red); }
+  .feedback.info { color: #94a3b8; font-weight: 500; }
+  .feedback .fb-explain {
+    display: block;
+    margin-top: 5px;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: #94a3b8;
+    line-height: 1.55;
+  }
+
+  .hint {
+    margin-top: 16px;
+    padding-top: 13px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #94a3b8;
+  }
+  .hint b { color: #cbd5e1; font-weight: 600; }
+  .hint-table {
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 11.5px;
+  }
+  .hint-table th, .hint-table td {
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    padding: 3px 9px;
+    text-align: center;
+    min-width: 38px;
+    height: 21px;
+  }
+  .hint-table th { color: #94a3b8; font-weight: 600; background: rgba(30, 41, 59, 0.55); }
+
+  .cheatsheet {
+    width: 100%;
+    max-width: 700px;
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-size: 12.5px;
+    color: #94a3b8;
+  }
+  .cheatsheet summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #cbd5e1;
+    font-size: 13px;
+    list-style-position: inside;
+  }
+  .cheatsheet summary:hover { color: var(--blue); }
+  .cheatsheet summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+  .cheatsheet ul {
+    margin: 9px 0 2px;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    line-height: 1.5;
+  }
+  .cheatsheet code {
+    font-family: 'Consolas', 'Courier New', monospace;
+    color: var(--green);
+    background: rgba(15, 23, 42, 0.7);
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-size: 11.5px;
+  }
+
+  footer { font-size: 12px; color: #475569; text-align: center; padding-bottom: 4px; }
+
+  @media (max-width: 560px) {
+    body { padding: 14px; gap: 15px; }
+    .task-card { padding: 20px 15px 18px; border-radius: 16px; }
+    .stats { width: 100%; gap: 8px 16px; padding: 10px 12px; justify-content: space-around; }
+    .stat { min-width: 56px; }
+    .stat-value { font-size: 20px; }
+    .stat-label { font-size: 9px; letter-spacing: 0.6px; }
+    .question { font-size: 15.5px; }
+    pre.code { padding: 13px 11px; font-size: 12.5px; line-height: 1.7; }
+    .answer-row { flex-direction: column; align-items: stretch; }
+    input.answer { width: 100%; }
+    button.primary { width: 100%; padding: 13px 20px; }
+    .controls { width: 100%; }
+    .controls button { flex: 1; padding: 9px 8px; font-size: 12.5px; }
+    .choices { grid-template-columns: 1fr; }
+    .hint-table { width: 100%; }
+    .feedback { font-size: 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <a href="../index.html" class="back">← На главную</a>
+
+  <header class="hero">
+    <h1>🧩 Алгоритмы и трассировка</h1>
+    <p class="subtitle">7–8 класс · циклы, ветвления, счётчики и накопители</p>
+  </header>
+
+  <div class="stats" aria-label="Статистика">
+    <div class="stat"><div class="stat-value good" id="sScore">0</div><div class="stat-label">Верно</div></div>
+    <div class="stat"><div class="stat-value bad" id="sWrong">0</div><div class="stat-label">Ошибок</div></div>
+    <div class="stat"><div class="stat-value" id="sStreak">0</div><div class="stat-label">Серия</div></div>
+    <div class="stat"><div class="stat-value" id="sBest">0</div><div class="stat-label">Лучшая серия</div></div>
+  </div>
+
+  <main class="task-card">
+    <div class="task-top">
+      <span class="task-label" id="taskLabel">Задание 1</span>
+      <span class="task-type" id="taskType">Циклы</span>
+    </div>
+
+    <h2 class="question" id="question">…</h2>
+
+    <div class="code-card">
+      <div class="code-head">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="code-lang">python</span>
+      </div>
+      <pre class="code" id="code"></pre>
+    </div>
+
+    <div class="choices" id="choices" hidden></div>
+
+    <div class="answer-row">
+      <input class="answer" id="answer" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Ответ" aria-label="Ответ — целое число">
+      <button class="primary" id="checkBtn" type="button">Проверить</button>
+    </div>
+
+    <div class="controls">
+      <button class="ghost" id="newBtn" type="button">↻ Новое задание</button>
+      <button class="ghost reset" id="resetBtn" type="button">Заново</button>
+    </div>
+
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+    <div class="hint">
+      <div id="hintText">💡 <b>Подсказка:</b> заполните таблицу «шаг → значение».</div>
+      <div id="hintTable"></div>
+    </div>
+  </main>
+
+  <details class="cheatsheet">
+    <summary>Шпаргалка: range, % и //</summary>
+    <ul>
+      <li><code>range(a, b)</code> — целые числа от a до b − 1.</li>
+      <li><code>range(a, b, k)</code> — числа от a с шагом k, пока они меньше b.</li>
+      <li><code>%</code> — остаток от деления: <code>7 % 2</code> равно 1.</li>
+      <li><code>//</code> — целая часть деления: <code>7 // 2</code> равно 3.</li>
+    </ul>
+  </details>
+
+  <footer>© Информатика 7–8 · Тренажёр «Алгоритмы и трассировка»</footer>
+
+<script>
+'use strict';
+
+  /* =========================================================
+     Мини-интерпретатор: один и тот же AST рисует код и считает ответ
+     ========================================================= */
+
+  const num = v => ({ t: 'num', v });
+  const str = v => ({ t: 'str', v });
+  const vr = name => ({ t: 'var', name });
+  const bin = (op, left, right) => ({ t: 'bin', op, left, right });
+  const not = operand => ({ t: 'not', operand });
+  const set = (name, expr) => ({ t: 'assign', name, expr });
+  const forLoop = (varName, start, stop, step, body) => ({ t: 'for', varName, start, stop, step, body });
+  const whileLoop = (cond, body) => ({ t: 'while', cond, body });
+  const ifStmt = branches => ({ t: 'if', branches });
+  const printStmt = arg => ({ t: 'print', arg });
+
+  function truthy(value) {
+    if (value === true) return true;
+    if (value === false || value === null || value === undefined) return false;
+    if (typeof value === 'number') return value !== 0;
+    if (typeof value === 'string') return value !== '';
+    return Boolean(value);
+  }
+
+  function exec(program) {
+    const env = {};
+    const output = [];
+    const trace = [];
+    let iterations = 0;
+    let guard = 0;
+
+    function ev(node) {
+      switch (node.t) {
+        case 'num': return node.v;
+        case 'str': return node.v;
+        case 'var':
+          return Object.prototype.hasOwnProperty.call(env, node.name) ? env[node.name] : 0;
+        case 'not':
+          return !truthy(ev(node.operand));
+        case 'bin': {
+          const a = ev(node.left);
+          const b = ev(node.right);
+          switch (node.op) {
+            case '+': return a + b;
+            case '-': return a - b;
+            case '*': return a * b;
+            case '//': return Math.trunc(a / b);
+            case '%': return a % b;
+            case '<': return a < b;
+            case '>': return a > b;
+            case '<=': return a <= b;
+            case '>=': return a >= b;
+            case '==': return a === b;
+            case '!=': return a !== b;
+            case 'and': return truthy(a) && truthy(b);
+            case 'or': return truthy(a) || truthy(b);
+            default: throw new Error('Неизвестная операция: ' + node.op);
+          }
+        }
+        default:
+          throw new Error('Неизвестное выражение: ' + node.t);
+      }
+    }
+
+    function execStmt(stmt) {
+      if (guard++ > 20000) throw new Error('Слишком много шагов');
+
+      switch (stmt.t) {
+        case 'assign':
+          env[stmt.name] = ev(stmt.expr);
+          break;
+
+        case 'for': {
+          const from = ev(stmt.start);
+          const to = ev(stmt.stop);
+          const step = stmt.step ? ev(stmt.step) : 1;
+          if (step === 0) throw new Error('Шаг цикла не может быть нулём');
+          for (let i = from; step > 0 ? i < to : i > to; i += step) {
+            env[stmt.varName] = i;
+            iterations++;
+            if (iterations > 2000) throw new Error('Цикл слишком длинный');
+            trace.push({ step: iterations, env: Object.assign({}, env) });
+            stmt.body.forEach(execStmt);
+          }
+          break;
+        }
+
+        case 'while': {
+          while (truthy(ev(stmt.cond))) {
+            iterations++;
+            if (iterations > 2000) throw new Error('Цикл слишком длинный');
+            trace.push({ step: iterations, env: Object.assign({}, env) });
+            stmt.body.forEach(execStmt);
+          }
+          break;
+        }
+
+        case 'if': {
+          for (const branch of stmt.branches) {
+            if (branch.cond === null || truthy(ev(branch.cond))) {
+              branch.body.forEach(execStmt);
+              break;
+            }
+          }
+          break;
+        }
+
+        case 'print':
+          output.push(String(ev(stmt.arg)));
+          break;
+
+        default:
+          throw new Error('Неизвестный оператор: ' + stmt.t);
+      }
+    }
+
+    program.forEach(execStmt);
+    return { env, output, iterations, trace };
+  }
+
+  /* =========================================================
+     Отрисовка AST в HTML-код с подсветкой
+     ========================================================= */
+
+  function esc(text) {
+    return String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderExpr(node) {
+    switch (node.t) {
+      case 'num': return '<span class="num">' + node.v + '</span>';
+      case 'str': return '<span class="str">"' + esc(node.v) + '"</span>';
+      case 'var': return '<span class="var">' + esc(node.name) + '</span>';
+      case 'not': return '<span class="op">not</span> ' + renderExpr(node.operand);
+      case 'bin':
+        return renderExpr(node.left) + ' <span class="op">' + esc(node.op) + '</span> ' + renderExpr(node.right);
+      default:
+        throw new Error('Неизвестное выражение для отрисовки');
+    }
+  }
+
+  function renderStmt(stmt, level) {
+    const pad = '    '.repeat(level);
+
+    switch (stmt.t) {
+      case 'assign':
+        return pad + '<span class="var">' + esc(stmt.name) + '</span> <span class="op">=</span> ' + renderExpr(stmt.expr);
+
+      case 'print':
+        return pad + '<span class="fn">print</span>(' + renderExpr(stmt.arg) + ')';
+
+      case 'for': {
+        const stepPart = stmt.step ? ', ' + renderExpr(stmt.step) : '';
+        const head = pad + '<span class="kw">for</span> <span class="var">' + esc(stmt.varName) + '</span> ' +
+          '<span class="kw">in</span> <span class="fn">range</span>(' +
+          renderExpr(stmt.start) + ', ' + renderExpr(stmt.stop) + stepPart + '):';
+        return head + '\n' + stmt.body.map(item => renderStmt(item, level + 1)).join('\n');
+      }
+
+      case 'while': {
+        const head = pad + '<span class="kw">while</span> ' + renderExpr(stmt.cond) + ':';
+        return head + '\n' + stmt.body.map(item => renderStmt(item, level + 1)).join('\n');
+      }
+
+      case 'if': {
+        const lines = [];
+        stmt.branches.forEach((branch, index) => {
+          if (branch.cond === null) {
+            lines.push(pad + '<span class="kw">else</span>:');
+          } else {
+            const keyword = index === 0 ? 'if' : 'elif';
+            lines.push(pad + '<span class="kw">' + keyword + '</span> ' + renderExpr(branch.cond) + ':');
+          }
+          branch.body.forEach(item => lines.push(renderStmt(item, level + 1)));
+        });
+        return lines.join('\n');
+      }
+
+      default:
+        throw new Error('Неизвестный оператор для отрисовки');
+    }
+  }
+
+  function renderProgram(program) {
+    return program.map(stmt => renderStmt(stmt, 0)).join('\n');
+  }
+
+  /* =========================================================
+     Случайные числа
+     ========================================================= */
+
+  function ri(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function pick(items) {
+    return items[ri(0, items.length - 1)];
+  }
+
+  function shuffle(items) {
+    const result = items.slice();
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = ri(0, i);
+      const tmp = result[i];
+      result[i] = result[j];
+      result[j] = tmp;
+    }
+    return result;
+  }
+
+  /* =========================================================
+     Сборка задания: ответ всегда берётся из exec(), а не вписывается руками
+     ========================================================= */
+
+  function buildTask(cfg) {
+    const result = exec(cfg.program);
+
+    let answer;
+    if (cfg.answerFrom === 'iterations') answer = result.iterations;
+    else if (cfg.answerFrom === 'x') answer = result.env.x;
+    else if (cfg.format === 'choice') answer = result.output[0];
+    else answer = Number(result.output[0]);
+
+    const choices = cfg.format === 'choice' ? shuffle(cfg.choices) : null;
+
+    if (cfg.format === 'number' && !Number.isFinite(answer)) {
+      throw new Error('Не удалось вычислить числовой ответ');
+    }
+    if (cfg.format === 'choice' && (!choices || !choices.includes(answer))) {
+      throw new Error('Ответ не найден среди вариантов');
+    }
+
+    const details = {
+      answer,
+      env: result.env,
+      output: result.output,
+      iterations: result.iterations,
+      trace: result.trace
+    };
+
+    return {
+      typeLabel: cfg.typeLabel,
+      question: cfg.question,
+      program: cfg.program,
+      format: cfg.format,
+      answer,
+      choices,
+      hintCols: cfg.hintCols || ['шаг', 'значение'],
+      key: cfg.key,
+      explain: typeof cfg.explain === 'function' ? cfg.explain(details) : (cfg.explain || '')
+    };
+  }
+
+  /* =========================================================
+     Тип 1. Сколько раз выполнится тело цикла
+     ========================================================= */
+
+  function genCount() {
+    const subtype = pick(['for', 'forStep', 'whileAdd', 'whileMul']);
+
+    if (subtype === 'for') {
+      const start = ri(1, 6);
+      const stop = start + ri(3, 10);
+      const values = [];
+      for (let value = start; value < stop; value++) values.push(value);
+      const program = [
+        forLoop('i', num(start), num(stop), null, [
+          printStmt(vr('i'))
+        ])
+      ];
+      return buildTask({
+        typeLabel: 'Циклы · счёт',
+        question: 'Сколько раз выполнится тело цикла?',
+        program,
+        format: 'number',
+        answerFrom: 'iterations',
+        hintCols: ['шаг', 'i'],
+        key: 'count-for-' + start + '-' + stop,
+        explain: details => 'range(' + start + ', ' + stop + ') даёт числа ' + values.join(', ') + ' — всего ' +
+          details.answer + '. Тело цикла выполнится ' + details.answer + ' раз.'
+      });
+    }
+
+    if (subtype === 'forStep') {
+      const start = ri(1, 5);
+      const step = ri(2, 4);
+      const count = ri(3, 6);
+      const stop = start + step * count;
+      const values = [];
+      for (let value = start; value < stop; value += step) values.push(value);
+      const program = [
+        forLoop('i', num(start), num(stop), num(step), [
+          printStmt(vr('i'))
+        ])
+      ];
+      return buildTask({
+        typeLabel: 'Циклы · счёт',
+        question: 'Сколько раз выполнится тело цикла?',
+        program,
+        format: 'number',
+        answerFrom: 'iterations',
+        hintCols: ['шаг', 'i', 's'],
+        key: 'count-step-' + start + '-' + stop + '-' + step,
+        explain: details => 'range(' + start + ', ' + stop + ', ' + step + ') даёт числа ' +
+          values.join(', ') + '. Всего ' + details.answer + ' значений — тело выполнится ' + details.answer + ' раз.'
+      });
+    }
+
+    if (subtype === 'whileAdd') {
+      const start = ri(1, 5);
+      const step = ri(2, 5);
+      const count = ri(3, 7);
+      const limit = start + step * (count - 1);
+      const values = [];
+      for (let value = start; value <= limit; value += step) values.push(value);
+      const program = [
+        set('x', num(start)),
+        whileLoop(bin('<=', vr('x'), num(limit)), [
+          set('x', bin('+', vr('x'), num(step)))
+        ])
+      ];
+      return buildTask({
+        typeLabel: 'Циклы · while',
+        question: 'Сколько раз выполнится тело цикла?',
+        program,
+        format: 'number',
+        answerFrom: 'iterations',
+        hintCols: ['шаг', 'x'],
+        key: 'count-while-add-' + start + '-' + step + '-' + limit,
+        explain: details => 'Условие проверяется при x = ' + values.join(', ') + '. После ' + details.answer +
+          ' повторений x станет равным ' + details.env.x + ', и условие x ≤ ' + limit + ' нарушится.'
+      });
+    }
+
+    const start = ri(1, 3);
+    const count = ri(3, 6);
+    const half = start * Math.pow(2, count - 1);
+    const limit = half + ri(1, half);
+    const program = [
+      set('x', num(start)),
+      whileLoop(bin('<', vr('x'), num(limit)), [
+        set('x', bin('*', vr('x'), num(2)))
+      ])
+    ];
+    return buildTask({
+      typeLabel: 'Циклы · while',
+      question: 'Сколько раз выполнится тело цикла?',
+      program,
+      format: 'number',
+      answerFrom: 'iterations',
+      hintCols: ['шаг', 'x'],
+      key: 'count-while-mul-' + start + '-' + limit,
+      explain: details => {
+        const sequence = [start];
+        for (let i = 0; i < details.answer; i++) sequence.push(sequence[sequence.length - 1] * 2);
+        return 'x: ' + sequence.join(' → ') + '. После ' + details.answer + ' удвоений x = ' + details.env.x +
+          ', а условие x < ' + limit + ' перестаёт выполняться.';
+      }
+    });
+  }
+
+  /* =========================================================
+     Тип 2. Что выведет программа с накопителем или счётчиком
+     ========================================================= */
+
+  function genOutput() {
+    const subtype = pick(['sum', 'product', 'even', 'oddSum', 'squares', 'multiples', 'whileSum']);
+
+    if (subtype === 'sum') {
+      const n = ri(4, 10);
+      const program = [
+        set('s', num(0)),
+        forLoop('i', num(1), num(n + 1), null, [
+          set('s', bin('+', vr('s'), vr('i')))
+        ]),
+        printStmt(vr('s'))
+      ];
+      return buildTask({
+        typeLabel: 'Циклы · накопитель',
+        question: 'Что выведет программа?',
+        program,
+        format: 'number',
+        hintCols: ['шаг', 'i', 's'],
+        key: 'out-sum-' + n,
+        explain: details => 'Переменная s накапливает сумму: 1 + 2 + … + ' + n + ' = ' + details.answer + '.'
+      });
+    }
+
+    if (subtype === 'product') {
+      const n = ri(4, 6);
+      const program = [
+        set('p', num(1)),
+        forLoop('i', num(1), num(n + 1), null, [
+          set('p', bin('*', vr('p'), vr('i')))
+        ]),
+        printStmt(vr('p'))
+      ];
+      return buildTask({
+        typeLabel: 'Циклы · накопитель',
+        question: 'Что выведет программа?',
+        program,
+        format: 'number',
+        hintCols: ['шаг', 'i', 'p'],
+        key: 'out-product-' + n,
+        explain: details => 'Переменная p накапливает произведение: 1 · 2 · … · ' + n + ' = ' + details.answer + '.'
+      });
+    }
+
+    if (subtype === 'even') {
+      const n = ri(8, 16);
+      const program = [
+        set('k', num(0)),
+        forLoop('i', num(1), num(n + 1), null, [
+          ifStmt([
+            { cond: bin('==', bin('%', vr('i'), num(2)), num(0)), body: [set('k', bin('+', vr('k'), num(1)))] }
+          ])
+        ]),
+        printStmt(vr('k'))
+      ];
+      return buildTask({
+        typeLabel: 'Циклы · счётчик',
+        question: 'Что выведет программа?',
+        program,
+        format: 'number',
+        hintCols: ['шаг', 'i', 'k'],
+        key: 'out-even-' + n,
+        explain: details => 'Счётчик k увеличивается только для чётных i. Среди чисел от 1 до ' + n +
+          ' чётных ровно ' + details.answer + '.'
+      });
+    }
+
+    if (subtype === 'oddSum') {
+      const n = ri(6, 14);
+      const odds = [];
+      for (let value = 1; value <= n; value += 2) odds.push(value);
+      const program = [
+        set('s', num(0)),
+        forLoop('i', num(1), num(n + 1), null, [
+          ifStmt([
+            { cond: bin('!=', bin('%', vr('i'), num(2)), num(0)), body: [set('s', bin('+', vr('s'), vr('i')))] }
+          ])
+        ]),
+        printStmt(vr('s'))
+      ];
+      return buildTask({
+        typeLabel: 'Циклы · накопитель',
+        question: 'Что выведет программа?',
+        program,
+        format: 'number',
+        hintCols: ['шаг', 'i', 's'],
+        key: 'out-odd-' + n,
+        explain: details => 's суммирует нечётные числа: ' + odds.join(' + ') + ' = ' + details.answer + '.'
+      });
+    }
+
+    if (subtype === 'squares') {
+      const n = ri(3, 6);
+      const program = [
+        set('s', num(0)),
+        forLoop('i', num(1), num(n + 1), null, [
+          set('s', bin('+', vr('s'), bin('*', vr('i'), vr('i'))))
+        ]),
+        printStmt(vr('s'))
+      ];
+      return buildTask({
+        typeLabel: 'Циклы · накопитель',
+        question: 'Что выведет программа?',
+        program,
+        format: 'number',
+        hintCols: ['шаг', 'i', 's'],
+        key: 'out-squares-' + n,
+        explain: details => 's суммирует квадраты чисел: 1² + 2² + … + ' + n + '² = ' + details.answer + '.'
+      });
+    }
+
+    if (subtype === 'multiples') {
+      const n = ri(10, 20);
+      const multiples = [];
+      for (let value = 3; value <= n; value += 3) multiples.push(value);
+      const program = [
+        set('s', num(0)),
+        forLoop('i', num(1), num(n + 1), null, [
+          ifStmt([
+            { cond: bin('==', bin('%', vr('i'), num(3)), num(0)), body: [set('s', bin('+', vr('s'), vr('i')))] }
+          ])
+        ]),
+        printStmt(vr('s'))
+      ];
+      return buildTask({
+        typeLabel: 'Циклы · накопитель',
+        question: 'Что выведет программа?',
+        program,
+        format: 'number',
+        hintCols: ['шаг', 'i', 's'],
+        key: 'out-mult-' + n,
+        explain: details => 's суммирует числа, кратные 3: ' + multiples.join(' + ') + ' = ' + details.answer + '.'
+      });
+    }
+
+    const n = ri(5, 10);
+    const program = [
+      set('s', num(0)),
+      set('i', num(1)),
+      whileLoop(bin('<=', vr('i'), num(n)), [
+        set('s', bin('+', vr('s'), vr('i'))),
+        set('i', bin('+', vr('i'), num(1)))
+      ]),
+      printStmt(vr('s'))
+    ];
+    return buildTask({
+      typeLabel: 'Циклы · накопитель',
+      question: 'Что выведет программа?',
+      program,
+      format: 'number',
+      hintCols: ['шаг', 'i', 's'],
+      key: 'out-while-sum-' + n,
+      explain: details => 'Цикл while складывает числа от 1 до ' + n + ': сумма равна ' + details.answer + '.'
+    });
+  }
+
+  /* =========================================================
+     Тип 3. Трассировка: значение переменной после фрагмента
+     ========================================================= */
+
+  function genTrace() {
+    const subtype = pick(['linear', 'if', 'for', 'while', 'twoVars']);
+    const question = 'Чему будет равно значение переменной x после выполнения фрагмента?';
+
+    if (subtype === 'linear') {
+      const a = ri(2, 9);
+      const b = ri(1, 9);
+      const c = ri(2, 4);
+      const program = [
+        set('x', num(a)),
+        set('x', bin('+', vr('x'), num(b))),
+        set('x', bin('*', vr('x'), num(c)))
+      ];
+      return buildTask({
+        typeLabel: 'Трассировка',
+        question,
+        program,
+        format: 'number',
+        answerFrom: 'x',
+        hintCols: ['шаг', 'x'],
+        key: 'trace-linear-' + a + '-' + b + '-' + c,
+        explain: details => 'x = ' + a + '; затем x = ' + a + ' + ' + b + ' = ' + (a + b) +
+          '; затем x = ' + (a + b) + ' · ' + c + ' = ' + details.answer + '.'
+      });
+    }
+
+    if (subtype === 'if') {
+      const a = ri(1, 20);
+      const threshold = ri(5, 15);
+      const decrease = ri(1, 5);
+      const increase = ri(2, 10);
+      const conditionTrue = a > threshold;
+      const program = [
+        set('x', num(a)),
+        ifStmt([
+          { cond: bin('>', vr('x'), num(threshold)), body: [set('x', bin('-', vr('x'), num(decrease)))] },
+          { cond: null, body: [set('x', bin('+', vr('x'), num(increase)))] }
+        ])
+      ];
+      return buildTask({
+        typeLabel: 'Трассировка · ветвление',
+        question,
+        program,
+        format: 'number',
+        answerFrom: 'x',
+        hintCols: ['шаг', 'x', 'условие'],
+        key: 'trace-if-' + a + '-' + threshold + '-' + decrease + '-' + increase,
+        explain: details => 'x = ' + a + '; условие x > ' + threshold + ' ' + (conditionTrue ? 'истинно' : 'ложно') +
+          ', поэтому выполнилась ветка ' + (conditionTrue ? 'if' : 'else') + ': x = ' +
+          (conditionTrue ? a + ' − ' + decrease + ' = ' + details.answer : a + ' + ' + increase + ' = ' + details.answer) + '.'
+      });
+    }
+
+    if (subtype === 'for') {
+      const n = ri(3, 6);
+      const k = ri(2, 4);
+      const program = [
+        set('x', num(0)),
+        forLoop('i', num(1), num(n + 1), null, [
+          set('x', bin('+', vr('x'), bin('*', vr('i'), num(k))))
+        ])
+      ];
+      return buildTask({
+        typeLabel: 'Трассировка · цикл for',
+        question,
+        program,
+        format: 'number',
+        answerFrom: 'x',
+        hintCols: ['шаг', 'i', 'x'],
+        key: 'trace-for-' + n + '-' + k,
+        explain: details => 'x накапливает произведения: ' + k + '·1 + ' + k + '·2 + … + ' + k + '·' + n +
+          ' = ' + details.answer + '.'
+      });
+    }
+
+    if (subtype === 'while') {
+      const start = ri(1, 5);
+      const count = ri(2, 4);
+      const half = start * Math.pow(2, count - 1);
+      const limit = half + ri(1, half);
+      const finalValue = start * Math.pow(2, count);
+      const sequence = [];
+      for (let value = start; value <= finalValue; value *= 2) sequence.push(value);
+      const program = [
+        set('x', num(start)),
+        whileLoop(bin('<', vr('x'), num(limit)), [
+          set('x', bin('*', vr('x'), num(2)))
+        ])
+      ];
+      return buildTask({
+        typeLabel: 'Трассировка · цикл while',
+        question,
+        program,
+        format: 'number',
+        answerFrom: 'x',
+        hintCols: ['шаг', 'x'],
+        key: 'trace-while-' + start + '-' + limit,
+        explain: details => 'x меняется так: ' + sequence.join(' → ') + '. После ' + count +
+          ' удвоений x = ' + details.answer + ', условие x < ' + limit + ' уже ложно.'
+      });
+    }
+
+    const n = ri(3, 5);
+    const lastPower = Math.pow(2, n - 1);
+    const program = [
+      set('x', num(0)),
+      set('y', num(1)),
+      forLoop('i', num(1), num(n + 1), null, [
+        set('x', bin('+', vr('x'), vr('y'))),
+        set('y', bin('*', vr('y'), num(2)))
+      ])
+    ];
+    return buildTask({
+      typeLabel: 'Трассировка · две переменные',
+      question,
+      program,
+      format: 'number',
+      answerFrom: 'x',
+      hintCols: ['шаг', 'i', 'x', 'y'],
+      key: 'trace-two-' + n,
+      explain: details => 'x складывает степени двойки: 1 + 2 + 4 + … + ' + lastPower + ' = ' + details.answer +
+        ' (после ' + n + ' повторений).'
+    });
+  }
+
+  /* =========================================================
+     Тип 4. Ветвление: какая ветка сработает
+     ========================================================= */
+
+  function genBranch() {
+    const subtype = pick(['ifElse', 'elif', 'parity', 'logical', 'nested', 'mod']);
+    const question = 'Что выведет программа?';
+
+    if (subtype === 'ifElse') {
+      const x = ri(1, 20);
+      const threshold = ri(5, 15);
+      const conditionTrue = x > threshold;
+      const program = [
+        set('x', num(x)),
+        ifStmt([
+          { cond: bin('>', vr('x'), num(threshold)), body: [printStmt(str('Да'))] },
+          { cond: null, body: [printStmt(str('Нет'))] }
+        ])
+      ];
+      return buildTask({
+        typeLabel: 'Ветвление · if/else',
+        question,
+        program,
+        format: 'choice',
+        choices: ['Да', 'Нет'],
+        hintCols: ['шаг', 'x', 'условие'],
+        key: 'branch-if-' + x + '-' + threshold,
+        explain: details => 'x = ' + x + '; условие x > ' + threshold + ' ' + (conditionTrue ? 'истинно' : 'ложно') +
+          ', поэтому выполнилась ветка ' + (conditionTrue ? 'if' : 'else') + ' и вывелось «' + details.answer + '».'
+      });
+    }
+
+    if (subtype === 'elif') {
+      const x = ri(1, 30);
+      const first = ri(6, 12);
+      const second = first + ri(4, 10);
+      const program = [
+        set('x', num(x)),
+        ifStmt([
+          { cond: bin('<', vr('x'), num(first)), body: [printStmt(str('А'))] },
+          { cond: bin('<', vr('x'), num(second)), body: [printStmt(str('Б'))] },
+          { cond: null, body: [printStmt(str('В'))] }
+        ])
+      ];
+      const branch = x < first ? 'А' : (x < second ? 'Б' : 'В');
+      return buildTask({
+        typeLabel: 'Ветвление · if/elif/else',
+        question,
+        program,
+        format: 'choice',
+        choices: ['А', 'Б', 'В'],
+        hintCols: ['шаг', 'x', 'условие'],
+        key: 'branch-elif-' + x + '-' + first + '-' + second,
+        explain: details => {
+          let text = 'x = ' + x + '. Условия проверяются сверху вниз: ';
+          if (branch === 'А') text += 'x < ' + first + ' — истинно, сработала ветка if.';
+          else if (branch === 'Б') text += 'x < ' + first + ' — ложно, x < ' + second + ' — истинно, сработала ветка elif.';
+          else text += 'x < ' + first + ' и x < ' + second + ' — ложны, сработала ветка else.';
+          return text + ' Вывелось «' + details.answer + '».';
+        }
+      });
+    }
+
+    if (subtype === 'parity') {
+      const x = ri(2, 20);
+      const isEven = x % 2 === 0;
+      const program = [
+        set('x', num(x)),
+        ifStmt([
+          { cond: bin('==', bin('%', vr('x'), num(2)), num(0)), body: [printStmt(str('Чётное'))] },
+          { cond: null, body: [printStmt(str('Нечётное'))] }
+        ])
+      ];
+      return buildTask({
+        typeLabel: 'Ветвление · остаток',
+        question,
+        program,
+        format: 'choice',
+        choices: ['Чётное', 'Нечётное'],
+        hintCols: ['шаг', 'x', 'x % 2'],
+        key: 'branch-parity-' + x,
+        explain: details => 'x = ' + x + '; остаток от деления на 2 равен ' + (x % 2) + ', поэтому число ' +
+          (isEven ? 'чётное' : 'нечётное') + ' — вывелось «' + details.answer + '».'
+      });
+    }
+
+    if (subtype === 'logical') {
+      const x = ri(1, 30);
+      const low = ri(8, 12);
+      const high = low + ri(5, 10);
+      const inside = x >= low && x <= high;
+      const program = [
+        set('x', num(x)),
+        ifStmt([
+          { cond: bin('and', bin('>=', vr('x'), num(low)), bin('<=', vr('x'), num(high))), body: [printStmt(str('Внутри'))] },
+          { cond: null, body: [printStmt(str('Снаружи'))] }
+        ])
+      ];
+      return buildTask({
+        typeLabel: 'Ветвление · and',
+        question,
+        program,
+        format: 'choice',
+        choices: ['Внутри', 'Снаружи'],
+        hintCols: ['шаг', 'x', 'условие'],
+        key: 'branch-logical-' + x + '-' + low + '-' + high,
+        explain: details => 'x = ' + x + '; условие ' + low + ' ≤ x ≤ ' + high + ' ' + (inside ? 'истинно' : 'ложно') +
+          ', поэтому вывелось «' + details.answer + '».'
+      });
+    }
+
+    if (subtype === 'nested') {
+      const x = ri(2, 20);
+      const outer = x > 10;
+      const innerEven = x % 2 === 0;
+      const branch = outer ? (innerEven ? 'A' : 'B') : 'C';
+      const program = [
+        set('x', num(x)),
+        ifStmt([
+          {
+            cond: bin('>', vr('x'), num(10)),
+            body: [
+              ifStmt([
+                { cond: bin('==', bin('%', vr('x'), num(2)), num(0)), body: [printStmt(str('A'))] },
+                { cond: null, body: [printStmt(str('B'))] }
+              ])
+            ]
+          },
+          { cond: null, body: [printStmt(str('C'))] }
+        ])
+      ];
+      return buildTask({
+        typeLabel: 'Ветвление · вложенное',
+        question,
+        program,
+        format: 'choice',
+        choices: ['A', 'B', 'C'],
+        hintCols: ['шаг', 'x', 'условие'],
+        key: 'branch-nested-' + x,
+        explain: details => {
+          if (!outer) {
+            return 'x = ' + x + ', внешнее условие x > 10 ложно — сработала ветка else, вывелось «' + details.answer + '».';
+          }
+          return 'x = ' + x + ', внешнее условие x > 10 истинно; внутреннее условие x % 2 == 0 ' +
+            (innerEven ? 'истинно' : 'ложно') + ' — вывелось «' + details.answer + '».';
+        }
+      });
+    }
+
+    const x = ri(5, 30);
+    let branch;
+    if (x % 3 === 0) branch = 'Кратно 3';
+    else if (x % 2 === 0) branch = 'Кратно 2';
+    else branch = 'Не кратно 2 и 3';
+
+    const program = [
+      set('x', num(x)),
+      ifStmt([
+        { cond: bin('==', bin('%', vr('x'), num(3)), num(0)), body: [printStmt(str('Кратно 3'))] },
+        { cond: bin('==', bin('%', vr('x'), num(2)), num(0)), body: [printStmt(str('Кратно 2'))] },
+        { cond: null, body: [printStmt(str('Не кратно 2 и 3'))] }
+      ])
+    ];
+    return buildTask({
+      typeLabel: 'Ветвление · elif',
+      question,
+      program,
+      format: 'choice',
+      choices: ['Кратно 3', 'Кратно 2', 'Не кратно 2 и 3'],
+      hintCols: ['шаг', 'x', 'x % 3', 'x % 2'],
+      key: 'branch-mod-' + x,
+      explain: details => {
+        if (branch === 'Кратно 3') {
+          return 'x = ' + x + '; x % 3 = 0 — сработала первая ветка, вывелось «' + details.answer + '».';
+        }
+        if (branch === 'Кратно 2') {
+          return 'x = ' + x + '; x % 3 = ' + (x % 3) + ' ≠ 0, а x % 2 = 0 — сработала ветка elif, вывелось «' +
+            details.answer + '».';
+        }
+        return 'x = ' + x + '; x % 3 = ' + (x % 3) + ' ≠ 0 и x % 2 = ' + (x % 2) +
+          ' ≠ 0 — сработала ветка else, вывелось «' + details.answer + '».';
+      }
+    });
+  }
+
+  /* =========================================================
+     Состояние тренажёра и интерфейс
+     ========================================================= */
+
+  let score = 0;
+  let wrong = 0;
+  let streak = 0;
+  let best = 0;
+  let taskNo = 0;
+  let task = null;
+  let locked = false;
+  let selected = -1;
+  let lastKey = '';
+
+  const taskLabelEl = document.getElementById('taskLabel');
+  const taskTypeEl = document.getElementById('taskType');
+  const questionEl = document.getElementById('question');
+  const codeEl = document.getElementById('code');
+  const choicesEl = document.getElementById('choices');
+  const answerEl = document.getElementById('answer');
+  const feedbackEl = document.getElementById('feedback');
+  const hintTextEl = document.getElementById('hintText');
+  const hintTableEl = document.getElementById('hintTable');
+  const checkBtn = document.getElementById('checkBtn');
+  const newBtn = document.getElementById('newBtn');
+  const resetBtn = document.getElementById('resetBtn');
+
+  const GENERATORS = [genCount, genOutput, genTrace, genBranch];
+
+  function generateTask() {
+    return pick(GENERATORS)();
+  }
+
+  function focusAnswer() {
+    const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    if (!finePointer) return;
+    try {
+      answerEl.focus({ preventScroll: true });
+    } catch (error) {
+      answerEl.focus();
+    }
+  }
+
+  function renderHint(current) {
+    const columns = current.hintCols || ['шаг', 'значение'];
+
+    let table = '<table class="hint-table"><thead><tr>';
+    columns.forEach(column => { table += '<th>' + esc(column) + '</th>'; });
+    table += '</tr></thead><tbody>';
+    for (let row = 0; row < 3; row++) {
+      table += '<tr>';
+      columns.forEach(() => { table += '<td></td>'; });
+      table += '</tr>';
+    }
+    table += '</tbody></table>';
+    hintTableEl.innerHTML = table;
+
+    let advice = 'после каждой строки записывайте новое значение переменной x.';
+    if (current.typeLabel.indexOf('Ветвление') === 0) {
+      advice = 'подставьте значение x в каждое условие по очереди и отметьте, какая ветка истинна.';
+    } else if (current.typeLabel.indexOf('накопитель') !== -1) {
+      advice = 'после каждого шага записывайте новое значение накопителя.';
+    } else if (current.typeLabel.indexOf('счёт') !== -1 || current.typeLabel.indexOf('while') !== -1) {
+      advice = 'на каждом шаге записывайте значение переменной цикла и отмечайте, сколько повторений уже прошло.';
+    }
+
+    hintTextEl.innerHTML = '💡 <b>Подсказка:</b> заполните таблицу «шаг → значение» — ' + esc(advice);
+  }
+
+  function renderChoices(current) {
+    choicesEl.innerHTML = '';
+    current.choices.forEach((label, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'choice';
+      button.textContent = label;
+      button.setAttribute('aria-pressed', 'false');
+      button.addEventListener('click', () => selectChoice(index));
+      choicesEl.appendChild(button);
+    });
+  }
+
+  function selectChoice(index) {
+    if (locked) return;
+    selected = index;
+    Array.from(choicesEl.children).forEach((button, buttonIndex) => {
+      const active = buttonIndex === index;
+      button.classList.toggle('selected', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (feedbackEl.classList.contains('info')) {
+      feedbackEl.className = 'feedback';
+      feedbackEl.textContent = '';
+    }
+  }
+
+  function startTask(nextTask) {
+    task = nextTask;
+    locked = false;
+    selected = -1;
+    taskNo++;
+
+    taskLabelEl.textContent = 'Задание ' + taskNo;
+    taskTypeEl.textContent = task.typeLabel;
+    questionEl.textContent = task.question;
+    codeEl.innerHTML = renderProgram(task.program);
+
+    feedbackEl.className = 'feedback';
+    feedbackEl.textContent = '';
+
+    checkBtn.disabled = false;
+    checkBtn.textContent = 'Проверить';
+
+    answerEl.value = '';
+    answerEl.disabled = false;
+    answerEl.className = 'answer';
+
+    if (task.format === 'choice') {
+      answerEl.hidden = true;
+      choicesEl.hidden = false;
+      renderChoices(task);
+    } else {
+      answerEl.hidden = false;
+      choicesEl.hidden = true;
+      choicesEl.innerHTML = '';
+      focusAnswer();
+    }
+
+    renderHint(task);
+  }
+
+  function newTask() {
+    let nextTask = generateTask();
+    let attempts = 0;
+    while (nextTask.key === lastKey && attempts < 8) {
+      nextTask = generateTask();
+      attempts++;
+    }
+    lastKey = nextTask.key;
+    startTask(nextTask);
+  }
+
+  function updateStats() {
+    document.getElementById('sScore').textContent = score;
+    document.getElementById('sWrong').textContent = wrong;
+    document.getElementById('sStreak').textContent = streak;
+    document.getElementById('sBest').textContent = best;
+  }
+
+  function showInfo(message) {
+    feedbackEl.className = 'feedback info';
+    feedbackEl.textContent = message;
+  }
+
+  function checkAnswer() {
+    if (!task) return;
+
+    if (locked) {
+      newTask();
+      return;
+    }
+
+    let isCorrect = false;
+    const answerText = task.format === 'choice' ? '«' + task.answer + '»' : task.answer;
+
+    if (task.format === 'number') {
+      const raw = answerEl.value.trim().replace(',', '.');
+      if (!/^[+-]?\d+$/.test(raw)) {
+        answerEl.classList.remove('correct');
+        answerEl.classList.add('wrong');
+        setTimeout(() => { if (!locked) answerEl.classList.remove('wrong'); }, 400);
+        showInfo('Введите целое число — например, 12.');
+        return;
+      }
+      isCorrect = Number(raw) === task.answer;
+    } else {
+      if (selected < 0) {
+        showInfo('Сначала выберите вариант ответа.');
+        return;
+      }
+      isCorrect = task.choices[selected] === task.answer;
+    }
+
+    locked = true;
+    checkBtn.textContent = 'Дальше →';
+    try {
+      checkBtn.focus({ preventScroll: true });
+    } catch (error) {
+      checkBtn.focus();
+    }
+
+    if (task.format === 'number') {
+      answerEl.disabled = true;
+      answerEl.classList.remove('correct', 'wrong');
+      answerEl.classList.add(isCorrect ? 'correct' : 'wrong');
+    } else {
+      Array.from(choicesEl.children).forEach(button => {
+        button.disabled = true;
+        button.classList.remove('selected');
+      });
+      if (isCorrect) {
+        choicesEl.children[selected].classList.add('correct');
+      } else {
+        choicesEl.children[selected].classList.add('wrong');
+        task.choices.forEach((label, index) => {
+          if (label === task.answer) choicesEl.children[index].classList.add('correct');
+        });
+      }
+    }
+
+    if (isCorrect) {
+      score++;
+      streak++;
+      if (streak > best) best = streak;
+      feedbackEl.className = 'feedback ok';
+      feedbackEl.innerHTML = '✅ Верно! Ответ: ' + esc(answerText) +
+        '<span class="fb-explain">' + esc(task.explain) + '</span>';
+    } else {
+      wrong++;
+      streak = 0;
+      feedbackEl.className = 'feedback err';
+      feedbackEl.innerHTML = '❌ Неверно. Правильный ответ: ' + esc(answerText) +
+        '<span class="fb-explain">' + esc(task.explain) + '</span>';
+    }
+
+    updateStats();
+  }
+
+  function resetProgress() {
+    score = 0;
+    wrong = 0;
+    streak = 0;
+    best = 0;
+    taskNo = 0;
+    lastKey = '';
+    updateStats();
+    newTask();
+  }
+
+  checkBtn.addEventListener('click', checkAnswer);
+  newBtn.addEventListener('click', newTask);
+  resetBtn.addEventListener('click', resetProgress);
+
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+
+    const tag = event.target.tagName;
+    const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || event.target.isContentEditable;
+
+    if (event.key === 'Enter') {
+      if (tag === 'BUTTON') {
+        if (event.target.classList.contains('choice') && !locked) {
+          event.preventDefault();
+          const index = Array.from(choicesEl.children).indexOf(event.target);
+          if (index >= 0 && index === selected) checkAnswer();
+          else if (index >= 0) selectChoice(index);
+        }
+        return;
+      }
+
+      // Не перехватываем Enter у ссылок, summary и других интерактивных элементов.
+      if (tag === 'A' || tag === 'SUMMARY' || tag === 'TEXTAREA' || tag === 'SELECT' || event.target.isContentEditable) {
+        return;
+      }
+
+      event.preventDefault();
+      if (locked) newTask();
+      else checkAnswer();
+      return;
+    }
+
+    if (/^[1-4]$/.test(event.key) && task && task.format === 'choice' && !locked && !isTyping) {
+      const index = Number(event.key) - 1;
+      if (index < task.choices.length) selectChoice(index);
+    }
+  });
+
+  newTask();
+  updateStats();
+</script>
+</body>
+</html>

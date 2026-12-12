@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Классические алгоритмы — 8 класс · Информатика</title>
+<meta name="description" content="Алгоритм Евклида, проверка числа на простоту, решение квадратного уравнения.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Классические алгоритмы</div>
+  <div class="ph-sub">§ 7.2 · 8 класс · конспект</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Классические алгоритмы</h1>
+<p class="subtitle">§ 7.2 · 8 класс · базовый уровень</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="window.print()">🖨 Печать конспекта</button>
+</div>
+<div class="theory-block">
+<h2>📖 Зачем нужны классические алгоритмы</h2>
+<p><b>Классический алгоритм</b> — это приём, придуманный давно и проверенный миллионами вычислений. Его не изобретают заново, а узнают и применяют, как таблицу умножения. В этой теме три таких алгоритма: поиск <b>НОД</b>, <b>проверка числа на простоту</b> и решение <b>квадратного уравнения</b>. Все они строятся из цикла, ветвления и накопителя.</p>
+</div>
+<div class="theory-block">
+<h2>➗ Алгоритм Евклида: наибольший общий делитель</h2>
+<p><b>НОД(a, b)</b> — наибольшее число, на которое делятся без остатка и a, и b. Например, НОД(48, 18) = 6. Алгоритм Евклида опирается на два факта:</p>
+<ul>
+<li>если b = 0, то НОД(a, b) = a;</li>
+<li>иначе НОД(a, b) = НОД(b, a mod b), где <code>mod</code> — остаток от деления.</li>
+</ul>
+<div class="formula">
+НОД(a, b) = НОД(b, a mod b), пока b ≠ 0
+</div>
+<div class="example">
+<div class="example-title">Пример 1: НОД(48, 18)</div>
+<pre><code>a = int(input(&quot;a: &quot;))
+b = int(input(&quot;b: &quot;))
+while b != 0:
+    a, b = b, a % b
+print(&quot;НОД:&quot;, a)</code></pre>
+<p>Запись <code>a, b = b, a % b</code> — <b>одновременное присваивание</b>: оба новых значения вычисляются до записи в переменные. Если разнести её на два обычных присваивания, первое испортит <code>a</code>, и остаток посчитается неверно. Трассировка: 48 mod 18 = 12, 18 mod 12 = 6, 12 mod 6 = 0, поэтому НОД(6, 0) = 6. Ответ: <code>НОД: 6</code>.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>🔍 Проверка числа на простоту</h2>
+<p><b>Простое число</b> — это число больше 1, которое делится только на 1 и на себя: 2, 3, 5, 7, 11, 13, ... Число 1 не простое и не составное, а 91 = 7 × 13 — составное. Перебирать делители до самого числа не нужно: <b>достаточно проверить делители до √n</b>. Если делитель больше корня, то парный ему меньше корня и встретится раньше. В Python корень не вычисляют: условие <code>d * d &lt;= n</code> равносильно d ≤ √n.</p>
+<div class="example">
+<div class="example-title">Пример 2: простое ли 97</div>
+<pre><code>n = int(input(&quot;n: &quot;))
+is_prime = n &gt;= 2
+d = 2
+while d * d &lt;= n:
+    if n % d == 0:
+        is_prime = False
+        break
+    d += 1
+if is_prime:
+    print(&quot;Простое&quot;)
+else:
+    print(&quot;Не простое&quot;)</code></pre>
+<p>Для 97 проверяются делители 2, 3, 4, 5, 6, 7, 8, 9 — при <code>d = 10</code> условие 10 × 10 ≤ 97 уже ложно. Ответ: <code>Простое</code>. Для 91 на <code>d = 7</code> срабатывает <code>break</code>, и ответ будет <code>Не простое</code>.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>🧮 Квадратное уравнение: дискриминант</h2>
+<p>Уравнение ax² + bx + c = 0 при a ≠ 0 решают через <b>дискриминант</b>:</p>
+<div class="formula">
+D = b² − 4 × a × c,   x₁,₂ = (−b ± √D) ÷ (2 × a)
+</div>
+<p>При D &gt; 0 корня два, при D = 0 корень один (двукратный), при D &lt; 0 действительных корней нет. Квадратный корень в Python извлекает функция <code>math.sqrt</code>.</p>
+<div class="example">
+<div class="example-title">Пример 3: x² − 5x + 6 = 0</div>
+<pre><code>import math
+a = float(input(&quot;a: &quot;))
+b = float(input(&quot;b: &quot;))
+c = float(input(&quot;c: &quot;))
+d = b * b - 4 * a * c
+if d &lt; 0:
+    print(&quot;Корней нет&quot;)
+elif d == 0:
+    print(&quot;Один корень:&quot;, -b / (2 * a))
+else:
+    x1 = (-b - math.sqrt(d)) / (2 * a)
+    x2 = (-b + math.sqrt(d)) / (2 * a)
+    print(&quot;Корни:&quot;, x1, x2)</code></pre>
+<p>Здесь a = 1, b = −5, c = 6: D = 25 − 24 = 1, x₁ = (5 − 1) ÷ 2 = 2, x₂ = (5 + 1) ÷ 2 = 3. Ответ: <code>Корни: 2.0 3.0</code>.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>🧪 Проверяем программу на примерах</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Что проверяем</th><th>Входные данные</th><th>Ожидаемый результат</th></tr></thead>
+<tbody>
+<tr><td>НОД</td><td>48, 18</td><td>6</td></tr>
+<tr><td>Простота</td><td>97</td><td>Простое</td></tr>
+<tr><td>Простота</td><td>91</td><td>Не простое (91 = 7 × 13)</td></tr>
+<tr><td>D &gt; 0</td><td>x² − 5x + 6</td><td>2 и 3</td></tr>
+<tr><td>D &lt; 0</td><td>x² + 2x + 5</td><td>Корней нет</td></tr>
+</tbody></table></div>
+</div>
+<div class="theory-block">
+<h2>⚠️ Типичные ошибки</h2>
+<div class="warning">
+<ul>
+<li>В алгоритме Евклида пишут два присваивания подряд и теряют старое значение <code>a</code>. Нужна запись <code>a, b = b, a % b</code> или временная переменная.</li>
+<li>В проверке простоты забывают про <code>n &lt; 2</code>: 0 и 1 простыми не являются.</li>
+<li>Проверяют делители до <code>n</code>, а не до <code>d * d &lt;= n</code> — программа верна, но работает очень долго.</li>
+<li>Забывают про условие <code>a ≠ 0</code>: при a = 0 уравнение перестаёт быть квадратным, а деление на <code>2 * a</code> даёт ошибку.</li>
+<li>Удивляются выводу <code>2.0</code> вместо <code>2</code>: тип <code>float</code> печатает дробное число, и это нормально.</li>
+</ul>
+</div>
+</div>
+<div class="theory-block">
+<h2>✅ Что нужно запомнить</h2>
+<ul>
+<li>Классический алгоритм — готовый проверенный рецепт решения, а не новая команда языка.</li>
+<li>Евклид: НОД(a, b) = НОД(b, a % b), цикл идёт до <code>b == 0</code>.</li>
+<li>В Python пару чисел обновляют одновременным присваиванием: <code>a, b = b, a % b</code>.</li>
+<li>Простоту проверяют делителями до √n, то есть пока <code>d * d &lt;= n</code>; числа меньше 2 не простые.</li>
+<li>Квадратное уравнение: D = b² − 4ac; при D &gt; 0 два корня, при D = 0 один, при D &lt; 0 корней нет.</li>
+<li>Корни считают по формуле x = (−b ± √D) ÷ (2a), корень извлекают через <code>math.sqrt</code>.</li>
+</ul>
+</div>
+<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>
+
+</div>
+</body>
+</html>

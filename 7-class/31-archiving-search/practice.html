@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Архивация и поиск файлов — 7 класс · Информатика</title>
+<meta name="description" content="Архиваторы, сжатие данных, файловые менеджеры и поиск файлов средствами ОС.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Архивация и поиск файлов</div>
+  <div class="ph-sub">§ 7.3 · 7 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 7 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Архивация и поиск файлов</h1>
+<p class="subtitle">§ 7.3 · 7 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на архивацию считайте объём до и после, а в задачах на поиск — проверяйте маску по одному символу. Ответ записывайте с объяснением, иначе ошибку не найти.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Папка занимает 240 Мбайт, архив — 60 Мбайт. Найдите степень сжатия и сэкономленный объём в мегабайтах и процентах.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Степень сжатия: 240 ÷ 60 = 4.</p>
+<p>Сэкономлено: 240 − 60 = 180 Мбайт. Это 180 ÷ 240 = 0,75, то есть 75 %.</p>
+<p>Степень сжатия 4 и экономия 75 % — одно и то же, записанное по-разному.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Какой файл сожмётся сильнее всех, а какой — почти не сожмётся? Объясните.</p>
+<ol>
+<li><code>sochinenie.txt</code> — текст на 200 Кбайт.</li>
+<li><code>foto.jpg</code> — фотография на 3 Мбайт.</li>
+<li><code>film.mp4</code> — видео на 700 Мбайт.</li>
+<li><code>tablitsa.xlsx</code> — таблица с числами.</li>
+</ol>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Сильнее всех сожмётся текст <code>sochinenie.txt</code>: в нём много повторяющихся слов и пробелов.</p>
+<p><code>foto.jpg</code> и <code>film.mp4</code> почти не сожмутся: они уже сжаты, причём с потерями, поэтому повторяющихся фрагментов в них мало. Таблица сожмётся умеренно.</p>
+<p>Заметьте: <code>.docx</code> и <code>.xlsx</code> — это тоже ZIP-контейнеры, поэтому их повторное архивирование даёт мало.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Сколько файлов из списка подойдёт под маску <code>*.txt</code>?</p>
+<p><code>otchet.txt</code>, <code>otchet.docx</code>, <code>readme.txt</code>, <code>foto.jpg</code>, <code>text.txt</code>, <code>TXT.txt</code></p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Подойдут 3 файла: <code>otchet.txt</code>, <code>readme.txt</code>, <code>text.txt</code>.</p>
+<p><code>otchet.docx</code> имеет другое расширение. <code>foto.jpg</code> — картинка. <code>TXT.txt</code> подходит: регистр букв в имени и расширении обычно не важен, а расширение у него <code>.txt</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Какие файлы подойдут под маску <code>doc?.doc</code>, а какие нет?</p>
+<p><code>doc1.doc</code>, <code>doc10.doc</code>, <code>docA.doc</code>, <code>doc.doc</code>, <code>doc1.docx</code></p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Подойдут <code>doc1.doc</code> и <code>docA.doc</code>.</p>
+<p><code>doc10.doc</code> не подходит: <code>?</code> заменяет ровно один символ, а здесь их два. <code>doc.doc</code> не подходит — нет ни одного символа. <code>doc1.docx</code> не подходит по расширению.</p>
+<p>Чтобы найти и <code>doc10.doc</code>, нужна маска <code>doc*.doc</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>150 фотографий по 4 Мбайт сложили в архив, он занял 580 Мбайт. Найдите степень сжатия и объясните результат. Стоит ли так делать?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Исходный объём: 150 × 4 = 600 Мбайт. Степень сжатия: 600 ÷ 580 ≈ 1,03 — архив уменьшился всего на 3 %.</p>
+<p>Фотографии уже сжаты, поэтому архиватор почти ничего не выигрывает. Для экономии места архив не поможет: лучше уменьшить сами снимки или освободить диск другим способом.</p>
+<p>Но архив всё равно удобен для передачи: 150 файлов едут одним вложением.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Архив с документами закрыт паролем, а пароль забыт. Поможет ли переименование файла, другой архиватор или обращение в поддержку? Что делать в следующий раз?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Ничего из перечисленного не поможет: современное шифрование не зависит от имени файла и от программы. Перебор длинного пароля занимает годы.</p>
+<p>Варианты: вспомнить пароль по записям, проверить, нет ли копии архива без пароля, восстановить документы из резервной копии.</p>
+<p>В следующий раз: хранить пароль в менеджере паролей и держать резервную копию данных отдельно от архива.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Сформулируйте условие поиска, которое найдёт файлы Word, изменённые за последние 7 дней и размером больше 10 Мбайт. Где в Проводнике задаются такие условия?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Условие: тип — документ Word (<code>*.docx</code>), дата изменения — за последние 7 дней, размер — больше 10 Мбайт.</p>
+<p>В Проводнике такие условия задают так: набирают в поле поиска <code>*.docx</code>, затем на ленте «Поиск» выбирают «Дата изменения» → «На этой неделе» и «Размер» → «Больше 10 МБ». Условия действуют одновременно, поэтому останутся только подходящие под все три требования файлы.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Расставьте действия по порядку при создании архива с паролем:</p>
+<ol>
+<li>Нажать «Добавить в архив».</li>
+<li>Выбрать файлы или папку.</li>
+<li>Указать формат <code>.zip</code> или <code>.7z</code>.</li>
+<li>Ввести пароль и повторить его.</li>
+<li>Проверить, что архив открывается, и только потом удалять исходники.</li>
+</ol>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Порядок: 2 → 1 → 3 → 4 → 5.</p>
+<p>Формат выбирают до ввода пароля, потому что у ZIP и 7Z разные способы шифрования. Исходники удаляют в последнюю очередь: сначала убеждаются, что архив целый и пароль верный.</p>
+</details>
+<div class="note">
+<p>Проверяйте архив сразу после создания: откройте один файл из него. Архив, который «не открывается», обнаруживается в самый неподходящий момент — когда исходники уже удалены.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../30-software-licenses/theory.html"><span class="dir">Предыдущая тема</span>Правовая охрана программ и лицензии</a><a class="next" href="../32-transfer-speed/theory.html"><span class="dir">Следующая тема</span>Скорость передачи данных</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

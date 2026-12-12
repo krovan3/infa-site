@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Римская система счисления — 8 класс · Информатика</title>
+<meta name="description" content="Непозиционные системы, римская запись чисел, правила и ограничения.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Римская система счисления</div>
+  <div class="ph-sub">§ 7.1 · 8 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Римская система счисления</h1>
+<p class="subtitle">§ 7.1 · 8 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В римской системе нет разрядов, поэтому запись читают слева направо: если следующий знак больше текущего, текущий вычитают, иначе прибавляют. Сначала разберите запись на части, потом считайте.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Запишите арабскими цифрами: XIV, XXIX, XLIV, CXXV.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>XIV = 10 + (5 − 1) = <b>14</b>.</p>
+<p>XXIX = 10 + 10 + (10 − 1) = <b>29</b>.</p>
+<p>XLIV = (50 − 10) + (5 − 1) = <b>44</b>.</p>
+<p>CXXV = 100 + 10 + 10 + 5 = <b>125</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Запишите римскими цифрами числа 9, 14, 40, 90, 400 и 900.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>9 = IX, 14 = XIV, 40 = XL, 90 = XC, 400 = CD, 900 = CM.</p>
+<p>Все шесть чисел построены по правилу вычитания: меньший знак стоит перед большим, поэтому его значение вычитается.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Прочитайте число MCMXCIX. Почему его нельзя записать как MM?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>MCMXCIX = 1000 + 900 + 90 + 9 = <b>1999</b>.</p>
+<p>MM = 1000 + 1000 = 2000, а это уже другое число. Разница в единице видна только при внимательном чтении: XCIX — это 99, а не 101.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Что больше: XL или LX? На сколько?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>XL = 50 − 10 = 40, а LX = 50 + 10 = 60.</p>
+<p>Больше <b>LX</b> — на 20. Сравнивать римские числа «по длине» нельзя: запись XL короче, но меньше.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Найдите ошибки в записях: IIII, VX, IC, XXXX, LL.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<ul>
+<li><code>IIII</code> — четыре одинаковых знака; правильно IV (4).</li>
+<li><code>VX</code> — из десяти пятёрку не вычитают; правильно XV (15).</li>
+<li><code>IC</code> — из сотни единицу не вычитают; правильно XCIX (99).</li>
+<li><code>XXXX</code> — снова четыре знака; правильно XL (40).</li>
+<li><code>LL</code> — знаки V, L и D не повторяют; правильно C (100).</li>
+</ul>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Запишите наибольшее число, которое можно записать в школьной римской нумерации, и объясните ограничение.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><b>3999 = MMMCMXCIX</b>: 1000 × 3 + 900 + 90 + 9.</p>
+<p>Ограничение связано с правилом «не больше трёх одинаковых знаков подряд»: для 4000 понадобились бы четыре M, а это запрещено. Ноль записать тоже нельзя — знака для него нет.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Выполните действия и запишите ответ римскими цифрами: XXV + XVII и LX − XIV.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>XXV = 25, XVII = 17, сумма 25 + 17 = 42 = <b>XLII</b>.</p>
+<p>LX = 60, XIV = 14, разность 60 − 14 = 46 = <b>XLVI</b>.</p>
+<p>Считать удобнее в десятичной системе, а результат переводить обратно: римская запись плохо приспособлена для арифметики.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Напишите программу, которая переводит римское число в десятичное. Проверьте её на числе MCMXCIV.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>roman = input(&quot;Римское число: &quot;).upper()
+values = {&quot;I&quot;: 1, &quot;V&quot;: 5, &quot;X&quot;: 10, &quot;L&quot;: 50,
+          &quot;C&quot;: 100, &quot;D&quot;: 500, &quot;M&quot;: 1000}
+
+total = 0
+for i in range(len(roman)):
+    if i + 1 &lt; len(roman) and values[roman[i]] &lt; values[roman[i + 1]]:
+        total -= values[roman[i]]
+    else:
+        total += values[roman[i]]
+
+print(&quot;Значение:&quot;, total)</code></pre>
+<p>Программа идёт по знакам слева направо. Если следующий знак больше текущего, текущий вычитается, иначе прибавляется. Для MCMXCIV получаем 1000 − 100 + 1000 − 10 + 100 − 1 + 5 = <b>1994</b>.</p>
+<p>Словарь <code>values</code> заменяет длинную цепочку <code>if</code>, а метод <code>.upper()</code> позволяет вводить строчные буквы.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Проверяя свою запись, задайте два вопроса: нет ли четырёх одинаковых знаков подряд и не вычитается ли знак, который вычитать нельзя (V, L, D)? И помните: в римской системе нет нуля, поэтому число 0 записать невозможно.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../24-spreadsheets/theory.html"><span class="dir">Предыдущая тема</span>Электронные таблицы</a><a class="next" href="../26-classic-algorithms/theory.html"><span class="dir">Следующая тема</span>Классические алгоритмы</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

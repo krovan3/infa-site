@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр: Информационная безопасность</title>
+<meta name="description" content="Тренажёр по информационной безопасности для 8–9 класса: фишинг, пароли, персональные данные, вредоносные программы, безопасное поведение в сети.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    min-height: 100vh; color: #e2e8f0;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 24px; gap: 20px;
+  }
+  .head { width: 100%; max-width: 720px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .back { color: #94a3b8; text-decoration: none; font-size: 14px; align-self: flex-start; transition: color 0.2s; }
+  .back:hover { color: #38bdf8; }
+  h1 {
+    font-size: clamp(21px, 4.4vw, 32px); font-weight: 800; text-align: center; line-height: 1.25;
+    background: linear-gradient(90deg, #38bdf8, #f87171);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle { font-size: 12.5px; color: #64748b; text-align: center; }
+
+  .stats {
+    display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;
+    background: rgba(30,41,59,0.7); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 16px; padding: 14px 30px;
+  }
+  .stat { text-align: center; min-width: 62px; }
+  .stat-value { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .stat-value.good { color: #34d399; }
+  .stat-value.bad { color: #f87171; }
+  .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #64748b; margin-top: 4px; }
+
+  .progress-wrap { width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 9px; }
+  .progress-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: #94a3b8; }
+  .progress-head b { color: #38bdf8; font-weight: 700; }
+  .progress { height: 8px; background: rgba(148,163,184,0.18); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #38bdf8, #34d399); transition: width 0.3s ease; }
+  .restart {
+    background: rgba(30,41,59,0.9); border: 1px solid rgba(148,163,184,0.25); color: #94a3b8;
+    padding: 7px 14px; border-radius: 9px; font-family: inherit; font-size: 13px;
+    cursor: pointer; transition: all 0.2s; white-space: nowrap;
+  }
+  .restart:hover { color: #38bdf8; border-color: #38bdf8; }
+
+  .task-card {
+    width: 100%; max-width: 720px;
+    background: rgba(15,23,42,0.8); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 20px; padding: 30px 32px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .task-label { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: #64748b; }
+  .badge {
+    background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35);
+    color: #38bdf8; padding: 4px 11px; border-radius: 99px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.6px;
+  }
+  .question { font-size: clamp(17px, 3.6vw, 21px); font-weight: 700; line-height: 1.45; }
+
+  .mail, .desc {
+    text-align: left; background: rgba(30,41,59,0.6);
+    border: 1px solid rgba(148,163,184,0.22); border-left: 3px solid #38bdf8;
+    border-radius: 12px; padding: 14px 16px;
+    font-size: 14px; line-height: 1.6; color: #cbd5e1;
+  }
+  .mail.banner { border-left-color: #f87171; }
+  .mail-head { display: flex; flex-direction: column; gap: 3px; margin-bottom: 9px; padding-bottom: 9px; border-bottom: 1px dashed rgba(148,163,184,0.25); font-size: 12.5px; color: #94a3b8; }
+  .mail-from b { color: #e2e8f0; word-break: break-word; }
+  .mail-subj { color: #94a3b8; }
+  .muted { color: #64748b; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  .url { font-family: 'Courier New', monospace; color: #38bdf8; word-break: break-all; font-size: 14.5px; }
+  .code {
+    font-family: 'Courier New', monospace; text-align: center;
+    font-size: clamp(20px, 6vw, 27px); letter-spacing: 2px; color: #38bdf8;
+    background: rgba(30,41,59,0.8); border: 1px dashed rgba(56,189,248,0.4);
+    border-radius: 12px; padding: 16px 12px; word-break: break-all;
+  }
+
+  .options { display: grid; gap: 10px; }
+  .options.two { grid-template-columns: repeat(2, 1fr); }
+  .options.three { grid-template-columns: repeat(3, 1fr); }
+  .options.list { grid-template-columns: 1fr; }
+  .opt {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    background: rgba(30,41,59,0.9); border: 2px solid rgba(148,163,184,0.25);
+    color: #e2e8f0; padding: 14px 16px; border-radius: 12px;
+    font-family: inherit; font-size: 15px; line-height: 1.4; text-align: left;
+    cursor: pointer; transition: transform 0.15s, border-color 0.2s, background 0.2s, opacity 0.2s;
+  }
+  .options.two .opt, .options.three .opt { justify-content: center; text-align: center; font-weight: 600; }
+  .opt:hover:not(:disabled) { border-color: #38bdf8; transform: translateY(-2px); }
+  .opt:disabled { cursor: default; }
+  .opt:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+  .opt .key {
+    flex: 0 0 auto; width: 24px; height: 24px; border-radius: 7px;
+    display: grid; place-items: center;
+    background: rgba(148,163,184,0.15); color: #94a3b8;
+    font-size: 12px; font-weight: 700; font-family: 'Courier New', monospace;
+  }
+  .opt.correct { background: rgba(52,211,153,0.16); border-color: #34d399; color: #a7f3d0; }
+  .opt.wrong { background: rgba(248,113,113,0.16); border-color: #f87171; color: #fecaca; }
+  .opt.dim { opacity: 0.45; }
+  .opt.correct .key { background: rgba(52,211,153,0.25); color: #34d399; }
+  .opt.wrong .key { background: rgba(248,113,113,0.25); color: #f87171; }
+
+  .feedback { font-size: 15px; font-weight: 700; min-height: 22px; line-height: 1.45; }
+  .feedback.ok { color: #34d399; }
+  .feedback.err { color: #f87171; }
+  .explain {
+    font-size: 14.5px; line-height: 1.65; color: #cbd5e1;
+    background: rgba(30,41,59,0.55); border-left: 3px solid #38bdf8;
+    border-radius: 0 10px 10px 0; padding: 12px 14px;
+  }
+  .explain b { color: #38bdf8; }
+  .next-row { display: flex; justify-content: flex-end; }
+  .primary {
+    background: #38bdf8; color: #0f172a; border: none; padding: 13px 26px;
+    border-radius: 12px; font-size: 15px; font-weight: 700;
+    font-family: inherit; cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .primary:hover { transform: scale(1.03); box-shadow: 0 6px 20px rgba(56,189,248,0.25); }
+
+  .summary {
+    width: 100%; max-width: 720px; text-align: center;
+    background: rgba(15,23,42,0.85); border: 1px solid rgba(56,189,248,0.25);
+    border-radius: 20px; padding: 34px 28px;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .summary h2 { font-size: 22px; font-weight: 800; color: #f8fafc; }
+  .summary .big { font-size: 46px; font-weight: 800; line-height: 1; color: #38bdf8; }
+  .summary .big small { font-size: 18px; color: #64748b; font-weight: 700; }
+  .sum-line { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; font-size: 13.5px; color: #94a3b8; }
+  .sum-line b { color: #e2e8f0; }
+  .summary .grade-text { font-size: 15px; color: #cbd5e1; max-width: 480px; line-height: 1.6; }
+  .summary-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+
+  .hint { font-size: 12.5px; color: #64748b; text-align: center; }
+
+  @media (max-width: 480px) {
+    body { padding: 14px; gap: 16px; }
+    .task-card { padding: 22px 16px; border-radius: 16px; gap: 14px; }
+    .stats { padding: 12px 14px; gap: 18px; width: 100%; justify-content: space-around; }
+    .stat { min-width: 52px; }
+    .stat-value { font-size: 22px; }
+    .opt { padding: 13px 12px; font-size: 14px; gap: 8px; }
+    .options.three .opt { font-size: 13px; padding: 13px 4px; }
+    .options.two .opt { font-size: 14.5px; }
+    .progress-head { font-size: 12.5px; }
+    .summary { padding: 28px 18px; border-radius: 16px; }
+    .summary .big { font-size: 40px; }
+    .next-row { justify-content: stretch; }
+    .next-row .primary { width: 100%; }
+    .mail, .desc { padding: 12px 13px; font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+  <header class="head">
+    <a href="../index.html" class="back">← На главную</a>
+    <h1>🔐 Информационная безопасность</h1>
+    <p class="subtitle">8–9 класс · Коммуникационные технологии и безопасность</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-value good" id="sScore">0</div><div class="stat-label">Верно</div></div>
+    <div class="stat"><div class="stat-value bad" id="sWrong">0</div><div class="stat-label">Ошибок</div></div>
+    <div class="stat"><div class="stat-value" id="sStreak">0</div><div class="stat-label">Серия</div></div>
+  </div>
+
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-head">
+      <span id="pCount">Задание <b>1</b> из 12</span>
+      <button type="button" class="restart" id="restartTop">↻ Заново</button>
+    </div>
+    <div class="progress"><div class="progress-fill" id="pFill"></div></div>
+    <p class="hint">Выберите вариант ответа — после этого появится объяснение. Можно отвечать клавишами 1–4.</p>
+  </div>
+
+  <main class="task-card" id="taskCard">
+    <div class="task-label"><span class="badge" id="badge">Фишинг</span><span id="taskLabel">Письмо</span></div>
+    <div id="scenario"></div>
+    <div class="question" id="question">…</div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="explain" id="explain" hidden></div>
+    <div class="next-row" id="nextRow" hidden><button type="button" class="primary" id="nextBtn">Дальше →</button></div>
+  </main>
+
+  <section class="summary" id="summary" hidden>
+    <h2>Итоги тренажёра</h2>
+    <div class="big"><span id="sumScore">0</span><small> из <span id="sumTotal">12</span></small></div>
+    <div class="sum-line">
+      <span>Ошибок: <b id="sumWrong">0</b></span>
+      <span>Лучшая серия: <b id="sumBest">0</b></span>
+    </div>
+    <p class="grade-text" id="sumText"></p>
+    <div class="summary-actions">
+      <button type="button" class="primary" id="restartBottom">↻ Заново</button>
+      <a href="../index.html" class="restart" style="text-decoration:none;display:inline-block;padding:13px 22px">← На главную</a>
+    </div>
+  </section>
+
+<script>
+  const ROUND_SIZE = 12;
+
+  const BANK = [
+    /* ---------- ФИШИНГ ---------- */
+    {
+      cat: 'phishing', badge: 'Фишинг', label: 'Письмо', layout: 'two',
+      scenario: `<div class="mail">
+        <div class="mail-head">
+          <span class="mail-from">От: <b>admin@school12-support.ru</b></span>
+          <span class="mail-subj">Тема: Ваш аккаунт будет удалён</span>
+        </div>
+        <div class="mail-body">Уважаемый ученик!<br>Ваш аккаунт в школьном портале будет удалён через 24 часа. Чтобы сохранить доступ, перейдите по ссылке и подтвердите логин и пароль.<br><span class="url">school12-support.ru/confirm</span></div>
+      </div>`,
+      question: 'Это письмо безопасно?',
+      options: [
+        { text: 'Безопасно', ok: false },
+        { text: 'Опасно', ok: true }
+      ],
+      explanation: 'Домен отправителя — school12-support.ru, а не school12.ru: лишняя часть в адресе — признак подделки. Настоящая поддержка не просит пароль по ссылке, а срок «24 часа» создаёт ложную спешку.'
+    },
+    {
+      cat: 'phishing', badge: 'Фишинг', label: 'Письмо', layout: 'two',
+      scenario: `<div class="mail">
+        <div class="mail-head">
+          <span class="mail-from">От: <b>teacher@school12.ru</b></span>
+          <span class="mail-subj">Тема: Контрольная по алгоритмам</span>
+        </div>
+        <div class="mail-body">Ребята, завтра контрольная по теме «Алгоритмы». Повторите параграфы 12–13 и задачи из тетради.<br>Вопросы задавайте в классе или в школьном чате.</div>
+      </div>`,
+      question: 'Это письмо безопасно?',
+      options: [
+        { text: 'Безопасно', ok: true },
+        { text: 'Опасно', ok: false }
+      ],
+      explanation: 'Домен school12.ru совпадает со школьным, письмо не требует переходить по ссылкам, вводить пароли или срочно платить. Это обычное учебное объявление.'
+    },
+    {
+      cat: 'phishing', badge: 'Фишинг', label: 'Ссылка', layout: 'two',
+      scenario: `<div class="desc">
+        <span class="muted">Ссылка из письма</span><br>
+        <span class="url">http://school12.ru.ege-result.info/login</span>
+      </div>`,
+      question: 'Безопасно ли открывать эту ссылку?',
+      options: [
+        { text: 'Безопасно', ok: false },
+        { text: 'Опасно', ok: true }
+      ],
+      explanation: 'Настоящий домен здесь — ege-result.info. Надпись school12.ru стоит только в начале и маскируется под школьный адрес: настоящий школьный сайт заканчивался бы на school12.ru. Кроме того, http означает отсутствие шифрования.'
+    },
+    {
+      cat: 'phishing', badge: 'Фишинг', label: 'Ссылка', layout: 'two',
+      scenario: `<div class="desc">
+        <span class="muted">Ссылка из письма</span><br>
+        <span class="url">https://school12.ru/olympiad/results</span>
+      </div>`,
+      question: 'Безопасно ли открывать эту ссылку?',
+      options: [
+        { text: 'Безопасно', ok: true },
+        { text: 'Опасно', ok: false }
+      ],
+      explanation: 'Адрес заканчивается на school12.ru — это школьный домен, а не подделка. Соединение защищено (https), и страница не просит вводить пароль.'
+    },
+    {
+      cat: 'phishing', badge: 'Фишинг', label: 'Сообщение', layout: 'two',
+      scenario: `<div class="mail">
+        <div class="mail-head">
+          <span class="mail-from">От: <b>+7 (900) 000-00-00</b></span>
+          <span class="mail-subj">Тема: Срочно</span>
+        </div>
+        <div class="mail-body">Мама, это я. Телефон разрядился, пишу с чужого номера. Переведи срочно 5000 ₽ на карту 0000 0000 0000 0000, вечером всё объясню.</div>
+      </div>`,
+      question: 'Это сообщение безопасно?',
+      options: [
+        { text: 'Безопасно', ok: false },
+        { text: 'Опасно', ok: true }
+      ],
+      explanation: 'Незнакомый номер, срочность и просьба о деньгах — типичная схема мошенников. Нужно позвонить ребёнку по известному вам номеру и не переводить деньги по сообщению.'
+    },
+    {
+      cat: 'phishing', badge: 'Фишинг', label: 'Баннер', layout: 'two',
+      scenario: `<div class="mail banner">
+        <div class="mail-body">🎁 Поздравляем! Вы выиграли новый смартфон!<br>Чтобы получить приз, введите номер карты и код из СМС на странице <span class="url">school12-priz.online</span>.</div>
+      </div>`,
+      question: 'Можно ли верить этому сообщению?',
+      options: [
+        { text: 'Можно', ok: false },
+        { text: 'Нельзя', ok: true }
+      ],
+      explanation: 'Вы не участвовали в розыгрыше, а для «приза» требуют данные карты и код из СМС. Код из СМС подтверждает списание денег, а не получение подарка.'
+    },
+    {
+      cat: 'phishing', badge: 'Фишинг', label: 'Признаки', layout: 'list',
+      question: 'Какой признак сильнее всего выдаёт фишинговое письмо?',
+      options: [
+        { text: 'Ссылка ведёт на чужой домен, лишь похожий на школьный', ok: true },
+        { text: 'В письме есть логотип школы', ok: false },
+        { text: 'Письмо пришло вечером', ok: false },
+        { text: 'Обращение по имени', ok: false }
+      ],
+      explanation: 'Главный признак — адрес ссылки: домен не совпадает с настоящим. Логотип, время отправки и обращение по имени легко подделать, поэтому смотреть нужно на домен и на просьбу ввести данные.'
+    },
+
+    /* ---------- ПАРОЛИ ---------- */
+    {
+      cat: 'passwords', badge: 'Пароли', label: 'Надёжность пароля', layout: 'three',
+      scenario: `<div class="code">qwerty123</div>`,
+      question: 'Насколько надёжен этот пароль?',
+      options: [
+        { text: 'Слабый', ok: true },
+        { text: 'Средний', ok: false },
+        { text: 'Сильный', ok: false }
+      ],
+      explanation: 'Всего 9 символов, только строчные буквы и цифры. Сочетания qwerty и 123 стоят в первых строках любого словаря паролей, поэтому подбираются мгновенно.'
+    },
+    {
+      cat: 'passwords', badge: 'Пароли', label: 'Надёжность пароля', layout: 'three',
+      scenario: `<div class="code">12345678</div>`,
+      question: 'Насколько надёжен этот пароль?',
+      options: [
+        { text: 'Слабый', ok: true },
+        { text: 'Средний', ok: false },
+        { text: 'Сильный', ok: false }
+      ],
+      explanation: 'Восемь цифр — только один тип знаков, а последовательность 12345678 входит в список самых частых паролей. Такой пароль подбирается за секунды.'
+    },
+    {
+      cat: 'passwords', badge: 'Пароли', label: 'Надёжность пароля', layout: 'three',
+      scenario: `<div class="code">Tr7#pLq9@vx</div>`,
+      question: 'Насколько надёжен этот пароль?',
+      options: [
+        { text: 'Слабый', ok: false },
+        { text: 'Средний', ok: true },
+        { text: 'Сильный', ok: false }
+      ],
+      explanation: 'Одиннадцать символов и четыре типа знаков — уже неплохо, но длина меньше 12. Добавьте ещё два-три символа, и пароль станет сильным.'
+    },
+    {
+      cat: 'passwords', badge: 'Пароли', label: 'Надёжность пароля', layout: 'three',
+      scenario: `<div class="code">m#K9!vLp2@Qx7</div>`,
+      question: 'Насколько надёжен этот пароль?',
+      options: [
+        { text: 'Слабый', ok: false },
+        { text: 'Средний', ok: false },
+        { text: 'Сильный', ok: true }
+      ],
+      explanation: 'Тринадцать символов, четыре типа знаков, нет слов и дат. Такой пароль не подобрать перебором за разумное время.'
+    },
+    {
+      cat: 'passwords', badge: 'Пароли', label: 'Надёжность пароля', layout: 'three',
+      scenario: `<div class="code">Sunflower</div>`,
+      question: 'Насколько надёжен этот пароль?',
+      options: [
+        { text: 'Слабый', ok: true },
+        { text: 'Средний', ok: false },
+        { text: 'Сильный', ok: false }
+      ],
+      explanation: 'Одно словарное слово из девяти букв, без цифр и символов. Программы подбора проверяют словари и популярные слова, поэтому такой пароль ненадёжен.'
+    },
+    {
+      cat: 'passwords', badge: 'Пароли', label: 'Сравнение', layout: 'list',
+      question: 'Какой из паролей самый надёжный?',
+      options: [
+        { text: 'qwerty123', ok: false },
+        { text: 'School2012', ok: false },
+        { text: 'v#7Lp!9qR$2mK4', ok: true },
+        { text: '12345678901234', ok: false }
+      ],
+      explanation: 'У третьего пароля четырнадцать символов и четыре типа знаков, в нём нет слов и года. Слово с годом и длинная цифровая последовательность подбираются словарём, даже если пароль длинный.'
+    },
+    {
+      cat: 'passwords', badge: 'Пароли', label: 'Повторное использование', layout: 'list',
+      question: 'Вы использовали один и тот же пароль на школьном портале и в соцсети. Что делать?',
+      options: [
+        { text: 'Ничего: пароль длинный, этого достаточно', ok: false },
+        { text: 'Сменить пароль на уникальные для каждого сайта и включить двухфакторную аутентификацию', ok: true },
+        { text: 'Добавить в конец пароля год рождения', ok: false }
+      ],
+      explanation: 'Если база одного сайта утечёт, злоумышленник попробует тот же пароль на других сервисах. Разные пароли и второй фактор (код из приложения или СМС) ограничивают ущерб одной утечкой.'
+    },
+
+    /* ---------- ПЕРСОНАЛЬНЫЕ ДАННЫЕ ---------- */
+    {
+      cat: 'personal', badge: 'Личные данные', label: 'Публикация', layout: 'two',
+      question: 'Можно ли публиковать скриншот дневника, где видны фамилия, класс и оценки?',
+      options: [
+        { text: 'Можно', ok: false },
+        { text: 'Нельзя', ok: true }
+      ],
+      explanation: 'Фамилия и имя, класс и оценки — это персональные данные. По ним можно найти школу и ребёнка, а оценки легко использовать для травли, поэтому такие скриншоты не публикуют.'
+    },
+    {
+      cat: 'personal', badge: 'Личные данные', label: 'Публикация', layout: 'two',
+      question: 'Можно ли указать в открытом профиле любимый предмет и любимую книгу?',
+      options: [
+        { text: 'Можно', ok: true },
+        { text: 'Нельзя', ok: false }
+      ],
+      explanation: 'Это общие интересы, по ним нельзя установить адрес или телефон. Такие сведения безопасны, если рядом нет фамилии, школы и класса.'
+    },
+    {
+      cat: 'personal', badge: 'Личные данные', label: 'Публикация', layout: 'two',
+      question: 'Можно ли указывать в открытом профиле домашний адрес и номер телефона?',
+      options: [
+        { text: 'Можно', ok: false },
+        { text: 'Нельзя', ok: true }
+      ],
+      explanation: 'Адрес и телефон позволяют найти вас в реальной жизни. Эти данные сообщают только тем, кому доверяют, и не выкладывают в открытый доступ.'
+    },
+    {
+      cat: 'personal', badge: 'Личные данные', label: 'Публикация', layout: 'two',
+      question: 'Можно ли выложить фотографию класса на фоне школы, если все на ней согласны, а подписей и фамилий нет?',
+      options: [
+        { text: 'Можно', ok: true },
+        { text: 'Нельзя', ok: false }
+      ],
+      explanation: 'Без имён, подписей и адресов такая фотография почти не раскрывает личные данные, а согласие одноклассников и учителя получено. Публиковать чужие фото без разрешения нельзя.'
+    },
+    {
+      cat: 'personal', badge: 'Личные данные', label: 'Публикация', layout: 'two',
+      question: 'Можно ли публиковать скриншот переписки, где видны имя и номер телефона одноклассника?',
+      options: [
+        { text: 'Можно', ok: false },
+        { text: 'Нельзя', ok: true }
+      ],
+      explanation: 'Это личные данные другого человека. Публиковать чужие имя, номер и переписку без разрешения нельзя: так нарушается право на частную жизнь.'
+    },
+    {
+      cat: 'personal', badge: 'Личные данные', label: 'Выбор данных', layout: 'list',
+      question: 'Какие данные безопасно указать в открытом профиле?',
+      options: [
+        { text: 'Класс и любимый предмет', ok: true },
+        { text: 'Домашний адрес', ok: false },
+        { text: 'Номер телефона', ok: false },
+        { text: 'Серия и номер документа', ok: false }
+      ],
+      explanation: 'Класс и любимый предмет не позволяют найти вас лично. Адрес, телефон и данные документа используют, чтобы украсть деньги или оформить покупку на ваше имя.'
+    },
+
+    /* ---------- ВРЕДОНОСНЫЕ ПРОГРАММЫ ---------- */
+    {
+      cat: 'malware', badge: 'Вредоносные программы', label: 'Тип программы', layout: 'list',
+      scenario: `<div class="desc">Программа встраивается в другие файлы и заражает их, когда вы запускаете заражённую программу.</div>`,
+      question: 'Что это за программа?',
+      options: [
+        { text: 'Вирус', ok: true },
+        { text: 'Червь', ok: false },
+        { text: 'Троянская программа', ok: false }
+      ],
+      explanation: 'Вирус не работает сам по себе: ему нужен файл-носитель, в который он встраивается. Заражение происходит при запуске такого файла.'
+    },
+    {
+      cat: 'malware', badge: 'Вредоносные программы', label: 'Тип программы', layout: 'list',
+      scenario: `<div class="desc">Программа сама рассылает свои копии по сети и заражает новые компьютеры без действий пользователя.</div>`,
+      question: 'Что это за программа?',
+      options: [
+        { text: 'Вирус', ok: false },
+        { text: 'Червь', ok: true },
+        { text: 'Троянская программа', ok: false }
+      ],
+      explanation: 'Червь распространяется по сети самостоятельно: ему не нужен файл-носитель и помощь человека. Поэтому эпидемия может начаться за несколько минут.'
+    },
+    {
+      cat: 'malware', badge: 'Вредоносные программы', label: 'Тип программы', layout: 'list',
+      scenario: `<div class="desc">Программа выглядит как полезная (например, игра или «ускоритель»), но тайно передаёт пароли злоумышленнику.</div>`,
+      question: 'Что это за программа?',
+      options: [
+        { text: 'Вирус', ok: false },
+        { text: 'Червь', ok: false },
+        { text: 'Троянская программа', ok: true }
+      ],
+      explanation: 'Троян маскируется под нужную программу и выполняет скрытые действия: крадёт пароли, открывает доступ к компьютеру. Его запускает сам пользователь, поэтому важны антивирус и официальные источники программ.'
+    },
+    {
+      cat: 'malware', badge: 'Вредоносные программы', label: 'Тип программы', layout: 'list',
+      scenario: `<div class="desc">Программа проверяет файлы и сайты, находит и удаляет вредоносные объекты, обновляет базы угроз.</div>`,
+      question: 'Что это за программа?',
+      options: [
+        { text: 'Вирус', ok: false },
+        { text: 'Червь', ok: false },
+        { text: 'Троянская программа', ok: false },
+        { text: 'Антивирусная программа', ok: true }
+      ],
+      explanation: 'Это антивирус: он не заражает компьютер, а защищает его. Вирус и червь — вредоносные программы, троян — маскирующаяся под полезную.'
+    },
+    {
+      cat: 'malware', badge: 'Вредоносные программы', label: 'Сравнение', layout: 'list',
+      question: 'Чем червь отличается от вируса?',
+      options: [
+        { text: 'Червь распространяется по сети сам, без заражения файлов', ok: true },
+        { text: 'Червь безопасен для компьютера', ok: false },
+        { text: 'Червь работает только в браузере', ok: false },
+        { text: 'Червь — это программа для проверки файлов', ok: false }
+      ],
+      explanation: 'Главное отличие — способ распространения: вирусу нужен файл-носитель, а червь копируется по сети самостоятельно. И вирус, и червь опасны.'
+    },
+
+    /* ---------- БЕЗОПАСНОЕ ПОВЕДЕНИЕ ---------- */
+    {
+      cat: 'behavior', badge: 'Безопасное поведение', label: 'Действие', layout: 'list',
+      question: 'Вам пришло письмо с просьбой прислать пароль от школьной почты. Что вы сделаете?',
+      options: [
+        { text: 'Отправить пароль: письмо пришло от «администрации»', ok: false },
+        { text: 'Не отвечать, не переходить по ссылкам и сообщить учителю информатики', ok: true },
+        { text: 'Перейти по ссылке и ввести пароль, чтобы проверить, работает ли аккаунт', ok: false }
+      ],
+      explanation: 'Настоящие администраторы не просят пароль в переписке. Правильно — не отвечать и рассказать учителю: так школу предупредят о рассылке.'
+    },
+    {
+      cat: 'behavior', badge: 'Безопасное поведение', label: 'Действие', layout: 'list',
+      question: 'Перед установкой игры сайт просит отключить антивирус. Ваши действия?',
+      options: [
+        { text: 'Отключить антивирус и установить игру', ok: false },
+        { text: 'Не устанавливать: скачать игру из официального магазина приложений', ok: true },
+        { text: 'Отключить антивирус только на время установки', ok: false }
+      ],
+      explanation: 'Просьба отключить защиту — тревожный признак. Безопаснее не запускать файл с неизвестного сайта, а найти игру в официальном магазине.'
+    },
+    {
+      cat: 'behavior', badge: 'Безопасное поведение', label: 'Действие', layout: 'list',
+      question: 'Незнакомец в соцсети просит ваши фотографии и адрес школы. Что вы сделаете?',
+      options: [
+        { text: 'Отправлю: он представился учителем', ok: false },
+        { text: 'Не буду отправлять и расскажу родителям или учителю', ok: true },
+        { text: 'Отправлю только фотографии, адрес не скажу', ok: false }
+      ],
+      explanation: 'Личность собеседника в сети проверить нельзя. Адрес школы и фотографии помогают найти вас в реальной жизни, поэтому такие просьбы обсуждают со взрослыми.'
+    },
+    {
+      cat: 'behavior', badge: 'Безопасное поведение', label: 'Действие', layout: 'list',
+      question: 'Вы в кафе и подключились к публичному Wi-Fi. Что безопаснее?',
+      options: [
+        { text: 'Зайти в интернет-банк и оплатить квитанцию', ok: false },
+        { text: 'Не вводить пароли и не совершать платежи, а важные действия выполнить дома', ok: true },
+        { text: 'Ввести пароль от почты: в публичной сети это безопасно', ok: false }
+      ],
+      explanation: 'В открытой сети трафик может перехватить посторонний. Платежи и входы в важные аккаунты лучше отложить до домашней или защищённой сети.'
+    },
+    {
+      cat: 'behavior', badge: 'Безопасное поведение', label: 'Действие', layout: 'list',
+      question: 'Система предлагает установить обновления безопасности. Что вы сделаете?',
+      options: [
+        { text: 'Отложу навсегда: обновления замедляют компьютер', ok: false },
+        { text: 'Установлю обновления: они закрывают уязвимости', ok: true },
+        { text: 'Установлю только те, о которых пишут в соцсетях', ok: false }
+      ],
+      explanation: 'Обновления закрывают уязвимости, через которые распространяются вредоносные программы. Устанавливать их стоит регулярно и из официального источника.'
+    },
+    {
+      cat: 'behavior', badge: 'Безопасное поведение', label: 'Действие', layout: 'list',
+      question: 'Незнакомец в чате прислал файл «rezultaty.exe». Что вы сделаете?',
+      options: [
+        { text: 'Открою: вдруг там результаты олимпиады', ok: false },
+        { text: 'Не буду открывать, удалю файл и сообщу взрослым', ok: true },
+        { text: 'Сохраню файл на флешку и открою позже', ok: false }
+      ],
+      explanation: 'Файлы с расширением .exe запускают код на компьютере. Файлы от незнакомцев не открывают, даже если название кажется важным.'
+    },
+    {
+      cat: 'behavior', badge: 'Безопасное поведение', label: 'Действие', layout: 'list',
+      question: 'Компьютер стал странно работать, и вы подозреваете вирус. Что сделать?',
+      options: [
+        { text: 'Ничего, само пройдёт', ok: false },
+        { text: 'Отключить компьютер от сети, сообщить взрослым и проверить антивирусом', ok: true },
+        { text: 'Сразу зайти в интернет-банк и проверить баланс', ok: false }
+      ],
+      explanation: 'Отключение от сети мешает программе передавать данные, а проверка антивирусом помогает найти угрозу. Входить в важные аккаунты на заражённом компьютере опасно.'
+    }
+  ];
+
+  let round = [];
+  let idx = 0;
+  let correct = 0;
+  let wrong = 0;
+  let streak = 0;
+  let bestStreak = 0;
+  let answered = false;
+
+  function byId(id) { return document.getElementById(id); }
+
+  function shuffle(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function buildRound() {
+    const cats = [];
+    BANK.forEach(function (task) {
+      if (cats.indexOf(task.cat) === -1) cats.push(task.cat);
+    });
+
+    let chosen = [];
+    cats.forEach(function (cat) {
+      const pool = shuffle(BANK.filter(function (task) { return task.cat === cat; }));
+      chosen = chosen.concat(pool.slice(0, 2));
+    });
+
+    const rest = shuffle(BANK.filter(function (task) { return chosen.indexOf(task) === -1; }));
+    while (chosen.length < ROUND_SIZE && rest.length) chosen.push(rest.pop());
+
+    return shuffle(chosen);
+  }
+
+  function updateStats() {
+    byId('sScore').textContent = correct;
+    byId('sWrong').textContent = wrong;
+    byId('sStreak').textContent = streak;
+  }
+
+  function renderTask() {
+    const task = round[idx];
+    answered = false;
+
+    byId('badge').textContent = task.badge;
+    byId('taskLabel').textContent = task.label || '';
+
+    const scenarioEl = byId('scenario');
+    if (task.scenario) {
+      scenarioEl.innerHTML = task.scenario;
+      scenarioEl.hidden = false;
+    } else {
+      scenarioEl.innerHTML = '';
+      scenarioEl.hidden = true;
+    }
+
+    byId('question').textContent = task.question;
+
+    const shown = task.layout === 'list' ? shuffle(task.options) : task.options.slice();
+    const wrap = byId('options');
+    wrap.className = 'options ' + task.layout;
+    wrap.innerHTML = '';
+
+    shown.forEach(function (option, i) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt';
+      btn.dataset.ok = option.ok ? '1' : '0';
+      if (task.layout === 'list') {
+        const key = document.createElement('span');
+        key.className = 'key';
+        key.textContent = String(i + 1);
+        const text = document.createElement('span');
+        text.textContent = option.text;
+        btn.appendChild(key);
+        btn.appendChild(text);
+      } else {
+        btn.textContent = option.text;
+      }
+      btn.addEventListener('click', function () { choose(btn); });
+      wrap.appendChild(btn);
+    });
+
+    byId('feedback').textContent = '';
+    byId('feedback').className = 'feedback';
+    byId('explain').innerHTML = '';
+    byId('explain').hidden = true;
+    byId('nextRow').hidden = true;
+    byId('nextBtn').textContent = idx === round.length - 1 ? 'Итоги →' : 'Дальше →';
+
+    byId('pCount').innerHTML = 'Задание <b>' + (idx + 1) + '</b> из ' + round.length;
+    byId('pFill').style.width = ((idx + 1) / round.length * 100).toFixed(2) + '%';
+
+    byId('taskCard').hidden = false;
+    byId('summary').hidden = true;
+    byId('progressWrap').hidden = false;
+
+    window.scrollTo(0, 0);
+  }
+
+  function choose(btn) {
+    if (answered) return;
+    answered = true;
+
+    const task = round[idx];
+    const isOk = btn.dataset.ok === '1';
+    const buttons = Array.prototype.slice.call(byId('options').querySelectorAll('.opt'));
+
+    buttons.forEach(function (b) {
+      b.disabled = true;
+      if (b.dataset.ok === '1') {
+        b.classList.add('correct');
+      } else if (b !== btn) {
+        b.classList.add('dim');
+      }
+    });
+
+    if (isOk) {
+      correct++;
+      streak++;
+      if (streak > bestStreak) bestStreak = streak;
+      byId('feedback').textContent = '✅ Верно!';
+      byId('feedback').className = 'feedback ok';
+    } else {
+      wrong++;
+      streak = 0;
+      btn.classList.add('wrong');
+      const right = task.options.filter(function (option) { return option.ok; })[0];
+      byId('feedback').textContent = '❌ Неверно. Правильный ответ: ' + right.text;
+      byId('feedback').className = 'feedback err';
+    }
+
+    byId('explain').innerHTML = '<b>Почему:</b> ' + task.explanation;
+    byId('explain').hidden = false;
+    byId('nextRow').hidden = false;
+    updateStats();
+  }
+
+  function next() {
+    if (!answered) return;
+    idx++;
+    if (idx >= round.length) {
+      showSummary();
+      return;
+    }
+    renderTask();
+  }
+
+  function showSummary() {
+    const total = round.length;
+    const percent = Math.round(correct / total * 100);
+
+    byId('taskCard').hidden = true;
+    byId('progressWrap').hidden = true;
+    byId('summary').hidden = false;
+
+    byId('sumScore').textContent = correct;
+    byId('sumTotal').textContent = total;
+    byId('sumWrong').textContent = wrong;
+    byId('sumBest').textContent = bestStreak;
+
+    let text;
+    if (correct === total) {
+      text = 'Отличный результат! Вы уверенно распознаёте фишинг, оцениваете пароли и знаете правила безопасного поведения в сети.';
+    } else if (percent >= 75) {
+      text = 'Хороший результат. Вы разбираетесь в основах безопасности, но несколько заданий стоит повторить: перечитайте объяснения к ошибкам.';
+    } else if (percent >= 50) {
+      text = 'Неплохо для начала. Половина заданий уже получается, но правила стоит закрепить: пройдите тренажёр ещё раз, вопросы и варианты перемешаются.';
+    } else {
+      text = 'Пока много ошибок, но это исправимо. Разберите объяснения и пройдите тренажёр заново — задания и варианты ответа будут другими.';
+    }
+    byId('sumText').textContent = text;
+  }
+
+  function restart() {
+    round = buildRound();
+    idx = 0;
+    correct = 0;
+    wrong = 0;
+    streak = 0;
+    bestStreak = 0;
+    answered = false;
+    updateStats();
+    renderTask();
+  }
+
+  byId('restartTop').addEventListener('click', restart);
+  byId('restartBottom').addEventListener('click', restart);
+  byId('nextBtn').addEventListener('click', next);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.repeat) return;
+    if (!byId('summary').hidden) return;
+
+    if (answered) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        next();
+      }
+      return;
+    }
+
+    if (/^[1-9]$/.test(e.key)) {
+      const buttons = Array.prototype.slice.call(byId('options').querySelectorAll('.opt:not(:disabled)'));
+      const btn = buttons[Number(e.key) - 1];
+      if (btn) {
+        e.preventDefault();
+        choose(btn);
+      }
+    }
+  });
+
+  restart();
+</script>
+</body>
+</html>

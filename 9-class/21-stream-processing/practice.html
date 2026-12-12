@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Обработка потока данных — 9 класс · Информатика</title>
+<meta name="description" content="Количество, сумма, среднее, минимум и максимум по условию.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Обработка потока данных</div>
+  <div class="ph-sub">§ 5.3 · 9 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 9 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Обработка потока данных</h1>
+<p class="subtitle">§ 5.3 · 9 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на поток данных главное — правильно выбрать переменные <b>до</b> цикла и не хранить лишнего. Проверяйте программы на коротких наборах чисел: 0, одно число, два одинаковых числа, отрицательные значения.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Программа читает целые числа, пока не встретит 0. Найдите количество и сумму положительных чисел.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>count = 0
+total = 0
+while True:
+    x = int(input(&quot;Число (0 — конец): &quot;))
+    if x == 0:
+        break
+    if x &gt; 0:
+        count += 1
+        total += x
+print(&quot;Количество:&quot;, count)
+print(&quot;Сумма:&quot;, total)</code></pre>
+<p>При вводе 6, -2, 4, 0 получим <code>Количество: 2</code> и <code>Сумма: 10</code>. Отрицательное число не попадает ни в счётчик, ни в накопитель, потому что обе строки стоят внутри <code>if x &gt; 0</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Найдите среднее арифметическое всех введённых чисел (0 — конец ввода). Если чисел не было, выведите сообщение об этом.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>count = 0
+total = 0
+while True:
+    x = int(input(&quot;Число (0 — конец): &quot;))
+    if x == 0:
+        break
+    count += 1
+    total += x
+if count &gt; 0:
+    print(&quot;Среднее:&quot;, round(total / count, 2))
+else:
+    print(&quot;Чисел не было&quot;)</code></pre>
+<p>При вводе 7, 8, 12, 0 получим <code>Среднее: 9.0</code> (27 ÷ 3 = 9). Если сразу ввести 0, программа выведет <code>Чисел не было</code> и не станет делить на ноль.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Программа получает n, а затем n чисел. Найдите минимум и максимум, не сохраняя числа в списке.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>n = int(input(&quot;Сколько чисел: &quot;))
+mn = None
+mx = None
+for i in range(n):
+    x = int(input(&quot;Число: &quot;))
+    if mn is None or x &lt; mn:
+        mn = x
+    if mx is None or x &gt; mx:
+        mx = x
+print(&quot;Минимум:&quot;, mn, &quot;Максимум:&quot;, mx)</code></pre>
+<p>Для набора 15, 2, 9 получим <code>Минимум: 2 Максимум: 15</code>. Хранятся только текущие <code>mn</code> и <code>mx</code>, а не весь набор: программа одинаково сработает и для 10 чисел, и для 10 000. Если <code>n = 0</code>, числа не вводятся и в ответе будет <code>None</code> — в реальной задаче такой случай стоит проверить отдельно.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Найдите количество чисел, оканчивающихся на 4, и сумму двузначных чисел. Ввод заканчивается нулём.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>count = 0
+total = 0
+while True:
+    x = int(input(&quot;Число (0 — конец): &quot;))
+    if x == 0:
+        break
+    if x % 10 == 4:
+        count += 1
+    if 10 &lt;= abs(x) &lt;= 99:
+        total += x
+print(&quot;Оканчиваются на 4:&quot;, count)
+print(&quot;Сумма двузначных:&quot;, total)</code></pre>
+<p>Для 14, 7, 44, 5, 0 ответ: <code>Оканчиваются на 4: 2</code> и <code>Сумма двузначных: 58</code> — это 14 + 44. Функция <code>abs</code> позволяет считать двузначными и отрицательные числа: для набора 14, −25, 0 сумма была бы −11. Если отрицательные учитывать не нужно, условие упрощают до <code>10 &lt;= x &lt;= 99</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Найдите наибольшее число, кратное 3. Если таких чисел нет, выведите «Кратных 3 нет».</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>best = None
+while True:
+    x = int(input(&quot;Число (0 — конец): &quot;))
+    if x == 0:
+        break
+    if x % 3 == 0 and (best is None or x &gt; best):
+        best = x
+if best is None:
+    print(&quot;Кратных 3 нет&quot;)
+else:
+    print(&quot;Максимум среди кратных 3:&quot;, best)</code></pre>
+<p>Для 4, 9, 12, 7, 0 получим <code>Максимум среди кратных 3: 12</code>. Условие записано в одну строку: сначала проверяется кратность, а уже потом — «больше ли текущего максимума». Порядок важен, иначе <code>None</code> попадёт в сравнение.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Определите, сколько раз очередное число оказалось больше предыдущего. Другие числа запоминать не нужно.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>prev = None
+count = 0
+while True:
+    x = int(input(&quot;Число (0 — конец): &quot;))
+    if x == 0:
+        break
+    if prev is not None and x &gt; prev:
+        count += 1
+    prev = x
+print(&quot;Увеличений:&quot;, count)</code></pre>
+<p>Для 3, 8, 5, 10, 0 получим <code>Увеличений: 2</code> (8 больше 3, 10 больше 5). Здесь хранится ровно одно предыдущее число, а не весь поток: именно поэтому такой приём называют обработкой «на лету».</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Что выведет программа? Объясните роль <code>continue</code>.</p>
+<pre><code>total = 0
+count = 0
+for x in [5, -3, 8, 0, 12]:
+    if x == 0:
+        continue
+    count += 1
+    total += x
+print(count, total)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вывод: <code>4 22</code>. Ноль пропускается командой <code>continue</code>, поэтому в сумму идут 5 + (−3) + 8 + 12 = 22, а счётчик показывает 4 числа. Если заменить <code>continue</code> на <code>break</code>, программа остановилась бы на нуле и вывела <code>3 10</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Найдите максимум и определите, сколько раз он встретился в последовательности. Используйте только две переменные, кроме текущего числа.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>mx = None
+cnt = 0
+while True:
+    x = int(input(&quot;Число (0 — конец): &quot;))
+    if x == 0:
+        break
+    if mx is None or x &gt; mx:
+        mx = x
+        cnt = 1
+    elif x == mx:
+        cnt += 1
+print(&quot;Максимум:&quot;, mx)
+print(&quot;Встретился раз:&quot;, cnt)</code></pre>
+<p>Для 7, 12, 4, 12, 0 получим <code>Максимум: 12</code> и <code>Встретился раз: 2</code>. Хитрость в <code>elif</code>: когда находится новый максимум, счётчик начинается заново с единицы; когда встречается число, равное максимуму, счётчик увеличивается.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если ответ «не сходится», проверьте три вещи: обнулены ли счётчик и накопитель <b>до</b> цикла, есть ли защита от пустого ввода при делении, и не заменяете ли вы максимум числом, которое на самом деле меньше. И помните: программа без списка работает на любом объёме данных, поэтому для потока это правильный выбор.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../20-big-data/theory.html"><span class="dir">Предыдущая тема</span>Большие данные и информационное пространство</a><a class="next" href="../22-numeric-modeling/theory.html"><span class="dir">Следующая тема</span>Численное моделирование в электронных таблицах</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

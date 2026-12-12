@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>Тренажёр: Единицы измерения информации</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    min-height: 100vh; color: #e2e8f0;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 24px 16px 40px;
+  }
+  .page { width: 100%; max-width: 640px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .back { align-self: flex-start; color: #94a3b8; text-decoration: none; font-size: 14px; transition: color .2s; }
+  .back:hover, .back:focus-visible { color: #fbbf24; }
+  h1 {
+    font-size: clamp(21px, 5vw, 32px); font-weight: 800; line-height: 1.25; text-align: center;
+    background: linear-gradient(90deg, #fbbf24, #38bdf8);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  h1 sup { font-size: .6em; }
+  .subtitle { text-align: center; color: #94a3b8; font-size: 14px; line-height: 1.6; }
+  .subtitle sup { font-size: .72em; }
+  .subnote { display: block; margin-top: 4px; font-size: 12px; color: #64748b; }
+  .stats {
+    display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;
+    background: rgba(30,41,59,.7); border: 1px solid rgba(148,163,184,.2);
+    border-radius: 16px; padding: 14px 24px; width: 100%; max-width: 520px;
+  }
+  .stat { text-align: center; flex: 1 1 0; min-width: 0; }
+  .stat-value { font-size: 24px; font-weight: 800; color: #38bdf8; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat-value.good { color: #34d399; }
+  .stat-value.bad { color: #f87171; }
+  .stat-value.streak { color: #fbbf24; }
+  .stat-value.neutral { color: #94a3b8; }
+  .stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: .8px; color: #64748b; margin-top: 5px; }
+  .task-card {
+    width: 100%; max-width: 560px; background: rgba(15,23,42,.8);
+    border: 1px solid rgba(148,163,184,.2); border-radius: 20px;
+    padding: 28px 26px 20px; box-shadow: 0 20px 50px rgba(0,0,0,.25);
+  }
+  .task-label {
+    text-align: center; font-size: 12px; text-transform: uppercase;
+    letter-spacing: 1.4px; color: #64748b; margin-bottom: 18px; line-height: 1.5;
+  }
+  .task-question {
+    text-align: center; font-family: 'Courier New', monospace; font-weight: 700;
+    font-size: clamp(21px, 6vw, 30px); line-height: 1.45; margin-bottom: 22px;
+    overflow-wrap: break-word;
+  }
+  .task-question.sentence {
+    font-family: 'Segoe UI', Tahoma, sans-serif; font-weight: 600;
+    font-size: clamp(16px, 4.6vw, 19px); line-height: 1.65; color: #e2e8f0;
+  }
+  .task-question .num { color: #fbbf24; }
+  .task-question .unit { color: #94a3b8; }
+  .task-question .target { color: #38bdf8; }
+  .task-question .arrow { color: #64748b; margin: 0 12px; font-size: .72em; }
+  .task-question b { font-weight: 800; }
+  .task-question .hl { color: #fbbf24; }
+  .task-question .hl2 { color: #38bdf8; }
+  .answer-wrap { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  input[type="text"] {
+    flex: 1 1 180px; max-width: 260px; min-width: 0;
+    background: rgba(30,41,59,.9); border: 2px solid rgba(148,163,184,.3);
+    color: #e2e8f0; padding: 13px 16px; border-radius: 12px; font-size: 22px;
+    font-family: 'Courier New', monospace; text-align: center; outline: none;
+    transition: border-color .2s, background .2s;
+  }
+  input[type="text"]:focus { border-color: #38bdf8; }
+  input[type="text"].correct { border-color: #34d399; background: rgba(52,211,153,.1); }
+  input[type="text"].wrong { border-color: #f87171; background: rgba(248,113,113,.1); animation: shake .3s; }
+  input[type="text"]:disabled { opacity: .9; }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+  .btn { font-family: inherit; cursor: pointer; border: none; transition: transform .15s, background .2s, border-color .2s, color .2s, opacity .2s; }
+  .btn:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+  .btn-primary {
+    background: #38bdf8; color: #0f172a; font-weight: 800; font-size: 16px;
+    padding: 13px 26px; border-radius: 12px; white-space: nowrap;
+  }
+  .btn-primary:hover { transform: scale(1.04); }
+  .btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+  .feedback { margin-top: 18px; min-height: 24px; text-align: center; font-size: 16px; font-weight: 700; line-height: 1.5; }
+  .feedback.ok { color: #34d399; }
+  .feedback.err { color: #f87171; }
+  .solution {
+    display: none; margin-top: 6px; text-align: center; font-size: 14px;
+    color: #94a3b8; line-height: 1.6; overflow-wrap: break-word;
+  }
+  .solution.show { display: block; }
+  .solution b, .hint-box b { color: #fbbf24; }
+  .hint-box {
+    display: none; margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+    background: rgba(56,189,248,.07); border: 1px solid rgba(56,189,248,.25);
+    color: #cbd5e1; font-size: 14px; line-height: 1.65; text-align: center;
+    overflow-wrap: break-word;
+  }
+  .hint-box.show { display: block; }
+  .hint-box sup { font-size: .72em; }
+  .card-actions {
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+    margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(148,163,184,.12);
+  }
+  .btn-ghost {
+    background: rgba(148,163,184,.1); border: 1px solid rgba(148,163,184,.25);
+    color: #cbd5e1; font-size: 14px; font-weight: 600; padding: 9px 14px; border-radius: 10px;
+  }
+  .btn-ghost:hover { border-color: #38bdf8; color: #38bdf8; }
+  .btn-ghost.active { border-color: #fbbf24; color: #fbbf24; background: rgba(251,191,36,.08); }
+  .kbd-note {
+    text-align: center; font-size: 12px; color: #64748b; line-height: 1.7; max-width: 480px;
+  }
+  .kbd {
+    display: inline-block; padding: 1px 6px; border-radius: 5px;
+    border: 1px solid rgba(148,163,184,.25); background: rgba(148,163,184,.12);
+    color: #cbd5e1; font-family: 'Courier New', monospace; font-size: 11px;
+  }
+  @media (max-width: 480px) {
+    body { padding: 16px 12px 28px; }
+    .page { gap: 14px; }
+    .stats { gap: 4px; padding: 12px 8px; border-radius: 14px; }
+    .stat-value { font-size: 21px; }
+    .stat-label { font-size: 9px; letter-spacing: .4px; }
+    .task-card { padding: 22px 14px 16px; border-radius: 16px; }
+    .task-label { font-size: 11px; letter-spacing: 1px; margin-bottom: 14px; }
+    .task-question { font-size: clamp(20px, 6.6vw, 26px); margin-bottom: 18px; }
+    .task-question.sentence { font-size: 15.5px; }
+    .answer-wrap { flex-direction: column; align-items: stretch; }
+    input[type="text"] { max-width: none; width: 100%; flex: none; font-size: 20px; }
+    .btn-primary { width: 100%; }
+    .card-actions { gap: 6px; }
+    .btn-ghost { flex: 1 1 120px; padding: 9px 8px; font-size: 13px; }
+    .feedback { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <a href="../index.html" class="back">← На главную</a>
+  <h1>📏 Единицы измерения информации</h1>
+  <p class="subtitle">
+    Биты ↔ байты ↔ Кбайты ↔ Мбайты&nbsp;· N = 2<sup>i</sup>&nbsp;· I = K × i
+    <span class="subnote"><span id="typeCount">16</span> типов заданий · каждое следующее — случайное</span>
+  </p>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-value good" id="sScore">0</div><div class="stat-label">Верно</div></div>
+    <div class="stat"><div class="stat-value bad" id="sWrong">0</div><div class="stat-label">Ошибок</div></div>
+    <div class="stat"><div class="stat-value streak" id="sStreak">0</div><div class="stat-label">Серия</div></div>
+    <div class="stat"><div class="stat-value neutral" id="sTask">0</div><div class="stat-label">Задание</div></div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-label" id="taskLabel">…</div>
+    <div class="task-question" id="question">…</div>
+    <div class="answer-wrap">
+      <input type="text" id="answer" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="Ответ" aria-label="Ответ числом">
+      <button class="btn btn-primary" id="checkBtn" type="button">Проверить</button>
+    </div>
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+    <div class="solution" id="solution" aria-live="polite"></div>
+    <div class="hint-box" id="hint"></div>
+    <div class="card-actions">
+      <button class="btn btn-ghost" id="hintBtn" type="button" aria-expanded="false" aria-controls="hint">💡 Подсказка</button>
+      <button class="btn btn-ghost" id="newBtn" type="button">🔄 Новое задание</button>
+      <button class="btn btn-ghost" id="resetBtn" type="button">↺ Заново</button>
+    </div>
+  </div>
+
+  <p class="kbd-note">
+    Вводите число; запятая или точка — десятичный разделитель.
+    <span class="kbd">Enter</span> — проверить, после ответа — следующее задание.
+  </p>
+</div>
+
+<script>
+  const UNIT_BASE = '1 байт = 8 бит · 1 Кбайт = 1024 байт · 1 Мбайт = 1024 Кбайт';
+
+  const rnd = n => Math.floor(Math.random() * n);
+  const pick = arr => arr[rnd(arr.length)];
+  const ri = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+
+  function plural(n, one, few, many) {
+    const n10 = n % 10, n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return one;
+    if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return few;
+    return many;
+  }
+
+  function fmt(n) {
+    const v = Math.round(n * 1e6) / 1e6;
+    const parts = String(v).split('.');
+    let int = parts[0];
+    if (int.length > 4) int = int.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return parts[1] ? int + ',' + parts[1] : int;
+  }
+
+  function parseNumber(raw) {
+    let s = String(raw).replace(/\s+/g, '').replace(',', '.');
+    if (s.charAt(0) === '+') s = s.slice(1);
+    if (!/^(\d+(\.\d+)?|\.\d+)$/.test(s)) return null;
+    const n = Number(s);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function convTask(spec) {
+    return {
+      kind: 'conv',
+      label: 'Единицы измерения · ' + spec.from + ' → ' + spec.to,
+      question: '<span class="num">' + fmt(spec.value) + '</span> ' +
+                '<span class="unit">' + spec.from + '</span>' +
+                '<span class="arrow">→</span>' +
+                '<span class="target">?</span> ' +
+                '<span class="unit">' + spec.to + '</span>',
+      answer: spec.answer,
+      unit: spec.to,
+      hint: UNIT_BASE + '<br>' + spec.rule,
+      solution: spec.solution,
+      meta: {
+        type: 'conv', value: spec.value, from: spec.from, to: spec.to,
+        factor: spec.factor, op: spec.op, answer: spec.answer
+      }
+    };
+  }
+
+  const TASK_MAKERS = [
+    // 1. байты → биты
+    () => {
+      const b = pick([2, 3, 4, 5, 6, 7, 8, 10, 12, 16, 20, 24, 32, 48, 64, 100, 128, 200, 256, 512]);
+      return convTask({
+        value: b, from: 'байт', to: 'бит', answer: b * 8, factor: 8, op: '×',
+        rule: 'Умножьте число байт на 8 — в одном байте 8 бит.',
+        solution: fmt(b) + ' байт × 8 = ' + fmt(b * 8) + ' бит'
+      });
+    },
+    // 2. биты → байты
+    () => {
+      const k = pick([2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 40, 50, 64, 100, 128, 160, 200, 256, 320, 500]);
+      const bits = k * 8;
+      return convTask({
+        value: bits, from: 'бит', to: 'байт', answer: k, factor: 8, op: '÷',
+        rule: 'Разделите число бит на 8 — в одном байте 8 бит.',
+        solution: fmt(bits) + ' бит ÷ 8 = ' + fmt(k) + ' байт'
+      });
+    },
+    // 3. Кбайты → байты
+    () => {
+      const k = pick([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16, 20, 24, 32, 48, 64, 100, 128, 256, 512, 1024]);
+      return convTask({
+        value: k, from: 'Кбайт', to: 'байт', answer: k * 1024, factor: 1024, op: '×',
+        rule: 'Умножьте число Кбайт на 1024 — в одном Кбайте 1024 байт.',
+        solution: fmt(k) + ' Кбайт × 1024 = ' + fmt(k * 1024) + ' байт'
+      });
+    },
+    // 4. байты → Кбайты
+    () => {
+      const k = pick([2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16, 20, 24, 32, 48, 64]);
+      const bytes = k * 1024;
+      return convTask({
+        value: bytes, from: 'байт', to: 'Кбайт', answer: k, factor: 1024, op: '÷',
+        rule: 'Разделите число байт на 1024 — в одном Кбайте 1024 байт.',
+        solution: fmt(bytes) + ' байт ÷ 1024 = ' + fmt(k) + ' Кбайт'
+      });
+    },
+    // 5. Мбайты → Кбайты
+    () => {
+      const m = pick([0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 16]);
+      return convTask({
+        value: m, from: 'Мбайт', to: 'Кбайт', answer: m * 1024, factor: 1024, op: '×',
+        rule: 'Умножьте число Мбайт на 1024 — в одном Мбайте 1024 Кбайт.',
+        solution: fmt(m) + ' Мбайт × 1024 = ' + fmt(m * 1024) + ' Кбайт'
+      });
+    },
+    // 6. Кбайты → Мбайты
+    () => {
+      const k = pick([0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8]);
+      const kb = k * 1024;
+      return convTask({
+        value: kb, from: 'Кбайт', to: 'Мбайт', answer: k, factor: 1024, op: '÷',
+        rule: 'Разделите число Кбайт на 1024 — в одном Мбайте 1024 Кбайт.',
+        solution: fmt(kb) + ' Кбайт ÷ 1024 = ' + fmt(k) + ' Мбайт'
+      });
+    },
+    // 7. Кбайты → биты
+    () => {
+      const k = pick([0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 16]);
+      return convTask({
+        value: k, from: 'Кбайт', to: 'бит', answer: k * 8192, factor: 8192, op: '×',
+        rule: 'Сначала Кбайты → байты (×1024), затем байты → биты (×8). Вместе: ×8192.',
+        solution: fmt(k) + ' Кбайт × 8192 = ' + fmt(k * 8192) + ' бит'
+      });
+    },
+    // 8. биты → Кбайты
+    () => {
+      const k = pick([1, 2, 3, 4, 5, 6, 8, 10, 12, 16]);
+      const bits = k * 8192;
+      return convTask({
+        value: bits, from: 'бит', to: 'Кбайт', answer: k, factor: 8192, op: '÷',
+        rule: 'Сначала биты → байты (÷8), затем байты → Кбайты (÷1024). Вместе: ÷8192.',
+        solution: fmt(bits) + ' бит ÷ 8192 = ' + fmt(k) + ' Кбайт'
+      });
+    },
+    // 9. Мбайты → байты
+    () => {
+      const m = pick([0.5, 1, 2, 3, 4, 8]);
+      return convTask({
+        value: m, from: 'Мбайт', to: 'байт', answer: m * 1048576, factor: 1048576, op: '×',
+        rule: '1 Мбайт = 1024 Кбайт = 1024 × 1024 байт. Умножьте на 1 048 576.',
+        solution: fmt(m) + ' Мбайт × 1 048 576 = ' + fmt(m * 1048576) + ' байт'
+      });
+    },
+    // 10. дробные Кбайты → байты
+    () => {
+      const k = pick([0.25, 0.5, 1.5, 2.5, 3.5, 4.5]);
+      return convTask({
+        value: k, from: 'Кбайт', to: 'байт', answer: k * 1024, factor: 1024, op: '×',
+        rule: 'Умножьте число Кбайт на 1024. Дробное число тоже умножается.',
+        solution: fmt(k) + ' Кбайт × 1024 = ' + fmt(k * 1024) + ' байт'
+      });
+    },
+    // 11. мощность алфавита → вес символа
+    () => {
+      const N = pick([2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]);
+      const i = Math.round(Math.log2(N));
+      return {
+        kind: 'sentence',
+        label: 'Формула N = 2ⁱ · мощность → вес символа',
+        question: 'Алфавит содержит <b class="hl">' + N + '</b> ' +
+                  plural(N, 'символ', 'символа', 'символов') +
+                  '. Сколько бит весит <b class="hl2">один символ</b>?',
+        answer: i,
+        unit: plural(i, 'бит', 'бита', 'бит'),
+        hint: 'N = 2<sup>i</sup>. Здесь N = ' + N +
+              '. Найдите i — степень, в которую нужно возвести 2, чтобы получить N.',
+        solution: '2<sup>' + i + '</sup> = ' + N + ', значит i = ' + i + ' ' +
+                  plural(i, 'бит', 'бита', 'бит') + '.',
+        meta: { type: 'powerToWeight', N: N, i: i }
+      };
+    },
+    // 12. вес символа → мощность алфавита
+    () => {
+      const i = ri(1, 10);
+      const N = Math.pow(2, i);
+      return {
+        kind: 'sentence',
+        label: 'Формула N = 2ⁱ · вес символа → мощность',
+        question: 'Каждый символ алфавита несёт <b class="hl">' + i + '</b> ' +
+                  plural(i, 'бит', 'бита', 'бит') +
+                  ' информации. Какова мощность этого алфавита?',
+        answer: N,
+        unit: plural(N, 'символ', 'символа', 'символов'),
+        hint: 'N = 2<sup>i</sup>. Возведите 2 в степень i.',
+        solution: 'N = 2<sup>' + i + '</sup> = ' + N + ' ' +
+                  plural(N, 'символ', 'символа', 'символов') + '.',
+        meta: { type: 'weightToPower', i: i, N: N }
+      };
+    },
+    // 13. объём текста в битах
+    () => {
+      const i = ri(2, 8);
+      const N = Math.pow(2, i);
+      const K = pick([16, 20, 24, 32, 40, 48, 50, 60, 64, 80, 100, 120, 128, 150, 160, 200, 240, 250, 256, 300, 320, 400]);
+      const bits = K * i;
+      return {
+        kind: 'sentence',
+        label: 'Объём текста I = K × i · биты',
+        question: 'Текст содержит <b class="hl">' + K + '</b> ' +
+                  plural(K, 'символ', 'символа', 'символов') +
+                  '. Он записан алфавитом из <b class="hl2">' + N + '</b> символов' +
+                  '. Сколько бит занимает текст?',
+        answer: bits,
+        unit: plural(bits, 'бит', 'бита', 'бит'),
+        hint: 'I = K × i. Сначала найдите вес одного символа из формулы N = 2<sup>i</sup>.',
+        solution: 'N = ' + N + ' → i = ' + i + ' ' + plural(i, 'бит', 'бита', 'бит') +
+                  '. I = ' + K + ' × ' + i + ' = ' + fmt(bits) + ' ' +
+                  plural(bits, 'бит', 'бита', 'бит') + '.',
+        meta: { type: 'textBits', i: i, N: N, K: K, bits: bits }
+      };
+    },
+    // 14. объём текста в байтах
+    () => {
+      const i = pick([2, 3, 4, 5, 6, 8]);
+      const N = Math.pow(2, i);
+      const K = 8 * ri(1, 50);
+      const bytes = (K * i) / 8;
+      return {
+        kind: 'sentence',
+        label: 'Объём текста I = K × i · байты',
+        question: 'Текст из <b class="hl">' + K + '</b> символов' +
+                  ' записан алфавитом из <b class="hl2">' + N + '</b> символов' +
+                  '. Сколько байт занимает текст?',
+        answer: bytes,
+        unit: plural(bytes, 'байт', 'байта', 'байт'),
+        hint: 'I = K × i (в битах). Затем переведите биты в байты: разделите на 8.',
+        solution: 'i = ' + i + ' ' + plural(i, 'бит', 'бита', 'бит') +
+                  '; I = ' + K + ' × ' + i + ' = ' + fmt(K * i) + ' бит = ' +
+                  fmt(bytes) + ' ' + plural(bytes, 'байт', 'байта', 'байт') + '.',
+        meta: { type: 'textBytes', i: i, N: N, K: K, bytes: bytes }
+      };
+    },
+    // 15. объём и вес символа → число символов
+    () => {
+      const i = ri(2, 8);
+      const K = pick([20, 24, 30, 32, 40, 45, 48, 50, 60, 64, 80, 90, 100, 120, 128, 150, 160, 200, 240, 250, 256, 300]);
+      const bits = K * i;
+      return {
+        kind: 'sentence',
+        label: 'Объём текста I = K × i · число символов',
+        question: 'Сообщение занимает <b class="hl">' + fmt(bits) + '</b> ' +
+                  plural(bits, 'бит', 'бита', 'бит') +
+                  '. Каждый символ несёт <b class="hl2">' + i + '</b> ' +
+                  plural(i, 'бит', 'бита', 'бит') +
+                  '. Сколько символов в сообщении?',
+        answer: K,
+        unit: plural(K, 'символ', 'символа', 'символов'),
+        hint: 'I = K × i, поэтому K = I ÷ i.',
+        solution: 'K = ' + fmt(bits) + ' ÷ ' + i + ' = ' + K + ' ' +
+                  plural(K, 'символ', 'символа', 'символов') + '.',
+        meta: { type: 'symbolsFromBits', i: i, K: K, bits: bits }
+      };
+    },
+    // 16. объём и число символов → вес символа
+    () => {
+      const i = ri(2, 8);
+      const K = 8 * ri(2, 20);
+      const bytes = (K * i) / 8;
+      return {
+        kind: 'sentence',
+        label: 'Объём текста I = K × i · вес символа',
+        question: 'Текст из <b class="hl">' + K + '</b> символов' +
+                  ' занимает <b class="hl2">' + fmt(bytes) + '</b> ' +
+                  plural(bytes, 'байт', 'байта', 'байт') +
+                  '. Сколько бит несёт один символ?',
+        answer: i,
+        unit: plural(i, 'бит', 'бита', 'бит'),
+        hint: 'I = K × i. Переведите объём в биты (×8) и разделите на число символов.',
+        solution: 'I = ' + fmt(bytes) + ' ' + plural(bytes, 'байт', 'байта', 'байт') +
+                  ' × 8 = ' + fmt(K * i) + ' ' + plural(K * i, 'бит', 'бита', 'бит') +
+                  '; i = ' + fmt(K * i) + ' ÷ ' + K + ' = ' + i + ' ' +
+                  plural(i, 'бит', 'бита', 'бит') + '.',
+        meta: { type: 'weightFromBytes', i: i, K: K, bytes: bytes }
+      };
+    }
+  ];
+
+  let score = 0, errors = 0, streak = 0, taskNo = 0;
+  let current = null, answered = false, lastType = -1;
+
+  const byId = id => document.getElementById(id);
+  const els = {
+    label: byId('taskLabel'),
+    question: byId('question'),
+    answer: byId('answer'),
+    feedback: byId('feedback'),
+    solution: byId('solution'),
+    hint: byId('hint'),
+    hintBtn: byId('hintBtn'),
+    checkBtn: byId('checkBtn'),
+    newBtn: byId('newBtn'),
+    resetBtn: byId('resetBtn'),
+    sScore: byId('sScore'),
+    sWrong: byId('sWrong'),
+    sStreak: byId('sStreak'),
+    sTask: byId('sTask'),
+    typeCount: byId('typeCount')
+  };
+
+  function updateStats() {
+    els.sScore.textContent = score;
+    els.sWrong.textContent = errors;
+    els.sStreak.textContent = streak;
+  }
+
+  function nextTask() {
+    let idx;
+    if (TASK_MAKERS.length > 1) {
+      do { idx = rnd(TASK_MAKERS.length); } while (idx === lastType);
+    } else {
+      idx = 0;
+    }
+    lastType = idx;
+    current = TASK_MAKERS[idx]();
+    taskNo++;
+    answered = false;
+
+    els.label.textContent = current.label;
+    els.question.innerHTML = current.question;
+    els.question.className = 'task-question' + (current.kind === 'sentence' ? ' sentence' : '');
+    els.answer.value = '';
+    els.answer.disabled = false;
+    els.answer.className = '';
+    els.checkBtn.textContent = 'Проверить';
+    els.checkBtn.disabled = false;
+    els.feedback.textContent = '';
+    els.feedback.className = 'feedback';
+    els.solution.textContent = '';
+    els.solution.className = 'solution';
+    els.hint.innerHTML = current.hint;
+    els.hint.classList.remove('show');
+    els.hintBtn.classList.remove('active');
+    els.hintBtn.setAttribute('aria-expanded', 'false');
+    els.sTask.textContent = taskNo;
+
+    updateStats();
+    els.answer.focus();
+  }
+
+  function checkAnswer() {
+    if (!current) return;
+    if (answered) { nextTask(); return; }
+
+    const raw = els.answer.value.trim();
+    if (!raw) { els.answer.focus(); return; }
+    const value = parseNumber(raw);
+
+    if (value === null) {
+      els.answer.classList.add('wrong');
+      setTimeout(() => { if (!answered) els.answer.classList.remove('wrong'); }, 450);
+      els.feedback.textContent = 'Введите число — например, 16384. Дробное можно с запятой: 1,5.';
+      els.feedback.className = 'feedback err';
+      els.answer.focus();
+      return;
+    }
+
+    answered = true;
+    els.answer.disabled = true;
+
+    if (Math.abs(value - current.answer) < 1e-9) {
+      score++;
+      streak++;
+      els.answer.classList.add('correct');
+      els.feedback.innerHTML = '✅ Верно! ' + fmt(current.answer) + ' ' + current.unit + '.';
+      els.feedback.className = 'feedback ok';
+    } else {
+      errors++;
+      streak = 0;
+      els.answer.classList.add('wrong');
+      els.feedback.innerHTML = '❌ Неверно. Правильный ответ: <b>' + fmt(current.answer) + ' ' +
+                               current.unit + '</b>.';
+      els.feedback.className = 'feedback err';
+    }
+
+    els.solution.innerHTML = current.solution;
+    els.solution.className = 'solution show';
+    els.checkBtn.textContent = 'Следующее →';
+    updateStats();
+    els.checkBtn.focus();
+  }
+
+  els.typeCount.textContent = TASK_MAKERS.length;
+
+  els.checkBtn.addEventListener('click', checkAnswer);
+  els.newBtn.addEventListener('click', nextTask);
+  els.resetBtn.addEventListener('click', () => {
+    score = 0;
+    errors = 0;
+    streak = 0;
+    taskNo = 0;
+    lastType = -1;
+    nextTask();
+  });
+  els.hintBtn.addEventListener('click', () => {
+    const open = !els.hint.classList.contains('show');
+    els.hint.classList.toggle('show', open);
+    els.hintBtn.classList.toggle('active', open);
+    els.hintBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const active = document.activeElement;
+    if (active && active.tagName === 'BUTTON') return;
+    e.preventDefault();
+    if (answered) { nextTask(); } else { checkAnswer(); }
+  });
+
+  nextTask();
+</script>
+</body>
+</html>

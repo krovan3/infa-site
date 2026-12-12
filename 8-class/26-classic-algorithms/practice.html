@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Классические алгоритмы — 8 класс · Информатика</title>
+<meta name="description" content="Алгоритм Евклида, проверка числа на простоту, решение квадратного уравнения.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Классические алгоритмы</div>
+  <div class="ph-sub">§ 7.2 · 8 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Классические алгоритмы</h1>
+<p class="subtitle">§ 7.2 · 8 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Классические алгоритмы короткие, но требуют внимания к границам. В каждой задаче сначала проговорите алгоритм словами, потом пишите код и проверяйте его на бумаге.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Вычислите НОД чисел 48 и 18 с помощью алгоритма Евклида.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = int(input(&quot;a: &quot;))
+b = int(input(&quot;b: &quot;))
+
+while b != 0:
+    a, b = b, a % b
+
+print(&quot;НОД:&quot;, a)</code></pre>
+<p>Ход решения: НОД(48, 18) = НОД(18, 12) = НОД(12, 6) = НОД(6, 0) = <b>6</b>.</p>
+<p>Проверка: 48 = 6 × 8, 18 = 6 × 3, общих делителей больше нет.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Проверьте, является ли число 97 простым, а затем запустите ту же программу для 91.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>n = int(input(&quot;n: &quot;))
+
+is_prime = n &gt;= 2
+d = 2
+while d * d &lt;= n:
+    if n % d == 0:
+        is_prime = False
+        break
+    d += 1
+
+if is_prime:
+    print(&quot;Простое&quot;)
+else:
+    print(&quot;Не простое&quot;)</code></pre>
+<p>Для 97 ответ: <code>Простое</code> — проверены делители 2, 3, 4, 5, 6, 7, 8, 9, а при <code>d = 10</code> условие 10 × 10 ≤ 97 уже ложно.</p>
+<p>Для 91 ответ: <code>Не простое</code>, потому что 91 = 7 × 13. Программа находит делитель 7 и досрочно выходит из цикла по <code>break</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Решите уравнение x² − 5x + 6 = 0 программой с дискриминантом.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>import math
+
+a, b, c = 1, -5, 6
+d = b * b - 4 * a * c
+print(&quot;D =&quot;, d)
+
+if d &gt; 0:
+    x1 = (-b - math.sqrt(d)) / (2 * a)
+    x2 = (-b + math.sqrt(d)) / (2 * a)
+    print(&quot;Корни:&quot;, x1, x2)
+elif d == 0:
+    print(&quot;Один корень:&quot;, -b / (2 * a))
+else:
+    print(&quot;Корней нет&quot;)</code></pre>
+<p>D = 25 − 24 = 1, √D = 1, x₁ = (5 − 1) ÷ 2 = <b>2</b>, x₂ = (5 + 1) ÷ 2 = <b>3</b>.</p>
+<p>Ответ: <code>Корни: 2.0 3.0</code>. Проверка по теореме Виета: 2 + 3 = 5, 2 × 3 = 6 — сходится с коэффициентами уравнения.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Найдите ошибку в программе для НОД:</p>
+<pre><code>a = int(input(&quot;a: &quot;))
+b = int(input(&quot;b: &quot;))
+while b != 0:
+    a = b
+    b = a % b
+print(&quot;НОД:&quot;, a)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Ошибка в двух присваиваниях подряд. Строка <code>a = b</code> заменяет <code>a</code> до того, как вычислен остаток, поэтому остаток считается уже от нового <code>a</code>, равного <code>b</code>.</p>
+<p>Для 48 и 18: <code>a = 18</code>, затем <code>b = 18 % 18 = 0</code>, цикл заканчивается, и программа печатает <code>НОД: 18</code> — неверно.</p>
+<p>Исправление — одновременное присваивание:</p>
+<pre><code>while b != 0:
+    a, b = b, a % b</code></pre>
+<p>Здесь <code>a % b</code> вычисляется по старым значениям, а новые записываются только потом.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Найдите наименьшее общее кратное чисел 48 и 18, используя НОД.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = int(input(&quot;a: &quot;))
+b = int(input(&quot;b: &quot;))
+
+x, y = a, b
+while y != 0:
+    x, y = y, x % y
+
+print(&quot;НОК:&quot;, a * b // x)</code></pre>
+<p>Здесь <code>x</code> после цикла — это НОД. Формула связи: НОК(a, b) = a × b ÷ НОД(a, b).</p>
+<p>48 × 18 = 864, 864 ÷ 6 = <b>144</b>. Проверка: 144 ÷ 48 = 3, 144 ÷ 18 = 8 — оба делятся без остатка, и меньшее число не подходит.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Посчитайте, сколько простых чисел среди чисел от 2 до 30.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>count = 0
+for n in range(2, 31):
+    is_prime = True
+    for d in range(2, n):
+        if n % d == 0:
+            is_prime = False
+            break
+    if is_prime:
+        count += 1
+
+print(&quot;Простых чисел:&quot;, count)</code></pre>
+<p>Ответ: <code>Простых чисел: 10</code> — это 2, 3, 5, 7, 11, 13, 17, 19, 23, 29.</p>
+<p>Вложенный цикл перебирает делители до <code>n − 1</code>: для небольших чисел это допустимо, хотя проверка до <code>d * d &lt;= n</code> работала быстрее. Обратите внимание на отступы: строка <code>if is_prime</code> записана внутри внешнего цикла, но вне тела внутреннего — иначе счётчик увеличивался бы на каждом шаге проверки.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Что выведет программа для уравнений x² − 4x + 4 = 0 и x² + 2x + 5 = 0?</p>
+<pre><code>import math
+
+a = float(input(&quot;a: &quot;))
+b = float(input(&quot;b: &quot;))
+c = float(input(&quot;c: &quot;))
+d = b * b - 4 * a * c
+
+if d &lt; 0:
+    print(&quot;Корней нет&quot;)
+elif d == 0:
+    print(&quot;Один корень:&quot;, -b / (2 * a))
+else:
+    x1 = (-b - math.sqrt(d)) / (2 * a)
+    x2 = (-b + math.sqrt(d)) / (2 * a)
+    print(&quot;Корни:&quot;, x1, x2)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Первое уравнение: a = 1, b = −4, c = 4. D = 16 − 16 = 0, срабатывает ветка <code>elif</code>. Вывод: <code>Один корень: 2.0</code>.</p>
+<p>Второе уравнение: a = 1, b = 2, c = 5. D = 4 − 20 = −16, срабатывает ветка <code>if</code>. Вывод: <code>Корней нет</code>.</p>
+<p>Важно: при D = 0 корень всё равно нужно найти по формуле <code>−b / (2a)</code>, ведь он один, а не «ноль корней».</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Решите уравнение 2x² − 7x + 3 = 0. Обратите внимание, как программа печатает дробный и целый корни.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>import math
+
+a, b, c = 2, -7, 3
+d = b * b - 4 * a * c
+print(&quot;D =&quot;, d)
+
+x1 = (-b - math.sqrt(d)) / (2 * a)
+x2 = (-b + math.sqrt(d)) / (2 * a)
+print(&quot;Корни:&quot;, x1, x2)</code></pre>
+<p>D = 49 − 24 = 25, √D = 5. Тогда x₁ = (7 − 5) ÷ 4 = <b>0.5</b>, x₂ = (7 + 5) ÷ 4 = <b>3</b>.</p>
+<p>Вывод: <code>D = 25</code> и <code>Корни: 0.5 3.0</code>. Один корень дробный, поэтому в ответе есть <code>0.5</code>; тип <code>float</code> печатает целое значение как <code>3.0</code>. Проверка по теореме Виета: 0.5 + 3 = 3.5 = 7 ÷ 2, а 0.5 × 3 = 1.5 = 3 ÷ 2.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Перед запуском проверьте три вещи: не забыт ли <code>break</code> в проверке простоты, правильно ли расставлены отступы после <code>if</code> и <code>while</code>, и не делите ли вы на ноль при a = 0. И помните: НОД(48, 18) = 6, 97 — простое, а корни уравнения x² − 5x + 6 равны 2 и 3 — это удобные тесты для самопроверки.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../25-roman-numerals/theory.html"><span class="dir">Предыдущая тема</span>Римская система счисления</a><a class="next" href="../27-algorithm-analysis/theory.html"><span class="dir">Следующая тема</span>Анализ алгоритмов</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

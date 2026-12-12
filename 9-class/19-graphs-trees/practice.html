@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Графы и деревья — 9 класс · Информатика</title>
+<meta name="description" content="Вершины и рёбра, весовая матрица, кратчайший путь, деревья и перебор.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Графы и деревья</div>
+  <div class="ph-sub">§ 5.1 · 9 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 9 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Графы и деревья</h1>
+<p class="subtitle">§ 5.1 · 9 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Граф — удобная модель, если сначала нарисовать схему и подписать веса, а уже потом считать. В задачах на пути выписывайте маршруты и суммы весов: так не потеряется ни один вариант.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>На рисунке неориентированный граф. Сколько у него вершин и рёбер? Существует ли путь из вершины 1 в вершину 6?</p>
+<pre><code>(1)---(2)---(3)
+ |           |
+(4)---(5)---(6)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вершин 6, рёбер 6: 1–2, 2–3, 1–4, 4–5, 5–6, 3–6. Путь из 1 в 6 существует, причём не один: 1 → 2 → 3 → 6 и 1 → 4 → 5 → 6. В обоих случаях длина пути равна 3 — числу рёбер. Вершина 5 не соединена с вершиной 3, как и 2 с 5: таких рёбер на рисунке нет.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Дан ориентированный граф: A → B (вес 5), A → C (2), C → B (3), B → D (4), C → D (9). Запишите его весовой матрицей.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Строка — откуда идёт ребро, столбец — куда.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>из \ в</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>—</td><td>5</td><td>2</td><td>—</td></tr>
+<tr><td>B</td><td>—</td><td>—</td><td>—</td><td>4</td></tr>
+<tr><td>C</td><td>—</td><td>3</td><td>—</td><td>9</td></tr>
+<tr><td>D</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p>В строке A две записи (5 и 2) — из вершины A выходят два ребра. Столбец D заполнен двумя значениями — в D входят два ребра.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>По графу из теории (рёбра 1 → 2 (4), 1 → 3 (2), 3 → 2 (1), 2 → 4 (3), 3 → 4 (7), 4 → 5 (2)) найдите кратчайший путь из вершины 1 в вершину 4.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Выпишем все маршруты:</p>
+<ul>
+<li>1 → 2 → 4: 4 + 3 = 7;</li>
+<li>1 → 3 → 4: 2 + 7 = 9;</li>
+<li>1 → 3 → 2 → 4: 2 + 1 + 3 = 6.</li>
+</ul>
+<p>Кратчайший путь — <b>1 → 3 → 2 → 4</b>, его длина 6. Путь 1 → 2 → 4 короче по числу рёбер (два против трёх), но проигрывает по сумме весов: ребро 1 → 2 весит 4, а обход через вершину 3 стоит 2 + 1 = 3.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Сколько различных путей ведёт из вершины 1 в вершину 4 в том же графе?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Три пути: 1 → 2 → 4, 1 → 3 → 4 и 1 → 3 → 2 → 4. По формуле динамического программирования: <code>N(1) = 1</code>, <code>N(3) = 1</code>, <code>N(2) = N(1) + N(3) = 2</code>, <code>N(4) = N(2) + N(3) = 3</code>. Граф ациклический, поэтому счёт по порядку вершин работает.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>В ориентированном графе рёбра такие: 1 → 2, 1 → 3, 2 → 4, 2 → 5, 3 → 4, 3 → 5, 4 → 6, 5 → 6. Сколько путей ведёт из вершины 1 в вершину 6?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Считаем по порядку вершин: <code>N(1) = 1</code>; <code>N(2) = 1</code>, <code>N(3) = 1</code>; <code>N(4) = N(2) + N(3) = 2</code>; <code>N(5) = N(2) + N(3) = 2</code>; <code>N(6) = N(4) + N(5) = 4</code>.</p>
+<p>Проверка перебором: 1 → 2 → 4 → 6, 1 → 2 → 5 → 6, 1 → 3 → 4 → 6, 1 → 3 → 5 → 6 — четыре пути. Ответ: <b>4</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Определите корень, листья, высоту (по рёбрам) и число рёбер дерева. Что входит в поддерево вершины C?</p>
+<pre><code>        (A)
+       /   \
+     (B)    (C)
+     / \      \
+   (D) (E)    (F)
+              / \
+            (G) (H)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Корень — <b>A</b>. Листья — <b>D, E, G, H</b> (у них нет потомков). Самый длинный путь от корня: A → C → F → G, в нём три ребра, значит высота равна <b>3</b>. Вершин 8, поэтому рёбер 8 − 1 = <b>7</b>. Поддерево вершины C — это вершины <b>C, F, G, H</b>. Вершина F листом не является: у неё есть потомки G и H.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>В школьной столовой 3 первых блюда, 4 вторых и 2 напитка. Сколько вариантов обеда из трёх блюд можно составить? А сколько трёхбуквенных слов можно составить из букв А и Б, если буквы могут повторяться?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Обед: 3 × 4 × 2 = <b>24 варианта</b> — каждое первое блюдо сочетается с любым вторым и любым напитком. Слова: первая буква — 2 варианта, вторая — 2, третья — 2, всего 2 × 2 × 2 = <b>8 слов</b> (ААА, ААБ, АБА, АББ, БАА, БАБ, ББА, БББ). Повторения разрешены, поэтому число вариантов на каждом уровне не уменьшается.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Напишите программу, которая по списку рёбер ориентированного ациклического графа считает число путей из вершины 1 в вершину 6 (граф из задачи 5).</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>edges = [(1, 2), (1, 3), (2, 4), (2, 5), (3, 4), (3, 5), (4, 6), (5, 6)]
+ways = {1: 1}
+for v in range(2, 7):
+    ways[v] = 0
+    for a, b in edges:
+        if b == v:
+            ways[v] += ways[a]
+print(&quot;Путей из 1 в 6:&quot;, ways[6])</code></pre>
+<p>Результат: <code>Путей из 1 в 6: 4</code>. Вершины перебираются по возрастанию номеров, поэтому к моменту обработки вершины <code>v</code> все её предки уже посчитаны — это и есть динамическое программирование.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Проверяйте себя так: для кратчайшего пути сравните <b>суммы весов</b>, а не количество рёбер; для числа путей убедитесь, что в графе нет циклов, иначе путей бесконечно много. Если ответ не сходится, нарисуйте граф заново и подпишите все веса — половина ошибок в этих задачах из-за потерянного ребра.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../18-website/theory.html"><span class="dir">Предыдущая тема</span>Создание Web-сайта</a><a class="next" href="../20-big-data/theory.html"><span class="dir">Следующая тема</span>Большие данные и информационное пространство</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

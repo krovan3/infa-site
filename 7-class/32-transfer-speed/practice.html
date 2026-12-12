@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Скорость передачи данных — 7 класс · Информатика</title>
+<meta name="description" content="Единицы скорости, связь объёма, времени и скорости, расчёт времени передачи.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Скорость передачи данных</div>
+  <div class="ph-sub">§ 7.4 · 7 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 7 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Скорость передачи данных</h1>
+<p class="subtitle">§ 7.4 · 7 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Сначала переведите всё в одинаковые единицы, потом подставляйте в формулу. В ответе пишите и вычисление, и результат — так видно, где могла возникнуть ошибка.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Переведите скорость 24 Мбит/с в байты в секунду и в мегабайты в секунду.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>24 Мбит/с = 24 000 000 бит/с.</p>
+<p>В байтах: 24 000 000 ÷ 8 = 3 000 000 байт/с.</p>
+<p>В мегабайтах: 3 000 000 ÷ 1 048 576 ≈ 2,9 Мбайт/с.</p>
+<p>Ответ: 3 000 000 байт/с, то есть примерно 2,9 Мбайт/с.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Сколько времени займёт скачивание файла 2 Мбайт при скорости 8 Мбит/с?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>8 Мбит/с = 8 000 000 бит/с = 1 000 000 байт/с.</p>
+<p>2 Мбайт = 2 × 1 048 576 = 2 097 152 байт.</p>
+<p>t = 2 097 152 ÷ 1 000 000 ≈ 2,1 с.</p>
+<p>Ответ: около 2,1 с. Округлённо (8 Мбит/с ≈ 1 Мбайт/с) получается 2 с.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Файл 5 Мбайт скачивается при скорости 8 Мбит/с. Найдите время двумя способами: точно и грубо.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Точно: 5 Мбайт = 5 242 880 байт; 8 Мбит/с = 1 000 000 байт/с; t = 5 242 880 ÷ 1 000 000 ≈ 5,2 с.</p>
+<p>Грубо: 8 Мбит/с ≈ 1 Мбайт/с, значит t ≈ 5 ÷ 1 = 5 с.</p>
+<p>Ответ: около 5,2 с; грубая оценка даёт 5 с. Ошибка примерно 5 % — для проверки решения этого достаточно.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Канал работает со скоростью 8 Мбит/с в течение 30 секунд. Какой объём данных передан? Ответ дайте в байтах и в мегабайтах.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>8 Мбит/с = 1 000 000 байт/с.</p>
+<p>I = V × t = 1 000 000 × 30 = 30 000 000 байт.</p>
+<p>В мегабайтах: 30 000 000 ÷ 1 048 576 ≈ 28,6 Мбайт.</p>
+<p>Ответ: 30 000 000 байт, около 28,6 Мбайт (почти 29 Мбайт).</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Файл объёмом 6 Мбайт скачался за 8 секунд. Найдите скорость в байтах в секунду и в мегабитах в секунду.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>6 Мбайт = 6 × 1 048 576 = 6 291 456 байт.</p>
+<p>V = 6 291 456 ÷ 8 = 786 432 байт/с.</p>
+<p>В битах: 786 432 × 8 = 6 291 456 бит/с ≈ 6,3 Мбит/с.</p>
+<p>Ответ: 786 432 байт/с, то есть около 6,3 Мбит/с.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Провайдер обещает 100 Мбит/с, а браузер показывает загрузку около 12 Мбайт/с. Обманывает ли провайдер? Подтвердите расчётом.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Нет, всё верно. 100 Мбит/с = 100 000 000 бит/с.</p>
+<p>В байтах: 100 000 000 ÷ 8 = 12 500 000 байт/с.</p>
+<p>В мегабайтах: 12 500 000 ÷ 1 048 576 ≈ 11,9 Мбайт/с — браузер и показывает около 12 Мбайт/с.</p>
+<p>Разница только в единицах: провайдер считает в мегабитах, а браузер — в мегабайтах. 100 ÷ 8 = 12,5.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Сколько времени нужно, чтобы скачать фильм объёмом 1 Гбайт при скорости 100 Мбит/с? Ответ дайте в секундах и в минутах.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>1 Гбайт = 1 024 Мбайт = 1 073 741 824 байт.</p>
+<p>100 Мбит/с = 12 500 000 байт/с.</p>
+<p>t = 1 073 741 824 ÷ 12 500 000 ≈ 85,9 с.</p>
+<p>Ответ: около 86 с, то есть 1 мин 26 с. Грубая оценка: 1 024 Мбайт ÷ 12,5 Мбайт/с ≈ 82 с — результат того же порядка.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Во сколько раз канал 100 Мбит/с быстрее старого модема на 56 Кбит/с? Ответ округлите.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>56 Кбит/с = 56 000 бит/с.</p>
+<p>100 Мбит/с = 100 000 000 бит/с.</p>
+<p>100 000 000 ÷ 56 000 ≈ 1 786.</p>
+<p>Ответ: примерно в 1 800 раз. Тот же фильм на 1 Гбайт по модему скачивался бы около 42 часов.</p>
+</details>
+<div class="note">
+<p>Проверка ответа занимает секунду: 100 Мбит/с — это примерно 12 Мбайт/с, значит фильм на 1 Гбайт идёт минуту с небольшим. Если у вас получилось «8 секунд» или «1,5 часа» — почти наверняка забыли разделить на 8 или перепутали байты с битами.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../31-archiving-search/theory.html"><span class="dir">Предыдущая тема</span>Архивация и поиск файлов</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

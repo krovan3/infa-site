@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр: Электронные таблицы</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    min-height: 100vh; color: #e2e8f0;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 24px; gap: 20px;
+  }
+  h1 {
+    font-size: clamp(22px, 4vw, 34px); font-weight: 800;
+    background: linear-gradient(90deg, #fbbf24, #38bdf8);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; text-align: center;
+  }
+  .subtitle { color: #64748b; font-size: 14px; text-align: center; margin-top: -10px; }
+  .back { color: #94a3b8; text-decoration: none; font-size: 14px; }
+  .back:hover { color: #fbbf24; }
+
+  .stats {
+    display: flex; gap: 28px; flex-wrap: wrap; justify-content: center;
+    background: rgba(30,41,59,0.7); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 16px; padding: 14px 28px;
+  }
+  .stat { text-align: center; min-width: 62px; }
+  .stat-value { font-size: 24px; font-weight: 800; color: #fbbf24; }
+  .stat-value.good { color: #34d399; }
+  .stat-value.bad { color: #f87171; }
+  .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #64748b; margin-top: 4px; }
+
+  .task-card {
+    max-width: 720px; width: 100%;
+    background: rgba(15,23,42,0.82); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 20px; padding: 28px 26px 22px;
+  }
+  .task-label {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #64748b;
+    margin-bottom: 10px;
+  }
+  .task-question {
+    font-size: clamp(16px, 3vw, 19px); font-weight: 600; line-height: 1.5;
+    color: #e2e8f0; margin-bottom: 18px;
+  }
+  .task-question b { color: #38bdf8; font-family: 'Courier New', monospace; font-size: 1.08em; }
+
+  .table-wrap {
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    margin-bottom: 16px; border-radius: 12px;
+    border: 1px solid rgba(148,163,184,0.18);
+    background: rgba(2,6,23,0.5);
+  }
+  table.sheet { border-collapse: collapse; width: 100%; min-width: 320px; font-family: 'Courier New', monospace; font-size: 15px; }
+  table.sheet th, table.sheet td { padding: 8px 4px; text-align: center; border: 1px solid rgba(148,163,184,0.13); }
+  table.sheet thead th { background: rgba(30,41,59,0.9); color: #94a3b8; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+  table.sheet .corner { width: 34px; }
+  table.sheet .rowhead { background: rgba(30,41,59,0.9); color: #94a3b8; font-size: 12px; font-weight: 700; width: 34px; }
+  table.sheet td { color: #e2e8f0; height: 40px; }
+  table.sheet td.hl { background: rgba(56,189,248,0.14); color: #7dd3fc; font-weight: 700; }
+  table.sheet td.formula-cell { color: #fbbf24; font-weight: 700; font-size: 12px; letter-spacing: 1px; }
+  table.sheet td.target-cell { color: #f472b6; font-weight: 800; background: rgba(244,114,182,0.1); }
+
+  .formula-bar {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(2,6,23,0.7); border: 1px solid rgba(56,189,248,0.25);
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 16px;
+    overflow-x: auto;
+  }
+  .fx { color: #38bdf8; font-style: italic; font-weight: 700; font-family: Georgia, serif; flex: 0 0 auto; }
+  .formula-text {
+    font-family: 'Courier New', monospace; font-size: clamp(16px, 3.4vw, 19px);
+    color: #fbbf24; white-space: nowrap; letter-spacing: 0.5px;
+  }
+
+  .answer-wrap { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  input[type="text"] {
+    background: rgba(30,41,59,0.9); border: 2px solid rgba(148,163,184,0.3);
+    color: #e2e8f0; padding: 13px 18px; border-radius: 12px; font-size: 21px;
+    font-family: 'Courier New', monospace; text-align: center; width: 200px;
+    outline: none; transition: border-color 0.2s, background 0.2s;
+  }
+  input[type="text"]:focus { border-color: #fbbf24; }
+  input[type="text"]::placeholder { color: #475569; font-size: 16px; }
+  input[type="text"].correct { border-color: #34d399; background: rgba(52,211,153,0.1); }
+  input[type="text"].wrong { border-color: #f87171; background: rgba(248,113,113,0.1); animation: shake 0.3s; }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+  .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+  .option {
+    background: rgba(30,41,59,0.8); border: 2px solid rgba(148,163,184,0.25);
+    color: #e2e8f0; border-radius: 12px; padding: 12px 10px; font-size: 18px;
+    font-family: 'Courier New', monospace; cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+  .option:hover:not(:disabled) { border-color: #38bdf8; }
+  .option.selected { border-color: #38bdf8; background: rgba(56,189,248,0.15); color: #7dd3fc; font-weight: 700; }
+  .option.correct { border-color: #34d399; background: rgba(52,211,153,0.15); color: #6ee7b7; font-weight: 700; }
+  .option.wrong { border-color: #f87171; background: rgba(248,113,113,0.12); color: #fca5a5; }
+  .option:disabled { cursor: default; }
+
+  .feedback { margin-top: 18px; font-size: 15px; line-height: 1.55; min-height: 22px; font-weight: 500; }
+  .feedback.ok, .feedback.err, .feedback.info { padding: 12px 14px; border-radius: 12px; }
+  .feedback.ok { color: #6ee7b7; background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.35); }
+  .feedback.err { color: #fca5a5; background: rgba(248,113,113,0.09); border: 1px solid rgba(248,113,113,0.3); }
+  .feedback.info { color: #94a3b8; background: rgba(30,41,59,0.7); border: 1px solid rgba(148,163,184,0.25); }
+  .feedback strong { color: #fbbf24; }
+  .feedback .explain { display: block; margin-top: 6px; color: #cbd5e1; font-weight: 400; font-size: 14px; line-height: 1.6; }
+  .feedback code, .formula-bar code {
+    background: rgba(30,41,59,0.9); border-radius: 6px; padding: 1px 6px;
+    font-family: 'Courier New', monospace; color: #7dd3fc; font-size: 13px;
+  }
+
+  .hint { margin-top: 10px; font-size: 13px; color: #64748b; min-height: 16px; line-height: 1.5; }
+
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
+  button.primary {
+    background: #fbbf24; color: #0f172a; border: none; padding: 13px 28px;
+    border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer;
+    font-family: inherit; transition: transform 0.15s, opacity 0.15s;
+  }
+  button.primary:hover:not(:disabled) { transform: scale(1.04); }
+  button.primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  button.ghost {
+    background: rgba(30,41,59,0.75); color: #cbd5e1;
+    border: 1px solid rgba(148,163,184,0.3); padding: 12px 20px;
+    border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer;
+    font-family: inherit; transition: color 0.15s, border-color 0.15s;
+  }
+  button.ghost:hover { color: #fbbf24; border-color: #fbbf24; }
+
+  .hints { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; max-width: 720px; width: 100%; }
+  .hint-card {
+    background: rgba(15,23,42,0.7); border: 1px solid rgba(148,163,184,0.18);
+    border-radius: 16px; padding: 16px 18px; font-size: 13.5px; color: #94a3b8; line-height: 1.65;
+  }
+  .hint-card h2 {
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
+    color: #fbbf24; margin-bottom: 8px;
+  }
+  .hint-card code {
+    background: rgba(30,41,59,0.9); border-radius: 6px; padding: 1px 6px;
+    font-family: 'Courier New', monospace; color: #7dd3fc; font-size: 12.5px;
+  }
+
+  button:focus-visible, input:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+
+  @media (max-width: 480px) {
+    body { padding: 16px 12px 28px; gap: 16px; }
+    h1 { font-size: 21px; }
+    .subtitle { margin-top: -8px; font-size: 12.5px; }
+    .stats { width: 100%; gap: 8px; padding: 10px 8px; justify-content: space-around; flex-wrap: nowrap; }
+    .stat { flex: 1 1 0; min-width: 0; }
+    .stat-value { font-size: 19px; }
+    .stat-label { font-size: 9.5px; letter-spacing: 0.5px; }
+    .task-card { padding: 18px 12px 14px; border-radius: 16px; }
+    .task-question { font-size: 15px; margin-bottom: 14px; }
+    .task-label { font-size: 10.5px; letter-spacing: 1.4px; }
+    table.sheet { font-size: 13px; min-width: 290px; }
+    table.sheet th, table.sheet td { padding: 6px 2px; }
+    table.sheet td { height: 34px; }
+    table.sheet td.formula-cell { font-size: 11px; letter-spacing: 0; }
+    .formula-bar { padding: 9px 11px; }
+    .formula-text { font-size: 15px; }
+    .options { grid-template-columns: 1fr; }
+    .option { font-size: 16px; padding: 11px 10px; }
+    input[type="text"] { width: 100%; max-width: 240px; font-size: 19px; padding: 12px 14px; }
+    .actions { gap: 8px; }
+    .actions button { flex: 1 1 100%; }
+    .hints { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <a href="../index.html" class="back">← На главную</a>
+  <h1>📊 Электронные таблицы</h1>
+  <p class="subtitle">Формулы, ссылки, функции и ЕСЛИ · 8–9 класс</p>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-value good" id="sScore">0</div><div class="stat-label">Верно</div></div>
+    <div class="stat"><div class="stat-value bad" id="sWrong">0</div><div class="stat-label">Ошибок</div></div>
+    <div class="stat"><div class="stat-value" id="sStreak">0</div><div class="stat-label">Серия</div></div>
+    <div class="stat"><div class="stat-value" id="sTask">1</div><div class="stat-label">Задание</div></div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-label" id="taskLabel">Задание 1</div>
+    <div class="task-question" id="taskQuestion">…</div>
+    <div class="table-wrap" id="tableWrap"></div>
+    <div class="formula-bar" id="formulaBar"></div>
+    <div class="answer-wrap" id="answerWrap"></div>
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+    <div class="hint" id="hint"></div>
+    <div class="actions">
+      <button class="primary" id="checkBtn">Проверить</button>
+      <button class="ghost" id="newBtn">Новое задание</button>
+      <button class="ghost" id="resetBtn">Заново</button>
+    </div>
+  </div>
+
+  <div class="hints">
+    <div class="hint-card">
+      <h2>💡 Порядок действий</h2>
+      <p>Скобки → функции (<code>СУММ</code>, <code>СРЗНАЧ</code>, <code>МИН</code>, <code>МАКС</code>, <code>СЧЁТ</code>) → умножение и деление → сложение и вычитание. В <code>ЕСЛИ</code> сначала вычисляется условие, а затем — только одна из двух ветвей.</p>
+    </div>
+    <div class="hint-card">
+      <h2>🔗 Ссылки и знак $</h2>
+      <p><code>A1</code> — относительная: при копировании сдвигается. <code>$A$1</code> — абсолютная: не меняется. <code>$A1</code> — зафиксирован столбец, <code>A$1</code> — строка. Диапазон <code>A1:A5</code> — это блок ячеек для функций.</p>
+    </div>
+  </div>
+
+<script>
+'use strict';
+
+/* ============================================================
+   Константы и утилиты
+   ============================================================ */
+const COLS = ['A', 'B', 'C', 'D'];
+const ROWS = 5;
+
+const state = {
+  number: 0,
+  score: 0,
+  wrong: 0,
+  streak: 0,
+  answered: false,
+  selected: -1,
+  task: null,
+  lastType: null
+};
+
+const el = {};
+
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function pick(list) {
+  return list[randInt(0, list.length - 1)];
+}
+
+function shuffle(list) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = randInt(0, i);
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+function unique(list) {
+  return Array.from(new Set(list));
+}
+
+function escapeHTML(value) {
+  const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+  return String(value).replace(/[&<>"]/g, function (ch) { return map[ch]; });
+}
+
+function fmt(value) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
+  return String(Math.round(value * 100) / 100).replace('.', ',');
+}
+
+function allKeys() {
+  const keys = [];
+  COLS.forEach(function (col) {
+    for (let row = 1; row <= ROWS; row++) keys.push(col + row);
+  });
+  return keys;
+}
+
+/* ============================================================
+   Вычислитель формул: ссылки, диапазоны, функции, ЕСЛИ
+   ============================================================ */
+function tokenize(source) {
+  const text = String(source).trim();
+  const tokens = [];
+  let i = 0;
+
+  while (i < text.length) {
+    const ch = text[i];
+    const rest = text.slice(i);
+
+    if (/\s/.test(ch)) { i++; continue; }
+
+    if (/[А-ЯЁ]/.test(ch)) {
+      const fn = rest.match(/^[А-ЯЁ]+/);
+      tokens.push({ t: 'func', v: fn[0] });
+      i += fn[0].length;
+      continue;
+    }
+
+    if (ch === '$' || /[A-Z]/.test(ch)) {
+      const ref = rest.match(/^\$?[A-Z]\$?\d+/);
+      if (!ref) throw new Error('Не удалось прочитать ссылку');
+      tokens.push({ t: 'ref', v: ref[0] });
+      i += ref[0].length;
+      continue;
+    }
+
+    if (/[0-9]/.test(ch)) {
+      const num = rest.match(/^\d+(?:[.,]\d+)?/);
+      tokens.push({ t: 'num', v: parseFloat(num[0].replace(',', '.')) });
+      i += num[0].length;
+      continue;
+    }
+
+    const two = text.slice(i, i + 2);
+    if (two === '>=' || two === '<=' || two === '<>') {
+      tokens.push({ t: 'op', v: two });
+      i += 2;
+      continue;
+    }
+
+    if ('+-*/()=;<>:'.indexOf(ch) >= 0) {
+      tokens.push({ t: 'op', v: ch });
+      i++;
+      continue;
+    }
+
+    throw new Error('Неизвестный символ: ' + ch);
+  }
+
+  return tokens;
+}
+
+function cellValue(ref, grid) {
+  const match = String(ref).match(/^\$?([A-Z])\$?(\d+)$/);
+  if (!match) return 0;
+  const key = match[1] + match[2];
+  const value = grid[key];
+  return typeof value === 'number' && Number.isFinite(value) ? value : 0;
+}
+
+function rangeKeys(range) {
+  const match = String(range).match(/^\$?([A-Z])\$?(\d+)\s*:\s*\$?([A-Z])\$?(\d+)$/);
+  if (!match) throw new Error('Неверный диапазон: ' + range);
+  const col1 = COLS.indexOf(match[1]);
+  const col2 = COLS.indexOf(match[3]);
+  const row1 = Number(match[2]);
+  const row2 = Number(match[4]);
+  const keys = [];
+  if (col1 < 0 || col2 < 0) return keys;
+  for (let c = Math.min(col1, col2); c <= Math.max(col1, col2); c++) {
+    for (let r = Math.min(row1, row2); r <= Math.max(row1, row2); r++) {
+      keys.push(COLS[c] + r);
+    }
+  }
+  return keys;
+}
+
+function evalFormula(formula, grid) {
+  const tokens = tokenize(String(formula).replace(/^\s*=/, '').trim());
+  let pos = 0;
+
+  function peek() { return tokens[pos]; }
+
+  function isOperator(value) {
+    const token = tokens[pos];
+    return !!token && token.t === 'op' && token.v === value;
+  }
+
+  function expectOperator(value) {
+    if (!isOperator(value)) throw new Error('Ожидался символ ' + value);
+    pos++;
+  }
+
+  function parseExpression() { return parseComparison(); }
+
+  function parseComparison() {
+    const left = parseSum();
+    const token = peek();
+    if (token && token.t === 'op' && ['=', '<>', '<', '>', '<=', '>='].indexOf(token.v) >= 0) {
+      pos++;
+      const right = parseSum();
+      if (token.v === '=') return left === right ? 1 : 0;
+      if (token.v === '<>') return left !== right ? 1 : 0;
+      if (token.v === '<') return left < right ? 1 : 0;
+      if (token.v === '>') return left > right ? 1 : 0;
+      if (token.v === '<=') return left <= right ? 1 : 0;
+      return left >= right ? 1 : 0;
+    }
+    return left;
+  }
+
+  function parseSum() {
+    let value = parseProduct();
+    while (isOperator('+') || isOperator('-')) {
+      const operator = tokens[pos++].v;
+      const right = parseProduct();
+      value = operator === '+' ? value + right : value - right;
+    }
+    return value;
+  }
+
+  function parseProduct() {
+    let value = parseUnary();
+    while (isOperator('*') || isOperator('/')) {
+      const operator = tokens[pos++].v;
+      const right = parseUnary();
+      value = operator === '*' ? value * right : value / right;
+    }
+    return value;
+  }
+
+  function parseUnary() {
+    if (isOperator('-')) { pos++; return -parseUnary(); }
+    if (isOperator('+')) { pos++; return parseUnary(); }
+    return parsePrimary();
+  }
+
+  function parseArgument() {
+    const token = peek();
+    if (token && token.t === 'ref') {
+      const colon = tokens[pos + 1];
+      const second = tokens[pos + 2];
+      if (colon && colon.t === 'op' && colon.v === ':' && second && second.t === 'ref') {
+        pos += 3;
+        return { type: 'range', keys: rangeKeys(token.v + ':' + second.v) };
+      }
+    }
+    return { type: 'number', value: parseExpression() };
+  }
+
+  function parsePrimary() {
+    const token = peek();
+    if (!token) throw new Error('Формула внезапно закончилась');
+
+    if (token.t === 'num') { pos++; return token.v; }
+    if (token.t === 'ref') { pos++; return cellValue(token.v, grid); }
+
+    if (token.t === 'func') {
+      pos++;
+      expectOperator('(');
+      const args = [];
+      if (!isOperator(')')) {
+        args.push(parseArgument());
+        while (isOperator(';') || isOperator(',')) {
+          pos++;
+          args.push(parseArgument());
+        }
+      }
+      expectOperator(')');
+      return applyFunction(token.v, args, grid);
+    }
+
+    if (isOperator('(')) {
+      pos++;
+      const value = parseExpression();
+      expectOperator(')');
+      return value;
+    }
+
+    throw new Error('Неожиданный фрагмент: ' + token.v);
+  }
+
+  const result = parseExpression();
+  if (pos !== tokens.length) throw new Error('В формуле остались лишние символы');
+  return result;
+}
+
+function applyFunction(name, args, grid) {
+  function numbers() {
+    const values = [];
+    args.forEach(function (arg) {
+      if (arg.type === 'range') {
+        arg.keys.forEach(function (key) {
+          const value = grid[key];
+          if (typeof value === 'number' && Number.isFinite(value)) values.push(value);
+        });
+      } else {
+        values.push(arg.value);
+      }
+    });
+    return values;
+  }
+
+  function sum(values) {
+    return values.reduce(function (acc, value) { return acc + value; }, 0);
+  }
+
+  if (name === 'ЕСЛИ') {
+    if (args.length < 3) throw new Error('В ЕСЛИ должно быть три аргумента');
+    const condition = args[0].type === 'range' ? sum(numbers()) : args[0].value;
+    const branch = condition !== 0 ? args[1] : args[2];
+    return branch.type === 'range' ? sum(numbers()) : branch.value;
+  }
+
+  const values = numbers();
+
+  if (name === 'СУММ') return sum(values);
+  if (name === 'СРЗНАЧ') return values.length ? sum(values) / values.length : 0;
+  if (name === 'МИН') return values.length ? Math.min.apply(null, values) : 0;
+  if (name === 'МАКС') return values.length ? Math.max.apply(null, values) : 0;
+  if (name === 'СЧЁТ') return values.length;
+
+  throw new Error('Неизвестная функция: ' + name);
+}
+
+/* ============================================================
+   Копирование формул: сдвиг ссылок, замена значений
+   ============================================================ */
+function shiftFormula(formula, dRow, dCol) {
+  return String(formula).replace(/(\$?)([A-Z])(\$?)(\d+)/g, function (match, absCol, col, absRow, row) {
+    let newCol = col;
+    let newRow = Number(row);
+
+    if (!absCol) {
+      const index = COLS.indexOf(col) + dCol;
+      newCol = index >= 0 && index < COLS.length ? COLS[index] : col;
+    }
+    if (!absRow) newRow += dRow;
+
+    return absCol + newCol + absRow + String(newRow);
+  });
+}
+
+function substitute(expression, grid) {
+  return String(expression).replace(/\$?[A-Z]\$?\d+/g, function (ref) {
+    return fmt(cellValue(ref, grid));
+  });
+}
+
+function refKey(ref) {
+  return String(ref).replace(/\$/g, '');
+}
+
+/* ============================================================
+   Построение заданий
+   ============================================================ */
+function makeGrid(min, max) {
+  const grid = {};
+  COLS.forEach(function (col) {
+    for (let row = 1; row <= ROWS; row++) {
+      grid[col + row] = randInt(min, max);
+    }
+  });
+  return grid;
+}
+
+function randomRange(size, vertical) {
+  if (vertical) {
+    const col = pick(COLS);
+    const startRow = randInt(1, ROWS - size + 1);
+    const ref = col + startRow + ':' + col + (startRow + size - 1);
+    return { ref: ref, keys: rangeKeys(ref) };
+  }
+  const row = randInt(1, ROWS);
+  const startIndex = randInt(0, COLS.length - size);
+  const ref = COLS[startIndex] + row + ':' + COLS[startIndex + size - 1] + row;
+  return { ref: ref, keys: rangeKeys(ref) };
+}
+
+function adjustAverage(grid, range) {
+  const keys = range.keys.filter(function (key) {
+    return typeof grid[key] === 'number';
+  });
+  if (!keys.length) return;
+  const sum = keys.reduce(function (acc, key) { return acc + grid[key]; }, 0);
+  const count = keys.length;
+  const delta = (count - (sum % count)) % count;
+  if (delta) grid[keys[keys.length - 1]] += delta;
+}
+
+/* --- 1. Значение формулы по таблице --- */
+function genFormula() {
+  const keys = allKeys();
+  let fallback = null;
+
+  for (let attempt = 0; attempt < 80; attempt++) {
+    const grid = makeGrid(1, 9);
+    const refs = shuffle(keys).slice(0, 3);
+    const a = refs[0], b = refs[1], c = refs[2];
+    const n = randInt(2, 4);
+
+    const variants = [
+      a + '+' + b + '*' + n,
+      '(' + a + '+' + b + ')*' + n,
+      a + '*' + b + '-' + c,
+      a + '*' + n + '+' + b,
+      a + '-' + b + '+' + c,
+      a + '+' + b + '+' + c,
+      '(' + a + '-' + b + ')*' + n,
+      a + '*' + b + '+' + c
+    ];
+
+    const expr = pick(variants);
+    const formula = '=' + expr;
+    let answer;
+    try { answer = evalFormula(formula, grid); } catch (e) { continue; }
+
+    const substituted = substitute(expr, grid);
+    const used = unique(expr.match(/\$?[A-Z]\$?\d+/g) || []);
+    const hasMul = expr.indexOf('*') >= 0;
+    const hasAdd = /[+\-]/.test(expr);
+
+    let order = 'Считаем по порядку действий.';
+    if (expr.indexOf('(') >= 0) order = 'Сначала действие в скобках, затем умножение, потом сложение и вычитание.';
+    else if (hasMul && hasAdd) order = 'Сначала умножение, затем сложение или вычитание.';
+    else if (hasMul) order = 'Умножаем числа из указанных ячеек.';
+    else order = 'Складываем и вычитаем слева направо.';
+
+    const task = {
+      type: 'formula',
+      kind: 'input',
+      prompt: 'Вычислите значение формулы и введите ответ.',
+      grid: grid,
+      highlights: used.map(refKey),
+      formulaDisplay: formula,
+      answer: answer,
+      answerFormula: formula,
+      explanation: 'Подставляем числа из таблицы: <code>' + escapeHTML(expr) + '</code> → <code>' +
+        escapeHTML(substituted) + '</code>. ' + order + ' Получаем <b>' + fmt(answer) + '</b>.',
+      hint: 'Каждой ссылке соответствует число в ячейке с таким же адресом.'
+    };
+
+    if (!Number.isInteger(answer) || answer < 0 || answer > 160) {
+      if (!fallback) fallback = task;
+      continue;
+    }
+    return task;
+  }
+
+  return fallback;
+}
+
+/* --- 2. Функции на диапазоне --- */
+function genRangeFunc() {
+  const functions = ['СУММ', 'СРЗНАЧ', 'МИН', 'МАКС', 'СЧЁТ'];
+  let fallback = null;
+
+  for (let attempt = 0; attempt < 80; attempt++) {
+    const fn = pick(functions);
+    const size = randInt(3, 4);
+    const range = randomRange(size, Math.random() < 0.6);
+    const grid = makeGrid(1, 9);
+
+    let blankCount = 0;
+    if (fn === 'СЧЁТ') blankCount = randInt(1, Math.max(1, size - 2));
+    else if (fn === 'СРЗНАЧ' && Math.random() < 0.5) blankCount = 1;
+
+    shuffle(range.keys).slice(0, blankCount).forEach(function (key) {
+      grid[key] = null;
+    });
+
+    if (fn === 'СРЗНАЧ') adjustAverage(grid, range);
+
+    const formula = '=' + fn + '(' + range.ref + ')';
+    let answer;
+    try { answer = evalFormula(formula, grid); } catch (e) { continue; }
+
+    const values = range.keys.map(function (key) { return grid[key]; })
+      .filter(function (value) { return typeof value === 'number'; });
+    if (values.length < 2) continue;
+
+    const list = values.map(fmt).join(', ');
+    let explanation;
+
+    if (fn === 'СУММ') {
+      explanation = 'Числа диапазона <code>' + range.ref + '</code>: ' + list +
+        '. Их сумма — <b>' + fmt(answer) + '</b>.';
+    } else if (fn === 'МИН' || fn === 'МАКС') {
+      explanation = 'Числа диапазона <code>' + range.ref + '</code>: ' + list +
+        '. ' + (fn === 'МИН' ? 'Наименьшее' : 'Наибольшее') + ' из них — <b>' + fmt(answer) + '</b>.';
+    } else if (fn === 'СЧЁТ') {
+      explanation = 'В диапазоне <code>' + range.ref + '</code> числа: ' + list +
+        '. Пустых ячеек: ' + blankCount + '. СЧЁТ учитывает только числовые ячейки — <b>' +
+        fmt(answer) + '</b>.';
+    } else {
+      const sum = values.reduce(function (acc, value) { return acc + value; }, 0);
+      explanation = 'В диапазоне <code>' + range.ref + '</code>: ' + list +
+        '. Сумма — ' + fmt(sum) + ', чисел — ' + values.length + '. СРЗНАЧ = ' +
+        fmt(sum) + ' ÷ ' + values.length + ' = <b>' + fmt(answer) + '</b>.' +
+        (blankCount ? ' Пустые ячейки не учитываются.' : '');
+    }
+
+    const task = {
+      type: 'range',
+      kind: 'input',
+      prompt: 'Вычислите значение формулы с функцией <b>' + fn + '</b>.',
+      grid: grid,
+      highlights: range.keys,
+      formulaDisplay: formula,
+      answer: answer,
+      answerFormula: formula,
+      explanation: explanation,
+      hint: fn === 'СЧЁТ'
+        ? 'Пустые ячейки СЧЁТ не считает — только числа.'
+        : fn === 'СРЗНАЧ'
+          ? 'СРЗНАЧ = сумма чисел ÷ их количество. Пустые ячейки не в счёт.'
+          : 'Функция обрабатывает все числа указанного диапазона.'
+    };
+
+    if (!Number.isInteger(answer) || answer < 0) {
+      if (!fallback) fallback = task;
+      continue;
+    }
+    return task;
+  }
+
+  return fallback;
+}
+
+/* --- 3. Две функции в одной формуле --- */
+function genCombo() {
+  const combos = [
+    ['СУММ', 'МАКС', '+'],
+    ['МИН', 'МАКС', '+'],
+    ['СУММ', 'МИН', '-'],
+    ['СУММ', 'СРЗНАЧ', '-'],
+    ['СУММ', 'СЧЁТ', '+'],
+    ['МАКС', 'СРЗНАЧ', '+']
+  ];
+  let fallback = null;
+
+  for (let attempt = 0; attempt < 80; attempt++) {
+    const grid = makeGrid(1, 9);
+    const combo = pick(combos);
+    const r1 = randomRange(randInt(3, 4), Math.random() < 0.6);
+    const r2 = randomRange(randInt(3, 4), Math.random() < 0.6);
+
+    if (combo[0] === 'СРЗНАЧ') adjustAverage(grid, r1);
+    if (combo[1] === 'СРЗНАЧ') adjustAverage(grid, r2);
+    if (combo[0] === 'СЧЁТ') grid[pick(r1.keys)] = null;
+    if (combo[1] === 'СЧЁТ') grid[pick(r2.keys)] = null;
+
+    const f1 = combo[0] + '(' + r1.ref + ')';
+    const f2 = combo[1] + '(' + r2.ref + ')';
+    const formula = '=' + f1 + combo[2] + f2;
+
+    let v1, v2, answer;
+    try {
+      v1 = evalFormula('=' + f1, grid);
+      v2 = evalFormula('=' + f2, grid);
+      answer = evalFormula(formula, grid);
+    } catch (e) { continue; }
+
+    const task = {
+      type: 'combo',
+      kind: 'input',
+      prompt: 'В формуле две функции. Вычислите значение и введите ответ.',
+      grid: grid,
+      highlights: r1.keys.concat(r2.keys),
+      formulaDisplay: formula,
+      answer: answer,
+      answerFormula: formula,
+      explanation: '<code>' + f1 + '</code> = ' + fmt(v1) + ', <code>' + f2 + '</code> = ' +
+        fmt(v2) + '. ' + fmt(v1) + ' ' + (combo[2] === '+' ? '+' : '−') + ' ' + fmt(v2) +
+        ' = <b>' + fmt(answer) + '</b>.' +
+        ((combo[0] === 'СЧЁТ' || combo[1] === 'СЧЁТ') ? ' СЧЁТ учитывает только ячейки с числами.' : '') +
+        ((combo[0] === 'СРЗНАЧ' || combo[1] === 'СРЗНАЧ') ? ' СРЗНАЧ — сумма чисел, делённая на их количество.' : ''),
+      hint: 'Сначала вычислите каждую функцию отдельно, потом выполните действие между ними.'
+    };
+
+    const good = Number.isInteger(answer) && answer > 0 && answer <= 160 &&
+      (combo[2] === '+' || answer !== 0);
+
+    if (!good) {
+      if (!fallback && Number.isInteger(answer) && answer >= 0) fallback = task;
+      continue;
+    }
+    return task;
+  }
+
+  return fallback;
+}
+
+/* --- 4. Логическая функция ЕСЛИ --- */
+function genIf() {
+  const keys = allKeys();
+  let fallback = null;
+
+  for (let attempt = 0; attempt < 80; attempt++) {
+    const grid = makeGrid(1, 9);
+    const pair = shuffle(keys).slice(0, 2);
+    const a = pair[0], b = pair[1];
+    const type = randInt(0, 5);
+
+    let condExpr, yesExpr, noExpr, condDisplay, extra = '';
+    let highlightKeys = [];
+
+    if (type === 0) {
+      condExpr = a + '>' + b; yesExpr = a + '-' + b; noExpr = a + '+' + b;
+      condDisplay = fmt(grid[a]) + ' > ' + fmt(grid[b]);
+    } else if (type === 1) {
+      condExpr = a + '<=' + b; yesExpr = a + '*2'; noExpr = b + '+1';
+      condDisplay = fmt(grid[a]) + ' ≤ ' + fmt(grid[b]);
+    } else if (type === 2) {
+      if (Math.random() < 0.45) grid[b] = grid[a];
+      condExpr = a + '=' + b; yesExpr = a + '*3'; noExpr = a + '+' + b;
+      condDisplay = fmt(grid[a]) + ' = ' + fmt(grid[b]);
+    } else if (type === 3) {
+      condExpr = a + '*2>' + b; yesExpr = a + '+' + b; noExpr = b + '-' + a;
+      condDisplay = fmt(grid[a]) + ' · 2 > ' + fmt(grid[b]);
+    } else if (type === 4) {
+      const r1 = randomRange(randInt(3, 4), true);
+      const r2 = randomRange(randInt(3, 4), true);
+      const s1 = evalFormula('=СУММ(' + r1.ref + ')', grid);
+      const s2 = evalFormula('=СУММ(' + r2.ref + ')', grid);
+      condExpr = 'СУММ(' + r1.ref + ')>СУММ(' + r2.ref + ')';
+      yesExpr = 'СУММ(' + r1.ref + ')';
+      noExpr = 'СУММ(' + r2.ref + ')';
+      condDisplay = 'СУММ(' + r1.ref + ') = ' + fmt(s1) + ', СУММ(' + r2.ref + ') = ' + fmt(s2);
+      highlightKeys = r1.keys.concat(r2.keys);
+      extra = ' Сравниваем суммы двух диапазонов.';
+    } else {
+      condExpr = a + '<>' + b; yesExpr = a + '*' + b; noExpr = '0';
+      condDisplay = fmt(grid[a]) + ' ≠ ' + fmt(grid[b]);
+    }
+
+    const formula = '=ЕСЛИ(' + condExpr + '; ' + yesExpr + '; ' + noExpr + ')';
+    let answer, condition;
+    try {
+      answer = evalFormula(formula, grid);
+      condition = evalFormula('=' + condExpr, grid);
+    } catch (e) { continue; }
+
+    const isTrue = condition !== 0;
+    const chosenExpr = isTrue ? yesExpr : noExpr;
+    const chosenSub = substitute(chosenExpr, grid);
+
+    let explanation;
+    if (type === 4) {
+      explanation = 'Сравниваем суммы: ' + escapeHTML(condDisplay) + '. Условие ' +
+        (isTrue ? 'истинно' : 'ложно') + ', значит берём ' + (isTrue ? 'второй' : 'третий') +
+        ' аргумент — <b>' + fmt(answer) + '</b>.';
+    } else {
+      explanation = 'Подставляем числа в условие: <code>' + escapeHTML(condDisplay) + '</code> — ' +
+        (isTrue ? 'истинно' : 'ложно') + '. Поэтому выполняется ' + (isTrue ? 'второй' : 'третий') +
+        ' аргумент: <code>' + escapeHTML(chosenExpr) + '</code> → <code>' +
+        escapeHTML(chosenSub) + '</code> = <b>' + fmt(answer) + '</b>.' + extra;
+    }
+
+    if (!highlightKeys.length) {
+      highlightKeys = unique(formula.match(/\$?[A-Z]\$?\d+/g) || []).map(refKey);
+    }
+
+    const task = {
+      type: 'if',
+      kind: 'input',
+      prompt: 'Вычислите значение формулы с функцией <b>ЕСЛИ</b>.',
+      grid: grid,
+      highlights: highlightKeys,
+      formulaDisplay: formula,
+      answer: answer,
+      answerFormula: formula,
+      explanation: explanation,
+      hint: 'Сначала вычисляется условие, затем выполняется только одна из двух ветвей ЕСЛИ.'
+    };
+
+    if (!Number.isInteger(answer) || answer < 0 || answer > 160) {
+      if (!fallback) fallback = task;
+      continue;
+    }
+    return task;
+  }
+
+  return fallback;
+}
+
+/* --- 5. Относительные и абсолютные ссылки (копирование) --- */
+function genCopy() {
+  const bases = [
+    '=A2*$B$1',
+    '=A2+$B$1',
+    '=B2*$B$1-A2',
+    '=A2*$B$1+B2',
+    '=$A$2+B2',
+    '=A2*B$1+B2',
+    '=$A$2*2+B2'
+  ];
+  let fallback = null;
+
+  for (let attempt = 0; attempt < 60; attempt++) {
+    const grid = makeGrid(1, 9);
+    grid['C2'] = null;
+    grid['C3'] = null;
+
+    const base = pick(bases);
+    const shifted = shiftFormula(base, 1, 0);
+
+    let answer;
+    try { answer = evalFormula(shifted, grid); } catch (e) { continue; }
+    if (!Number.isInteger(answer) || answer < 0) continue;
+
+    const candidates = [];
+    function collect(formula) {
+      try {
+        const value = evalFormula(formula, grid);
+        if (Number.isFinite(value) && Number.isInteger(value) && value >= 0) candidates.push(value);
+      } catch (e) { /* вариант не подходит */ }
+    }
+    collect(base);
+    collect(shiftFormula(base, 1, 1));
+    collect(shiftFormula(base, -1, 0));
+    collect(shiftFormula(base.replace(/\$/g, ''), 1, 0));
+
+    const wrongValues = [];
+    candidates.forEach(function (value) {
+      if (value !== answer && wrongValues.indexOf(value) === -1) wrongValues.push(value);
+    });
+    let guard = 0;
+    while (wrongValues.length < 3 && guard++ < 100) {
+      const candidate = answer + pick([-6, -4, -3, -2, -1, 1, 2, 3, 4, 6]);
+      if (candidate >= 0 && candidate !== answer && wrongValues.indexOf(candidate) === -1) {
+        wrongValues.push(candidate);
+      }
+    }
+
+    const options = shuffle(
+      [{ text: fmt(answer), correct: true }].concat(
+        wrongValues.slice(0, 3).map(function (value) {
+          return { text: fmt(value), correct: false };
+        })
+      )
+    );
+
+    const refs = unique(base.match(/\$?[A-Z]\$?\d+/g) || []);
+    const mapping = refs.map(function (ref) {
+      const next = shiftFormula(ref, 1, 0);
+      return next === ref
+        ? '<code>' + ref + '</code> не меняется'
+        : '<code>' + ref + '</code> → <code>' + next + '</code>';
+    }).join(', ');
+
+    const shiftedSub = substitute(shifted, grid);
+    const explanation = 'При копировании на одну строку вниз относительные ссылки сдвигаются, ' +
+      'а абсолютные (со знаком $) остаются на месте: ' + mapping + '. Новая формула: <code>' +
+      escapeHTML(shifted) + '</code> → <code>' + escapeHTML(shiftedSub) + '</code> = <b>' +
+      fmt(answer) + '</b>.';
+
+    const task = {
+      type: 'copy',
+      kind: 'choice',
+      prompt: 'Формулу из ячейки C2 скопировали на строку ниже — в C3. Какое значение будет в ячейке <b>C3</b>?',
+      grid: grid,
+      highlights: refs.map(refKey),
+      formulaDisplay: 'C2: ' + base,
+      sourceCell: 'C2',
+      targetCell: 'C3',
+      answer: answer,
+      answerFormula: shifted,
+      options: options,
+      explanation: explanation,
+      hint: 'Ссылка со знаком $ при копировании не смещается: $B$1 останется $B$1, а A2 превратится в A3.'
+    };
+
+    if (!Number.isInteger(answer) || answer < 0) {
+      if (!fallback) fallback = task;
+      continue;
+    }
+    return task;
+  }
+
+  return fallback;
+}
+
+const TASK_TYPES = [
+  { type: 'formula', name: 'Значение формулы', weight: 24, gen: genFormula },
+  { type: 'range', name: 'Функции', weight: 20, gen: genRangeFunc },
+  { type: 'combo', name: 'Две функции', weight: 12, gen: genCombo },
+  { type: 'if', name: 'Функция ЕСЛИ', weight: 16, gen: genIf },
+  { type: 'copy', name: 'Копирование ссылок', weight: 28, gen: genCopy }
+];
+
+function chooseType() {
+  let pool = TASK_TYPES.filter(function (item) {
+    return item.type !== state.lastType;
+  });
+  if (!pool.length) pool = TASK_TYPES;
+
+  const total = pool.reduce(function (acc, item) { return acc + item.weight; }, 0);
+  let roll = Math.random() * total;
+  for (let i = 0; i < pool.length; i++) {
+    roll -= pool[i].weight;
+    if (roll < 0) return pool[i];
+  }
+  return pool[pool.length - 1];
+}
+
+function makeTask() {
+  const choice = chooseType();
+  state.lastType = choice.type;
+  const task = choice.gen();
+  task.typeName = choice.name;
+  return task;
+}
+
+/* ============================================================
+   Отрисовка и логика тренажёра
+   ============================================================ */
+function sheetHTML(task) {
+  const highlighted = new Set(task.highlights || []);
+  let html = '<table class="sheet"><thead><tr><th class="corner" aria-hidden="true"></th>';
+
+  COLS.forEach(function (col) {
+    html += '<th scope="col">' + col + '</th>';
+  });
+  html += '</tr></thead><tbody>';
+
+  for (let row = 1; row <= ROWS; row++) {
+    html += '<tr><th scope="row" class="rowhead">' + row + '</th>';
+    COLS.forEach(function (col) {
+      const key = col + row;
+      let cls = '';
+      let content = '';
+
+      if (task.sourceCell === key) {
+        cls = 'formula-cell';
+        content = 'fx';
+      } else if (task.targetCell === key) {
+        cls = 'target-cell';
+        content = '?';
+      } else {
+        const value = task.grid[key];
+        content = typeof value === 'number' ? fmt(value) : '';
+        if (highlighted.has(key)) cls = 'hl';
+      }
+
+      html += '<td class="' + cls.trim() + '">' + content + '</td>';
+    });
+    html += '</tr>';
+  }
+
+  html += '</tbody></table>';
+  return html;
+}
+
+function renderTask(task) {
+  el.label.textContent = 'Задание ' + state.number + ' · ' + task.typeName;
+  el.question.innerHTML = task.prompt;
+  el.tableWrap.innerHTML = sheetHTML(task);
+  el.formulaBar.innerHTML = '<span class="fx">fx</span><span class="formula-text">' +
+    escapeHTML(task.formulaDisplay) + '</span>';
+  el.feedback.className = 'feedback';
+  el.feedback.innerHTML = '';
+  el.hint.textContent = task.hint;
+  el.checkBtn.disabled = false;
+  el.input = null;
+
+  if (task.kind === 'input') {
+    el.answerWrap.innerHTML = '<input type="text" id="answerInput" autocomplete="off" ' +
+      'spellcheck="false" inputmode="decimal" placeholder="Ваш ответ" aria-label="Ответ">';
+    el.input = document.getElementById('answerInput');
+    if (el.input) {
+      el.input.addEventListener('input', function () {
+        el.input.classList.remove('wrong');
+      });
+      if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+        el.input.focus({ preventScroll: true });
+      }
+    }
+  } else {
+    el.answerWrap.innerHTML = task.options.map(function (option, index) {
+      return '<button type="button" class="option" data-index="' + index + '">' +
+        escapeHTML(option.text) + '</button>';
+    }).join('');
+  }
+}
+
+function parseAnswer(raw) {
+  const text = String(raw).trim().replace(/\s+/g, '').replace(',', '.');
+  if (!/^-?\d+(\.\d+)?$/.test(text)) return null;
+  return parseFloat(text);
+}
+
+function setFeedback(kind, head, explanation) {
+  el.feedback.className = 'feedback ' + kind;
+  el.feedback.innerHTML = head + (explanation ? '<span class="explain">' + explanation + '</span>' : '');
+}
+
+function updateStats() {
+  el.sScore.textContent = state.score;
+  el.sWrong.textContent = state.wrong;
+  el.sStreak.textContent = state.streak;
+  el.sTask.textContent = state.number;
+}
+
+function check() {
+  const task = state.task;
+  if (!task || state.answered) return;
+
+  let correct;
+
+  if (task.kind === 'input') {
+    const value = parseAnswer(el.input ? el.input.value : '');
+    if (value === null) {
+      setFeedback('info', 'Введите число — например, <b>12</b> или <b>2,5</b>.', '');
+      if (el.input) el.input.focus({ preventScroll: true });
+      return;
+    }
+    correct = Math.abs(value - task.answer) < 0.005;
+    state.answered = true;
+    el.input.disabled = true;
+    el.input.classList.add(correct ? 'correct' : 'wrong');
+  } else {
+    if (state.selected < 0) {
+      setFeedback('info', 'Сначала выберите один из вариантов ответа.', '');
+      return;
+    }
+    state.answered = true;
+    correct = !!task.options[state.selected].correct;
+    const buttons = el.answerWrap.querySelectorAll('.option');
+    Array.prototype.forEach.call(buttons, function (button, index) {
+      button.disabled = true;
+      button.classList.remove('selected');
+      if (task.options[index].correct) button.classList.add('correct');
+      else if (index === state.selected) button.classList.add('wrong');
+    });
+  }
+
+  if (correct) {
+    state.score++;
+    state.streak++;
+    setFeedback('ok', '✅ Верно! Ответ: <strong>' + fmt(task.answer) + '</strong>', task.explanation);
+  } else {
+    state.wrong++;
+    state.streak = 0;
+    setFeedback('err', '❌ Неверно. Верный ответ: <strong>' + fmt(task.answer) + '</strong>', task.explanation);
+  }
+
+  el.checkBtn.disabled = true;
+  el.hint.textContent = task.hint + ' Нажмите «Новое задание» или Enter, чтобы продолжить.';
+  updateStats();
+}
+
+function onAnswerClick(event) {
+  const button = event.target.closest ? event.target.closest('.option') : null;
+  if (!button || state.answered) return;
+
+  state.selected = Number(button.dataset.index);
+  const buttons = el.answerWrap.querySelectorAll('.option');
+  Array.prototype.forEach.call(buttons, function (item, index) {
+    item.classList.toggle('selected', index === state.selected);
+  });
+
+  if (el.feedback.classList.contains('info')) {
+    el.feedback.className = 'feedback';
+    el.feedback.innerHTML = '';
+  }
+}
+
+function newTask() {
+  state.number++;
+  state.answered = false;
+  state.selected = -1;
+  state.task = makeTask();
+  renderTask(state.task);
+  updateStats();
+}
+
+function resetAll() {
+  state.number = 0;
+  state.score = 0;
+  state.wrong = 0;
+  state.streak = 0;
+  state.lastType = null;
+  newTask();
+}
+
+function onKeyDown(event) {
+  if (event.key !== 'Enter') return;
+  const tag = event.target && event.target.tagName;
+  if (tag === 'BUTTON' || tag === 'TEXTAREA') return;
+  if (!state.task) return;
+  event.preventDefault();
+  if (state.answered) newTask();
+  else check();
+}
+
+function initApp() {
+  el.label = document.getElementById('taskLabel');
+  el.question = document.getElementById('taskQuestion');
+  el.tableWrap = document.getElementById('tableWrap');
+  el.formulaBar = document.getElementById('formulaBar');
+  el.answerWrap = document.getElementById('answerWrap');
+  el.feedback = document.getElementById('feedback');
+  el.hint = document.getElementById('hint');
+  el.checkBtn = document.getElementById('checkBtn');
+  el.newBtn = document.getElementById('newBtn');
+  el.resetBtn = document.getElementById('resetBtn');
+  el.sScore = document.getElementById('sScore');
+  el.sWrong = document.getElementById('sWrong');
+  el.sStreak = document.getElementById('sStreak');
+  el.sTask = document.getElementById('sTask');
+  el.input = null;
+
+  el.checkBtn.addEventListener('click', check);
+  el.newBtn.addEventListener('click', newTask);
+  el.resetBtn.addEventListener('click', resetAll);
+  el.answerWrap.addEventListener('click', onAnswerClick);
+  document.addEventListener('keydown', onKeyDown);
+
+  resetAll();
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    evalFormula: evalFormula,
+    shiftFormula: shiftFormula,
+    rangeKeys: rangeKeys,
+    tokenize: tokenize,
+    makeTask: makeTask,
+    fmt: fmt
+  };
+}
+
+if (typeof document !== 'undefined' && document.getElementById('taskLabel')) {
+  initApp();
+}
+</script>
+</body>
+</html>

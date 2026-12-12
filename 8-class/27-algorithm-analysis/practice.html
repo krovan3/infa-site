@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анализ алгоритмов — 8 класс · Информатика</title>
+<meta name="description" content="Определение результата работы алгоритма и подбор входных данных под ответ.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Анализ алгоритмов</div>
+  <div class="ph-sub">§ 7.3 · 8 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 8 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Анализ алгоритмов</h1>
+<p class="subtitle">§ 7.3 · 8 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на анализ не нужно запускать программу. Возьмите лист, выпишите значения переменных после каждого шага — и ответ найдётся сам.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Что выведет программа?</p>
+<pre><code>s = 0
+for i in range(1, 7):
+    if i % 3 == 0:
+        s += i
+print(s)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вывод: <code>9</code>.</p>
+<p>Трассировка: из чисел 1, 2, 3, 4, 5, 6 на 3 делятся только 3 и 6, поэтому <code>s</code> меняется дважды: 0 → 3 → 9. Остальные шаги условие <code>i % 3 == 0</code> ложно, и тело <code>if</code> пропускается.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Что выведет программа? Объясните, почему не 10.</p>
+<pre><code>x = 20
+while x &gt; 5:
+    x = x // 2
+print(x)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вывод: <code>5</code>.</p>
+<p>Ход: 20 &gt; 5, поэтому <code>x = 20 // 2 = 10</code>; 10 &gt; 5, поэтому <code>x = 10 // 2 = 5</code>; теперь условие <code>5 &gt; 5</code> ложно, и цикл заканчивается.</p>
+<p>Число 10 не выводится, потому что после его получения цикл делает ещё один оборот: условие проверяется <b>перед</b> каждым повторением.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Программа считает чётные числа. Подберите все такие <code>n</code>, при которых она выведет 7.</p>
+<pre><code>n = int(input(&quot;n: &quot;))
+count = 0
+for i in range(1, n + 1):
+    if i % 2 == 0:
+        count += 1
+print(count)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Подходят <b>n = 14 и n = 15</b>.</p>
+<p>Среди чисел от 1 до 14 семь чётных: 2, 4, 6, 8, 10, 12, 14. Число 15 нечётное, поэтому количество чётных не меняется. Уже при n = 16 счётчик станет равен 8.</p>
+<p>Ответ не единственный — это нормально для обратной задачи: важно указать все подходящие варианты.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Сколько шагов сделает каждый цикл?</p>
+<pre><code>for i in range(3, 30, 4):
+    print(i)
+
+i = 1
+count = 0
+while i &lt;= 50:
+    count += 1
+    i += 7
+print(count)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Первый цикл выведет 3, 7, 11, 15, 19, 23, 27 — всего <b>7</b> чисел. Следующее значение 31 уже выходит за границу <code>stop = 30</code>.</p>
+<p>Второй цикл: 1, 8, 15, 22, 29, 36, 43, 50 — последнее значение ещё удовлетворяет условию <code>i &lt;= 50</code>. Значит <code>count</code> равен <b>8</b>, а после шага <code>i = 57</code> цикл завершается.</p>
+<p>Проверка по формуле: (50 − 1) ÷ 7 + 1 = 8.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Сколько раз выполнится команда <code>k += 1</code>?</p>
+<pre><code>k = 0
+for i in range(3):
+    for j in range(3):
+        if i != j:
+            k += 1
+print(k)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вывод: <code>6</code>.</p>
+<p>Внешний цикл делает 3 шага и внутренний тоже 3, то есть всего 3 × 3 = 9 пар. Пары с одинаковыми индексами (0, 0), (1, 1) и (2, 2) не проходят условие <code>i != j</code>. Остаётся 9 − 3 = 6 пар, на каждой из них <code>k</code> увеличивается на единицу.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Найдите ошибку: программа должна найти сумму чисел от 1 до 5, а выводит 5.</p>
+<pre><code>total = 0
+for i in range(1, 6):
+    total = 0
+    total += i
+print(total)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Накопитель обнуляется <b>внутри</b> цикла, поэтому на каждом шаге сумма начинается заново. На последнем шаге <code>total</code> равен 0 + 5 = 5 — это и печатается.</p>
+<p>Правильный вариант: строку <code>total = 0</code> нужно поставить до цикла.</p>
+<pre><code>total = 0
+for i in range(1, 6):
+    total += i
+print(total)</code></pre>
+<p>Теперь ответ <code>15</code>: 1 + 2 + 3 + 4 + 5.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Программа вывела ровно 4 строки. Какие числа мог ввести пользователь?</p>
+<pre><code>n = int(input(&quot;n: &quot;))
+while n &gt; 0:
+    print(n % 10)
+    n = n // 10</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Подходит любое <b>четырёхзначное</b> число от 1000 до 9999, например 2024.</p>
+<p>На каждом шаге <code>n % 10</code> печатает последнюю цифру, а <code>n // 10</code> отбрасывает её. Значит цикл делает столько оборотов, сколько цифр в числе. Для 2024 вывод будет 4, 2, 0, 2 — четыре строки.</p>
+<p>Трёхзначное число дало бы 3 строки, пятизначное — 5. Число 0 не даст ни одной строки: условие <code>0 &gt; 0</code> сразу ложно.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Оцените, сколько раз выполнится тело цикла, если <code>n = 100</code>.</p>
+<pre><code>n = 100
+count = 0
+while n &gt; 1:
+    n = n // 2
+    count += 1
+print(count)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вывод: <code>6</code>.</p>
+<p>Значения <code>n</code>: 100 → 50 → 25 → 12 → 6 → 3 → 1. Шесть делений, после которых условие <code>n &gt; 1</code> становится ложным.</p>
+<p>Обратите внимание на шаг 25 → 12: 25 // 2 = 12, остаток 1 отбрасывается, поэтому 25.5 не появляется. Шесть шагов — это примерно log₂ 100: показатель степени, в которую нужно возвести 2, чтобы получить 100.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если трассировка «не сходится», проверьте три места: границы <code>range</code>, положение <code>total = 0</code> относительно цикла и отступ у <code>print</code>. И не забывайте: <code>n // 10</code> отбрасывает последнюю цифру, <code>n % 10</code> её возвращает — эти две операции чаще всего и нужны в задачах на разбор кода.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../26-classic-algorithms/theory.html"><span class="dir">Предыдущая тема</span>Классические алгоритмы</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

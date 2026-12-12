@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр: Python — что выведет программа</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --accent: #38bdf8;
+    --good: #34d399;
+    --bad: #f87171;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --dim: #64748b;
+    --line: rgba(148, 163, 184, 0.18);
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    min-height: 100vh;
+    color: var(--text);
+    background:
+      radial-gradient(900px 520px at 10% -12%, rgba(56, 189, 248, 0.14), transparent 60%),
+      radial-gradient(800px 500px at 90% -2%, rgba(52, 211, 153, 0.10), transparent 55%),
+      linear-gradient(140deg, #0b1220 0%, #0f172a 45%, #111c33 100%);
+    background-attachment: scroll;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(14px, 2.4vw, 20px);
+    padding: clamp(14px, 3vw, 28px) clamp(12px, 3vw, 24px) 44px;
+  }
+  a.back {
+    align-self: flex-start;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 2px;
+    transition: color 0.2s;
+  }
+  a.back:hover { color: var(--accent); }
+  h1 {
+    max-width: 720px;
+    font-size: clamp(20px, 4.2vw, 34px);
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.2;
+    background: linear-gradient(90deg, #38bdf8, #a78bfa 55%, #34d399);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: var(--dim);
+    text-align: center;
+    letter-spacing: 0.3px;
+    margin-top: -10px;
+  }
+  .topics {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .topics button {
+    background: rgba(30, 41, 59, 0.75);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s, border-color 0.18s;
+  }
+  .topics button:hover { color: #e2e8f0; border-color: rgba(56, 189, 248, 0.45); }
+  .topics button.active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: var(--accent);
+    color: #e0f2fe;
+    font-weight: 700;
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(14px, 4vw, 36px);
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px clamp(16px, 4vw, 32px);
+  }
+  .stat { text-align: center; min-width: 62px; }
+  .stat-value {
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 800;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-value.good { color: var(--good); }
+  .stat-value.bad { color: var(--bad); }
+  .stat-value.accent { color: var(--accent); }
+  .stat-label {
+    margin-top: 4px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .task-card {
+    width: 100%;
+    max-width: 720px;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(11, 18, 32, 0.94));
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: clamp(18px, 3.4vw, 30px);
+    box-shadow: 0 24px 60px -34px rgba(0, 0, 0, 0.95);
+  }
+  .task-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .task-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .task-num { font-size: 12px; color: var(--dim); }
+  .task-question {
+    font-size: clamp(15px, 2.4vw, 17px);
+    color: #cbd5e1;
+    margin-bottom: 14px;
+  }
+  .code-wrap {
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    border-radius: 14px;
+    background: #070e1c;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .code-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    background: rgba(56, 189, 248, 0.07);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  }
+  .code-bar .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .code-bar .lang {
+    margin-left: auto;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  pre.code {
+    margin: 0;
+    padding: 16px 18px;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #e2e8f0;
+    -webkit-overflow-scrolling: touch;
+  }
+  pre.code code { display: block; font: inherit; white-space: pre; }
+  .c-kw { color: #38bdf8; }
+  .c-str { color: #34d399; }
+  .c-num { color: #fbbf24; }
+  .c-com { color: #64748b; font-style: italic; }
+  .input-label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 6px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 54px;
+    max-height: 220px;
+    padding: 12px 14px;
+    background: rgba(2, 6, 23, 0.65);
+    border: 2px solid rgba(148, 163, 184, 0.28);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 16px;
+    line-height: 1.5;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+  textarea:focus {
+    border-color: var(--accent);
+    background: rgba(2, 6, 23, 0.85);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+  }
+  textarea.correct {
+    border-color: var(--good);
+    background: rgba(52, 211, 153, 0.08);
+    box-shadow: none;
+  }
+  textarea.wrong {
+    border-color: var(--bad);
+    background: rgba(248, 113, 113, 0.08);
+    animation: shake 0.35s;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    75% { transform: translateX(7px); }
+  }
+  .enter-note {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--dim);
+  }
+  .enter-note b { color: var(--muted); font-weight: 600; }
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  button.primary {
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    color: #04121f;
+    border: none;
+    padding: 13px 26px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+  }
+  button.primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -8px rgba(56, 189, 248, 0.55);
+  }
+  button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.ghost {
+    background: rgba(148, 163, 184, 0.1);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+    padding: 13px 18px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+  button.ghost:hover {
+    background: rgba(148, 163, 184, 0.18);
+    color: #ffffff;
+    border-color: rgba(148, 163, 184, 0.4);
+  }
+  .feedback {
+    margin-top: 18px;
+    min-height: 24px;
+    font-size: 15px;
+    font-weight: 600;
+    word-break: break-word;
+  }
+  .feedback.ok { color: var(--good); }
+  .feedback.err { color: var(--bad); }
+  .feedback.note { color: var(--muted); font-weight: 500; }
+  .expected {
+    margin-top: 10px;
+    padding: 12px 14px;
+    background: rgba(248, 113, 113, 0.08);
+    border: 1px solid rgba(248, 113, 113, 0.28);
+    border-radius: 10px;
+    color: #fecaca;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-x: auto;
+  }
+  .feedback-hint {
+    margin-top: 10px;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--dim);
+  }
+  .hint {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.18);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .hint .tip { display: block; margin-top: 6px; color: var(--dim); font-size: 12.5px; }
+  .foot { font-size: 12px; color: rgba(100, 116, 139, 0.8); text-align: center; }
+  @media (max-width: 520px) {
+    .actions { grid-template-columns: 1fr 1fr; }
+    .actions .primary { grid-column: 1 / -1; }
+  }
+  @media (max-width: 400px) {
+    pre.code { font-size: 12.5px; padding: 12px; }
+    .stats { gap: 14px; padding: 12px 14px; }
+    .stat { min-width: 56px; }
+    h1 { font-size: 20px; }
+    .topics button { padding: 7px 11px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+  <a href="../index.html" class="back">← На главную</a>
+  <h1>🐍 Python: что выведет программа</h1>
+  <p class="subtitle">8–9 класс · алгоритмы и программирование</p>
+
+  <div class="topics" id="topics">
+    <button data-topic="all" class="active">Все темы</button>
+    <button data-topic="arith">Арифметика</button>
+    <button data-topic="strings">Строки</button>
+    <button data-topic="lists">Списки</button>
+    <button data-topic="loops">Циклы</button>
+    <button data-topic="cond">Условия</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-value good" id="sRight">0</div><div class="stat-label">Верно</div></div>
+    <div class="stat"><div class="stat-value bad" id="sWrong">0</div><div class="stat-label">Ошибок</div></div>
+    <div class="stat"><div class="stat-value accent" id="sStreak">0</div><div class="stat-label">Серия</div></div>
+  </div>
+
+  <section class="task-card">
+    <div class="task-head">
+      <span class="task-label" id="taskLabel">Арифметика</span>
+      <span class="task-num" id="taskNum">Задание 1</span>
+    </div>
+    <p class="task-question">Что выведет эта программа?</p>
+
+    <div class="code-wrap">
+      <div class="code-bar" aria-hidden="true">
+        <span class="dot" style="background:#f87171"></span>
+        <span class="dot" style="background:#fbbf24"></span>
+        <span class="dot" style="background:#34d399"></span>
+        <span class="lang">Python</span>
+      </div>
+      <pre class="code"><code id="code"></code></pre>
+    </div>
+
+    <label class="input-label" for="answer">Вывод программы</label>
+    <textarea id="answer" rows="2" spellcheck="false" autocomplete="off"
+      autocapitalize="off" placeholder="Запишите то, что напечатает программа (без кавычек)"></textarea>
+    <div class="enter-note"><b>Enter</b> — проверить · <b>Shift + Enter</b> — новая строка</div>
+
+    <div class="actions">
+      <button class="primary" id="checkBtn">Проверить</button>
+      <button class="ghost" id="newBtn">Новое задание</button>
+      <button class="ghost" id="resetBtn">Заново</button>
+    </div>
+
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+    <div class="hint">
+      💡 Подсказка: выполняйте построчно, записывайте значения переменных.
+      <span class="tip" id="tip"></span>
+    </div>
+  </section>
+
+  <footer class="foot">Тренажёр для школьного курса информатики</footer>
+
+<script>
+'use strict';
+
+/* ================= Python-семантика на JavaScript ================= */
+const ri = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const pick = arr => arr[ri(0, arr.length - 1)];
+const fdiv = (a, b) => Math.floor(a / b);                 // Python: a // b
+const pmod = (a, b) => a - Math.floor(a / b) * b;         // Python: a % b
+const chars = s => [...s];
+const pyChar = (s, i) => {                                // отрицательные индексы
+  const arr = chars(s);
+  return i < 0 ? arr[arr.length + i] : arr[i];
+};
+const sliceStr = (s, a, b) => chars(s).slice(a, b).join('');
+const reverse = s => chars(s).reverse().join('');
+const sumOf = arr => arr.reduce((x, y) => x + y, 0);
+const normText = t => String(t)
+  .replace(/\r\n?/g, '\n')
+  .split('\n')
+  .map(line => line.replace(/[ \t]+/g, ' ').trim())
+  .join('\n')
+  .replace(/^\n+|\n+$/g, '');
+
+/* ================= генераторы заданий ================= */
+const INDEX_WORDS = ['питон', 'строка', 'алгоритм', 'программа', 'информатика', 'команда', 'таблица', 'модель', 'система', 'память'];
+const SLICE_WORDS = ['алгоритм', 'программа', 'информатика', 'переменная', 'клавиатура', 'библиотека', 'множество'];
+const ADD_WORDS = [['язык', 'и'], ['дом', 'а'], ['стол', 'ы'], ['кот', 'ы'], ['лес', 'а'], ['сад', 'ы'], ['мир', 'ы'], ['год', 'а']];
+
+function tDivRem() {
+  const a = ri(18, 64), b = ri(3, 9);
+  const q = fdiv(a, b), r = pmod(a, b);
+  return {
+    code: `a = ${a}\nb = ${b}\nprint(a // b)\nprint(a % b)\nprint(a // b * b + a % b)`,
+    answer: [q, r, a].join('\n'),
+    tip: '// отбрасывает дробную часть, % даёт остаток от деления.'
+  };
+}
+
+function tPowers() {
+  const base = pick([2, 2, 3]);
+  const e = ri(4, base === 2 ? 8 : 5);
+  const p = Math.pow(base, e);
+  const c = ri(50, 140), d = ri(3, 9);
+  return {
+    code: `print(${base} ** ${e})\nprint(${base} ** ${e} % 10)\nprint(${c} % ${d})\nprint(${c} // ${d})`,
+    answer: [p, pmod(p, 10), pmod(c, d), fdiv(c, d)].join('\n'),
+    tip: '** — возведение в степень, оно выполняется раньше // и %.'
+  };
+}
+
+function tOrder() {
+  const a = ri(2, 9), b = ri(2, 9), c = ri(2, 6);
+  return {
+    code: `print(${a} + ${b} * ${c})\nprint((${a} + ${b}) * ${c})\nprint(${a} ** 2 - ${b} * ${c})`,
+    answer: [a + b * c, (a + b) * c, a * a - b * c].join('\n'),
+    tip: 'Сначала степень, потом умножение, затем сложение. Скобки меняют порядок.'
+  };
+}
+
+function tDivModExpr() {
+  const x = ri(20, 99), y = ri(3, 9);
+  const q = fdiv(x, y), r = pmod(x, y);
+  return {
+    code: `x = ${x}\ny = ${y}\nprint(x // y + x % y)\nprint((x + y) // y)\nprint(x % y * y)`,
+    answer: [q + r, fdiv(x + y, y), r * y].join('\n'),
+    tip: '// и % вычисляются до сложения; скобки меняют результат.'
+  };
+}
+
+function tStrIndex() {
+  const s = pick(INDEX_WORDS);
+  const i = ri(2, Math.min(4, s.length - 2));
+  return {
+    code: `s = "${s}"\nprint(s[0])\nprint(s[1])\nprint(s[${i}])\nprint(s[-1])\nprint(len(s))`,
+    answer: [pyChar(s, 0), pyChar(s, 1), pyChar(s, i), pyChar(s, -1), s.length].join('\n'),
+    tip: 'Индексы начинаются с нуля, индекс −1 — это последний символ.'
+  };
+}
+
+function tStrSlice() {
+  const s = pick(SLICE_WORDS);
+  const b = ri(2, 4), e = b + ri(2, 3);
+  return {
+    code: `s = "${s}"\nprint(s[${b}:${e}])\nprint(s[:3])\nprint(s[3:])\nprint(s[-3:])`,
+    answer: [sliceStr(s, b, e), sliceStr(s, 0, 3), sliceStr(s, 3), chars(s).slice(-3).join('')].join('\n'),
+    tip: 'Срез s[a:b] берёт символы с a по b−1; границы можно опускать.'
+  };
+}
+
+function tStrOps() {
+  const pair = pick(ADD_WORDS);
+  const w = pair[0], suf = pair[1];
+  return {
+    code: `s = "${w}"\nprint(s + "${suf}")\nprint(s * 2)\nprint(len(s + "${suf}"))\nprint(len(s) * 2)`,
+    answer: [w + suf, w + w, w.length + suf.length, w.length * 2].join('\n'),
+    tip: '+ склеивает строки, * повторяет строку, len возвращает длину.'
+  };
+}
+
+function tStrReverse() {
+  const s = pick(SLICE_WORDS);
+  return {
+    code: `s = "${s}"\nprint(s[::-1])\nprint(s[1:3])\nprint(len(s))`,
+    answer: [reverse(s), sliceStr(s, 1, 3), s.length].join('\n'),
+    tip: 'Шаг −1 в срезе читает строку с конца.'
+  };
+}
+
+function makeList(n, lo, hi) {
+  const out = [];
+  while (out.length < n) {
+    const v = ri(lo, hi);
+    if (!out.includes(v)) out.push(v);
+  }
+  return out;
+}
+
+function tListBasics() {
+  const nums = makeList(5, 1, 40);
+  const last = nums[nums.length - 1];
+  return {
+    code: `nums = [${nums.join(', ')}]\nprint(nums[0])\nprint(nums[-1])\nprint(len(nums))\nprint(sum(nums))\nprint(min(nums))\nprint(max(nums))`,
+    answer: [nums[0], last, nums.length, sumOf(nums), Math.min.apply(null, nums), Math.max.apply(null, nums)].join('\n'),
+    tip: 'Для списков работают те же индексы, что и для строк, плюс sum, min, max, len.'
+  };
+}
+
+function tListSlices() {
+  const nums = makeList(6, 1, 30);
+  const chunk = nums.slice(1, 4);
+  return {
+    code: `nums = [${nums.join(', ')}]\nprint(sum(nums[1:4]))\nprint(min(nums[2:]))\nprint(max(nums[:3]))\nprint(len(nums[1:4]))`,
+    answer: [
+      sumOf(chunk),
+      Math.min.apply(null, nums.slice(2)),
+      Math.max.apply(null, nums.slice(0, 3)),
+      chunk.length
+    ].join('\n'),
+    tip: 'Срез списка даёт новый список — к нему применимы sum, min, max, len.'
+  };
+}
+
+function tForSum() {
+  const start = ri(1, 3), end = start + ri(4, 6);
+  let s = 0;
+  for (let i = start; i < end; i++) s += i * i;
+  return {
+    code: `s = 0\nfor i in range(${start}, ${end}):\n    s = s + i * i\nprint(s)`,
+    answer: String(s),
+    tip: 'range(a, b) даёт числа от a до b−1; тело цикла повторяется для каждого i.'
+  };
+}
+
+function tForPrint() {
+  const start = ri(2, 4), count = ri(3, 5), k = pick([2, 3, 4]);
+  const lines = [];
+  for (let i = 0; i < count; i++) lines.push((start + i) * k);
+  return {
+    code: `for i in range(${start}, ${start + count}):\n    print(i * ${k})`,
+    answer: lines.join('\n'),
+    tip: 'print внутри цикла выводит число на каждой итерации — получится несколько строк.'
+  };
+}
+
+function tForStep() {
+  const start = ri(1, 3), step = ri(2, 3), count = ri(3, 5);
+  const stop = start + step * count;
+  let s = 0;
+  for (let i = start; i < stop; i += step) s += i;
+  return {
+    code: `s = 0\nfor i in range(${start}, ${stop}, ${step}):\n    s = s + i\nprint(s)`,
+    answer: String(s),
+    tip: 'Третий аргумент range — шаг: i увеличивается на ' + step + '.'
+  };
+}
+
+function tWhileHalf() {
+  const n = ri(40, 120), limit = ri(4, 8);
+  let m = n, k = 0;
+  while (m > limit) { m = fdiv(m, 2); k++; }
+  return {
+    code: `n = ${n}\nk = 0\nwhile n > ${limit}:\n    n = n // 2\n    k = k + 1\nprint(n)\nprint(k)`,
+    answer: [m, k].join('\n'),
+    tip: 'Условие проверяется перед каждым шагом; // уменьшает n вдвое.'
+  };
+}
+
+function tWhilePrint() {
+  const start = ri(2, 4), step = ri(2, 3), count = ri(3, 5), k = ri(2, 3);
+  const limit = start + step * (count - 1);
+  const lines = [];
+  for (let i = start; i <= limit; i += step) lines.push(i * k);
+  return {
+    code: `i = ${start}\nwhile i <= ${limit}:\n    print(i * ${k})\n    i = i + ${step}`,
+    answer: lines.join('\n'),
+    tip: 'while печатает на каждой итерации и увеличивает i, пока условие истинно.'
+  };
+}
+
+function tIfBranches() {
+  const a = ri(3, 20);
+  const b = Math.random() < 0.25 ? a : ri(3, 20);
+  const out = a > b ? 'первое больше' : (a === b ? 'равны' : 'второе больше');
+  return {
+    code: `a = ${a}\nb = ${b}\nif a > b:\n    print("первое больше")\nelif a == b:\n    print("равны")\nelse:\n    print("второе больше")`,
+    answer: out,
+    tip: 'Python выполняет первую ветку, условие которой истинно.'
+  };
+}
+
+function tIfEven() {
+  const x = ri(10, 60);
+  const out = x % 2 === 0 ? fdiv(x, 2) : x * 3 + 1;
+  return {
+    code: `x = ${x}\nif x % 2 == 0:\n    print(x // 2)\nelse:\n    print(x * 3 + 1)`,
+    answer: String(out),
+    tip: 'Ветка if сработает, только если остаток от деления на 2 равен нулю.'
+  };
+}
+
+function tCountInLoop() {
+  const end = ri(9, 16), d = ri(2, 5);
+  let k = 0;
+  for (let i = 1; i < end; i++) if (i % d === 0) k++;
+  return {
+    code: `k = 0\nfor i in range(1, ${end}):\n    if i % ${d} == 0:\n        k = k + 1\nprint(k)`,
+    answer: String(k),
+    tip: 'Счётчик увеличивается только тогда, когда остаток от деления равен нулю.'
+  };
+}
+
+const GENERATORS = [
+  { topic: 'arith', make: tDivRem },
+  { topic: 'arith', make: tPowers },
+  { topic: 'arith', make: tOrder },
+  { topic: 'arith', make: tDivModExpr },
+  { topic: 'strings', make: tStrIndex },
+  { topic: 'strings', make: tStrSlice },
+  { topic: 'strings', make: tStrOps },
+  { topic: 'strings', make: tStrReverse },
+  { topic: 'lists', make: tListBasics },
+  { topic: 'lists', make: tListSlices },
+  { topic: 'loops', make: tForSum },
+  { topic: 'loops', make: tForPrint },
+  { topic: 'loops', make: tForStep },
+  { topic: 'loops', make: tWhileHalf },
+  { topic: 'loops', make: tWhilePrint },
+  { topic: 'loops', make: tCountInLoop },
+  { topic: 'cond', make: tIfBranches },
+  { topic: 'cond', make: tIfEven }
+];
+
+const TOPIC_NAMES = {
+  arith: 'Арифметика',
+  strings: 'Строки',
+  lists: 'Списки',
+  loops: 'Циклы',
+  cond: 'Условия'
+};
+
+/* ================= подсветка кода ================= */
+const PY_KEYWORDS = 'for|in|while|if|elif|else|and|or|not|True|False|None|range|print|len|sum|min|max';
+
+function highlight(code) {
+  const escaped = code
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  const re = new RegExp(
+    '(#[^\\n]*)' +            // комментарий
+    '|("(?:[^"\\\\]|\\\\.)*")' + // строка
+    '|\\b(' + PY_KEYWORDS + ')\\b' +
+    '|\\b(\\d+)\\b',
+    'g'
+  );
+  return escaped.replace(re, (m, com, str, kw, num) => {
+    if (com) return '<span class="c-com">' + com + '</span>';
+    if (str) return '<span class="c-str">' + str + '</span>';
+    if (kw) return '<span class="c-kw">' + kw + '</span>';
+    return '<span class="c-num">' + num + '</span>';
+  });
+}
+
+/* ================= интерфейс ================= */
+const codeEl = document.getElementById('code');
+const labelEl = document.getElementById('taskLabel');
+const numEl = document.getElementById('taskNum');
+const answerEl = document.getElementById('answer');
+const checkBtn = document.getElementById('checkBtn');
+const newBtn = document.getElementById('newBtn');
+const resetBtn = document.getElementById('resetBtn');
+const feedbackEl = document.getElementById('feedback');
+const tipEl = document.getElementById('tip');
+
+let filter = 'all';
+let current = null;
+let locked = false;
+let timer = null;
+let taskNo = 0;
+let right = 0, wrong = 0, streak = 0;
+
+function updateStats() {
+  document.getElementById('sRight').textContent = right;
+  document.getElementById('sWrong').textContent = wrong;
+  document.getElementById('sStreak').textContent = streak;
+}
+
+function chooseGenerator() {
+  const pool = GENERATORS.filter(g => filter === 'all' || g.topic === filter);
+  let list = pool;
+  if (current && pool.length > 1) {
+    const other = pool.filter(g => g.make !== current.make);
+    if (other.length) list = other;
+  }
+  return pick(list);
+}
+
+function newTask() {
+  if (timer) { clearTimeout(timer); timer = null; }
+  const entry = chooseGenerator();
+  const data = entry.make();
+
+  current = { data: data, make: entry.make, topic: entry.topic };
+  taskNo++;
+
+  labelEl.textContent = TOPIC_NAMES[entry.topic];
+  numEl.textContent = 'Задание ' + taskNo;
+  codeEl.innerHTML = highlight(data.code);
+
+  answerEl.value = '';
+  answerEl.readOnly = false;
+  answerEl.classList.remove('correct', 'wrong');
+  answerEl.style.height = '';
+
+  feedbackEl.textContent = '';
+  feedbackEl.className = 'feedback';
+
+  tipEl.textContent = data.tip;
+  checkBtn.disabled = false;
+  locked = false;
+  updateStats();
+
+  if (window.innerWidth > 600) answerEl.focus({ preventScroll: true });
+}
+
+function acceptAnswer(caseOnly) {
+  right++;
+  streak++;
+  locked = true;
+
+  answerEl.classList.add('correct');
+  answerEl.readOnly = true;
+  checkBtn.disabled = true;
+
+  feedbackEl.className = 'feedback ok';
+  feedbackEl.textContent = caseOnly
+    ? '✅ Верно! Только учтите: Python выводит строчные и заглавные буквы точь-в-точь как в программе.'
+    : '✅ Верно! Именно это и напечатает Python.';
+
+  updateStats();
+  timer = setTimeout(newTask, 1200);
+}
+
+function refuseAnswer() {
+  wrong++;
+  streak = 0;
+  locked = true;
+
+  answerEl.classList.add('wrong');
+  answerEl.readOnly = true;
+  checkBtn.disabled = true;
+
+  feedbackEl.className = 'feedback err';
+  feedbackEl.innerHTML = '';
+
+  const title = document.createElement('div');
+  title.textContent = '❌ Неверно. Правильный вывод:';
+
+  const pre = document.createElement('pre');
+  pre.className = 'expected';
+  pre.textContent = current.data.answer;
+
+  const after = document.createElement('div');
+  after.className = 'feedback-hint';
+  after.textContent = 'Нажмите «Новое задание» или Enter, чтобы продолжить.';
+
+  feedbackEl.appendChild(title);
+  feedbackEl.appendChild(pre);
+  feedbackEl.appendChild(after);
+
+  updateStats();
+}
+
+function checkAnswer() {
+  if (!current || locked) return;
+  const user = normText(answerEl.value);
+  if (!user) {
+    feedbackEl.className = 'feedback note';
+    feedbackEl.textContent = 'Сначала запишите, что выведет программа.';
+    return;
+  }
+  const expected = normText(current.data.answer);
+  if (user === expected) { acceptAnswer(false); return; }
+  if (user.toLowerCase() === expected.toLowerCase()) { acceptAnswer(true); return; }
+  refuseAnswer();
+}
+
+checkBtn.addEventListener('click', checkAnswer);
+newBtn.addEventListener('click', newTask);
+resetBtn.addEventListener('click', () => {
+  right = 0; wrong = 0; streak = 0; taskNo = 0;
+  filter = 'all';
+  document.querySelectorAll('#topics button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.topic === 'all');
+  });
+  newTask();
+});
+
+answerEl.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.shiftKey) return;
+  e.preventDefault();
+  if (locked) newTask();
+  else checkAnswer();
+});
+
+answerEl.addEventListener('input', () => {
+  answerEl.style.height = 'auto';
+  answerEl.style.height = Math.min(answerEl.scrollHeight, 200) + 'px';
+});
+
+document.getElementById('topics').addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn || !btn.dataset.topic) return;
+  filter = btn.dataset.topic;
+  document.querySelectorAll('#topics button').forEach(b => {
+    b.classList.toggle('active', b === btn);
+  });
+  newTask();
+});
+
+updateStats();
+newTask();
+</script>
+</body>
+</html>

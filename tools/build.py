@@ -437,6 +437,7 @@ def build_home(data):
         '  <div class="trainer-grid" style="margin-top:24px">\n'
         "%s\n"
         "  </div>\n"
+        '  <p class="home-frp"><a href="frp.html">📋 Соответствие федеральной рабочей программе →</a></p>\n'
         "</section>\n"
         "<footer>© Информатика 7–11 · Базовый уровень · %s</footer>\n"
         "</body>\n</html>\n"
@@ -487,6 +488,7 @@ def build_grade(grade_dir, g):
         '<a href="../index.html" class="back">← На главную</a>\n'
         "<h1>%s</h1>\n"
         '<p class="subtitle">%s</p>\n'
+        '<p class="frp-link"><a href="../frp.html">📋 Сверка с федеральной рабочей программой →</a></p>\n'
         "%s\n"
         "</div>\n"
         "</body>\n</html>\n" % (g["title"], html.escape(g.get("subtitle", "")), body_inner)
@@ -494,6 +496,76 @@ def build_grade(grade_dir, g):
     target = ROOT / grade_dir / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(page, encoding="utf-8")
+
+
+def build_frp(data):
+    """Страница сверки содержания с федеральной рабочей программой."""
+    frp_path = CONTENT / "frp.json"
+    if not frp_path.exists():
+        return
+    frp = json.loads(frp_path.read_text(encoding="utf-8"))
+
+    index = {}
+    for grade_dir in ("7-class", "8-class", "9-class", "10-class", "11-class"):
+        for chapter in data[grade_dir].get("chapters", []):
+            for t in chapter["topics"]:
+                index[t["slug"]] = (grade_dir, t["title"], t["num"])
+
+    badge = {
+        "ok": '<span class="frp-badge frp-ok">✓ покрыто</span>',
+        "partial": '<span class="frp-badge frp-partial">≈ частично</span>',
+        "added": '<span class="frp-badge frp-added">＋ добавлено</span>',
+    }
+
+    blocks = []
+    for cls in frp["classes"]:
+        blocks.append('<div class="theory-block">\n<h2>%s</h2>' % html.escape(cls["title"]))
+        for sec in cls["sections"]:
+            blocks.append('<div class="chapter-title">%s</div>' % html.escape(sec["title"]))
+            blocks.append('<div class="table-wrap"><table>')
+            blocks.append("<thead><tr><th>Содержание ФРП</th><th>Темы сайта</th><th>Статус</th></tr></thead><tbody>")
+            for item in sec["items"]:
+                links = []
+                for slug in item.get("topics", []):
+                    if slug in index:
+                        g, title, num = index[slug]
+                        links.append('<a href="%s/%s/theory.html">§ %s. %s</a>' % (g, slug, num, html.escape(title)))
+                    else:
+                        links.append('<span class="muted">%s</span>' % html.escape(slug))
+                note = item.get("note")
+                note_html = '<div class="frp-note">%s</div>' % html.escape(note) if note else ""
+                blocks.append(
+                    "<tr><td>%s</td><td>%s%s</td><td>%s</td></tr>"
+                    % (
+                        html.escape(item["frp"]),
+                        "<br>".join(links) if links else '<span class="muted">—</span>',
+                        note_html,
+                        badge.get(item.get("status"), ""),
+                    )
+                )
+            blocks.append("</tbody></table></div>")
+        blocks.append("</div>")
+
+    body = (
+        '<a href="index.html" class="back">← На главную</a>\n'
+        "<h1>Соответствие ФРП ООО</h1>\n"
+        '<p class="subtitle">%s · сверено %s</p>\n'
+        '<div class="theory-block">\n'
+        "<h2>Как читать таблицу</h2>\n"
+        "<p>Каждая строка — содержание обучения из федеральной рабочей программы. "
+        "Во втором столбце — тема сайта, где это содержание раскрыто.</p>\n"
+        '<p><span class="frp-badge frp-ok">✓ покрыто</span> — тема есть и соответствует программе. '
+        '<span class="frp-badge frp-partial">≈ частично</span> — содержание раскрыто не полностью '
+        'или подробно изучается в другом классе. '
+        '<span class="frp-badge frp-added">＋ добавлено</span> — тема добавлена, чтобы закрыть требование ФРП.</p>\n'
+        '<p class="muted">Источник: <a href="%s">%s</a>.</p>\n'
+        "</div>\n%s\n" % (html.escape(frp["source"]), html.escape(frp["checkedAt"]),
+                          frp["sourceUrl"], html.escape(frp["source"]), "\n".join(blocks))
+    )
+
+    page = head("Соответствие ФРП — Информатика", "", "Сверка содержания сайта с федеральной рабочей программой по информатике 7–9 классов.")
+    page += "<body>\n" + body + "</body>\n</html>\n"
+    (ROOT / "frp.html").write_text(page, encoding="utf-8")
 
 
 def build_lessons(grade_dir, g):
@@ -592,6 +664,9 @@ def main():
 
     build_home(data)
     print("  index.html")
+
+    build_frp(data)
+    print("  frp.html")
 
     for grade_dir in ("7-class", "8-class", "9-class", "10-class", "11-class"):
         g = data[grade_dir]
