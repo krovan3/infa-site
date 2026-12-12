@@ -932,7 +932,7 @@ function genCopy() {
 
     const shiftedSub = substitute(shifted, grid);
     const explanation = 'При копировании на одну строку вниз относительные ссылки сдвигаются, ' +
-      'а абсолютные (со знаком $) остаются на месте: ' + mapping + '. Новая формула: <code>' +
+      'а абсолютные (со знаком $) остаются на месте: ' + mapping + '. В ячейке C3 получится формула <code>' +
       escapeHTML(shifted) + '</code> → <code>' + escapeHTML(shiftedSub) + '</code> = <b>' +
       fmt(answer) + '</b>.';
 
@@ -963,26 +963,33 @@ function genCopy() {
 }
 
 const TASK_TYPES = [
-  { type: 'formula', name: 'Значение формулы', weight: 24, gen: genFormula },
-  { type: 'range', name: 'Функции', weight: 20, gen: genRangeFunc },
-  { type: 'combo', name: 'Две функции', weight: 12, gen: genCombo },
-  { type: 'if', name: 'Функция ЕСЛИ', weight: 16, gen: genIf },
-  { type: 'copy', name: 'Копирование ссылок', weight: 28, gen: genCopy }
+  { type: 'formula', name: 'Значение формулы', gen: genFormula },
+  { type: 'range', name: 'Функции', gen: genRangeFunc },
+  { type: 'combo', name: 'Две функции', gen: genCombo },
+  { type: 'if', name: 'Функция ЕСЛИ', gen: genIf },
+  { type: 'copy', name: 'Копирование ссылок', gen: genCopy }
 ];
 
-function chooseType() {
-  let pool = TASK_TYPES.filter(function (item) {
-    return item.type !== state.lastType;
-  });
-  if (!pool.length) pool = TASK_TYPES;
+/* «Мешок» типов: каждые 5 заданий содержат все виды, поэтому за любые
+   10 заданий подряд ученик гарантированно встретит и формулы, и функции,
+   и ссылки, и ЕСЛИ — по два раза. */
+const TYPE_BAG = ['copy', 'formula', 'range', 'if', 'combo'];
+let typeBag = [];
 
-  const total = pool.reduce(function (acc, item) { return acc + item.weight; }, 0);
-  let roll = Math.random() * total;
-  for (let i = 0; i < pool.length; i++) {
-    roll -= pool[i].weight;
-    if (roll < 0) return pool[i];
+function chooseType() {
+  if (!typeBag.length) {
+    typeBag = shuffle(TYPE_BAG.slice());
+    if (typeBag[0] === state.lastType) {
+      const index = typeBag.findIndex(function (type) { return type !== state.lastType; });
+      if (index > 0) {
+        const tmp = typeBag[0];
+        typeBag[0] = typeBag[index];
+        typeBag[index] = tmp;
+      }
+    }
   }
-  return pool[pool.length - 1];
+  const type = typeBag.shift();
+  return TASK_TYPES.filter(function (item) { return item.type === type; })[0];
 }
 
 function makeTask() {
@@ -1162,13 +1169,21 @@ function resetAll() {
   state.wrong = 0;
   state.streak = 0;
   state.lastType = null;
+  typeBag = [];
   newTask();
 }
 
 function onKeyDown(event) {
   if (event.key !== 'Enter') return;
-  const tag = event.target && event.target.tagName;
-  if (tag === 'BUTTON' || tag === 'TEXTAREA') return;
+  const target = event.target;
+  const tag = target && target.tagName;
+  if (tag === 'TEXTAREA') return;
+
+  /* У кнопок действий Enter обрабатывается родным кликом; у вариантов ответа
+     и у уже нажатых (disabled) кнопок — самим тренажёром. */
+  const isActionButton = target === el.checkBtn || target === el.newBtn || target === el.resetBtn;
+  if (isActionButton && !target.disabled) return;
+
   if (!state.task) return;
   event.preventDefault();
   if (state.answered) newTask();
@@ -1199,17 +1214,6 @@ function initApp() {
   document.addEventListener('keydown', onKeyDown);
 
   resetAll();
-}
-
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = {
-    evalFormula: evalFormula,
-    shiftFormula: shiftFormula,
-    rangeKeys: rangeKeys,
-    tokenize: tokenize,
-    makeTask: makeTask,
-    fmt: fmt
-  };
 }
 
 if (typeof document !== 'undefined' && document.getElementById('taskLabel')) {
