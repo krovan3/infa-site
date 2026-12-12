@@ -22,6 +22,7 @@
 <div class="print-toolbar">
   <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
   <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+  <button type="button" class="btn btn-primary" data-hw-start>📝 Сдать как домашнее задание</button>
 </div>
 <div class="theory-block">
 <h2>🎯 Задачи для тренировки</h2>
@@ -122,5 +123,7 @@ if (/[?&]answers=1/.test(location.search)) {
   openAnswers(true);
 }
 </script>
+<script id="hw-quiz" type="application/json">{"topic": "§ 4.1. Формирование изображения на экране", "num": "4.1", "time": 15, "generator": "graphics", "manual": [{"q": "Как называется наименьший элемент изображения на экране?", "type": "text", "answer": ["пиксель", "пиксел"], "explain": "Пиксель — одна светящаяся точка цветной сетки экрана."}, {"q": "Что называют разрешением экрана?", "type": "choice", "options": ["Количество цветов, которое различает глаз", "Количество пикселей по горизонтали и по вертикали", "Число кадров в секунду", "Размер экрана в сантиметрах"], "answer": 1, "explain": "Разрешение записывают двумя числами, например 1920 × 1080: ширина и высота в пикселях."}, {"q": "Глубина цвета равна 8 битам. Сколько различных цветов можно закодировать?", "type": "number", "answer": 256, "explain": "Число цветов N = 2ⁱ, поэтому 2⁸ = 256."}, {"q": "В каких единицах измеряют частоту обновления экрана?", "type": "choice", "options": ["В герцах", "В пикселях", "В битах", "В мегабайтах"], "answer": 0, "explain": "Частота обновления показывает число кадров в секунду и измеряется в герцах."}]}</script>
+<script src="../../assets/homework.js"></script>
 </body>
 </html>

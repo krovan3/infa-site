@@ -22,6 +22,7 @@
 <div class="print-toolbar">
   <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
   <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+  <button type="button" class="btn btn-primary" data-hw-start>📝 Сдать как домашнее задание</button>
 </div>
 <div class="theory-block">
 <h2>🎯 Задачи для тренировки</h2>
@@ -135,5 +136,7 @@ if (/[?&]answers=1/.test(location.search)) {
   openAnswers(true);
 }
 </script>
+<script id="hw-quiz" type="application/json">{"topic": "§ 7.4. Скорость передачи данных", "num": "7.4", "time": 15, "generator": "speed", "manual": [{"q": "Сколько бит в секунду содержится в 1 Мбит/с?", "type": "number", "answer": 1000000, "explain": "В скоростях приставки десятичные: 1 Мбит/с = 1 000 000 бит/с."}, {"q": "Провайдер указывает скорость 100 Мбит/с. Сколько это примерно мегабайт в секунду?", "type": "choice", "options": ["Около 12 Мбайт/с", "100 Мбайт/с", "Около 800 Мбайт/с", "Ровно 1 Мбайт/с"], "answer": 0, "explain": "100 Мбит/с = 100 000 000 бит/с, а деление на 8 даёт около 12 500 000 байт/с, то есть примерно 12 Мбайт/с."}, {"q": "Канал со скоростью 10 Мбит/с работал 5 секунд. Сколько мегабит данных передано?", "type": "number", "answer": 50, "explain": "Объём равен скорости, умноженной на время: 10 × 5 = 50 Мбит."}, {"q": "Файл объёмом 24 Мбит передаётся со скоростью 6 Мбит/с. Сколько секунд займёт передача?", "type": "number", "answer": 4, "explain": "Время равно объёму, делённому на скорость: 24 ÷ 6 = 4 с."}]}</script>
+<script src="../../assets/homework.js"></script>
 </body>
 </html>

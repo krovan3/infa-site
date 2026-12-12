@@ -22,6 +22,7 @@
 <div class="print-toolbar">
   <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
   <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+  <button type="button" class="btn btn-primary" data-hw-start>📝 Сдать как домашнее задание</button>
 </div>
 <div class="theory-block">
 <h2>🎯 Задачи для тренировки</h2>
@@ -115,5 +116,7 @@ if (/[?&]answers=1/.test(location.search)) {
   openAnswers(true);
 }
 </script>
+<script id="hw-quiz" type="application/json">{"topic": "§ 1.4. Двоичное представление данных", "num": "1.4", "time": 15, "generator": "binary", "manual": [{"q": "Сколько различных сообщений можно закодировать одним байтом?", "type": "number", "answer": 256, "explain": "В байте 8 бит, значит 2⁸ = 256 комбинаций."}, {"q": "Почему компьютер использует двоичный код?", "type": "choice", "options": ["Так короче запись чисел", "Ему проще различать два состояния: есть сигнал или нет", "Двоичный код удобнее человеку", "Другие коды запрещены"], "answer": 1, "explain": "Технически надёжно различать два состояния — наличие и отсутствие сигнала."}, {"q": "Сколько бит нужно, чтобы закодировать 8 разных символов?", "type": "number", "answer": 3, "explain": "2³ = 8."}, {"q": "Что называют битом?", "type": "text", "answer": ["0 или 1", "двоичный разряд", "бит"], "explain": "Бит — один двоичный разряд, принимающий значение 0 или 1."}]}</script>
+<script src="../../assets/homework.js"></script>
 </body>
 </html>

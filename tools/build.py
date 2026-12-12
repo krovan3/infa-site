@@ -310,7 +310,7 @@ def head(title, rel, desc=""):
     )
 
 
-def lesson_page(title, num, grade_num, desc, body, rel, kind, pager=""):
+def lesson_page(title, num, grade_num, desc, body, rel, kind, pager="", quiz=None):
     kind_label = "теория" if kind == "theory" else "практика"
     sub_label = "базовый уровень" if kind == "theory" else "практика"
     if kind == "theory":
@@ -332,7 +332,11 @@ def lesson_page(title, num, grade_num, desc, body, rel, kind, pager=""):
             '<div class="print-toolbar">\n'
             '  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>\n'
             '  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>\n'
-            "</div>\n"
+            + (
+                '  <button type="button" class="btn btn-primary" data-hw-start>📝 Сдать как домашнее задание</button>\n'
+                if quiz else ""
+            )
+            + "</div>\n"
         )
         print_head = (
             '<div class="print-only print-head">\n'
@@ -375,6 +379,10 @@ def lesson_page(title, num, grade_num, desc, body, rel, kind, pager=""):
     page += pager + "\n"
     page += "</div>\n"
     page += print_script
+    if quiz:
+        quiz_json = json.dumps(quiz, ensure_ascii=False).replace("</", "<\\/")
+        page += '<script id="hw-quiz" type="application/json">%s</script>\n' % quiz_json
+        page += '<script src="../../assets/homework.js"></script>\n'
     page += "</body>\n</html>\n"
     return page
 
@@ -566,6 +574,58 @@ def build_frp(data):
     (ROOT / "frp.html").write_text(page, encoding="utf-8")
 
 
+GENERATORS = {"units", "binary", "graphics", "sound", "speed"}
+
+
+def validate_quiz(quiz, where):
+    """Проверяет банк вопросов и возвращает список замечаний."""
+    problems = []
+    for key in ("topic", "num"):
+        if not isinstance(quiz.get(key), str) or not quiz.get(key):
+            problems.append("нет поля %s" % key)
+    if not isinstance(quiz.get("time"), int) or not (1 <= quiz["time"] <= 90):
+        problems.append("time должно быть целым числом минут (1–90)")
+    gen = quiz.get("generator")
+    if gen is not None and gen not in GENERATORS:
+        problems.append("неизвестный генератор: %s" % gen)
+
+    manual = quiz.get("manual")
+    if not isinstance(manual, list):
+        problems.append("manual должен быть списком")
+        manual = []
+
+    for idx, q in enumerate(manual, 1):
+        prefix = "вопрос %d" % idx
+        if not isinstance(q.get("q"), str) or len(q.get("q", "")) < 5:
+            problems.append("%s: пустой текст" % prefix)
+        kind = q.get("type")
+        if kind == "choice":
+            opts = q.get("options")
+            if not isinstance(opts, list) or len(opts) < 2:
+                problems.append("%s: нужны минимум 2 варианта" % prefix)
+            elif not isinstance(q.get("answer"), int) or not (0 <= q["answer"] < len(opts)):
+                problems.append("%s: answer должен быть номером верного варианта" % prefix)
+        elif kind == "number":
+            if not isinstance(q.get("answer"), (int, float)):
+                problems.append("%s: answer должен быть числом" % prefix)
+        elif kind == "text":
+            ans = q.get("answer")
+            if not (isinstance(ans, str) and ans.strip()) and not (
+                isinstance(ans, list) and ans and all(isinstance(a, str) and a.strip() for a in ans)
+            ):
+                problems.append("%s: answer должен быть строкой или списком строк" % prefix)
+        else:
+            problems.append("%s: неизвестный тип %r" % (prefix, kind))
+
+    need = 4 if gen else 8
+    if len(manual) < need:
+        problems.append("вопросов %d, нужно минимум %d" % (len(manual), need))
+
+    if problems:
+        print("  ! %s: %s" % (where, "; ".join(problems)))
+    return problems
+
+
 def build_lessons(grade_dir, g):
     flat = []
     for chapter in g.get("chapters", []):
@@ -615,9 +675,18 @@ def build_lessons(grade_dir, g):
             shutil.copyfile(str(practice_manual), str(topic_dir / "practice.html"))
         elif practice_src.exists():
             body = render_md(practice_src.read_text(encoding="utf-8"))
+            quiz = None
+            quiz_path = CONTENT / "quizzes" / grade_dir / (slug + ".json")
+            if quiz_path.exists():
+                try:
+                    quiz = json.loads(quiz_path.read_text(encoding="utf-8"))
+                    validate_quiz(quiz, str(quiz_path.relative_to(ROOT)))
+                except ValueError as exc:
+                    print("  ! %s: %s" % (quiz_path.relative_to(ROOT), exc))
+                    quiz = None
             (topic_dir / "practice.html").write_text(
                 lesson_page(t["title"], t["num"], g["classNum"], t["desc"], body, "../../", "practice",
-                            pager_html(prev_t, next_t)),
+                            pager_html(prev_t, next_t), quiz),
                 encoding="utf-8",
             )
         else:
