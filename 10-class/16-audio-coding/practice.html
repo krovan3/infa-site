@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кодирование звуковой информации — 10 класс · Информатика</title>
+<meta name="description" content="Дискретизация, частота и глубина, объём звукозаписи, форматы.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Кодирование звуковой информации</div>
+  <div class="ph-sub">§ 3.7 · 10 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 10 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Кодирование звуковой информации</h1>
+<p class="subtitle">§ 3.7 · 10 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В каждой задаче сначала выпишите данные: частоту дискретизации, глубину, время и число каналов. Затем подставьте их в формулу V = f × i × t и только после этого переводите биты в байты.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Запись длится 1 минуту: 44 100 Гц, 16 бит, стерео. Каков её объём без сжатия?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>V = 44 100 × 16 × 60 × 2 = 84 672 000 бит = 10 584 000 байт.</p>
+<p>10 584 000 ÷ 1024 ÷ 1024 ≈ 10,1 Мбайт.</p>
+<p>Множитель 2 появился из-за двух каналов: для моно объём был бы вдвое меньше.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>30 секунд звука записаны с частотой 22 050 Гц и глубиной 16 бит в моно. Найдите объём.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>V = 22 050 × 16 × 30 = 10 584 000 бит = 1 323 000 байт.</p>
+<p>1 323 000 ÷ 1024 ≈ 1292 Кбайт ≈ 1,26 Мбайт.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Телефонный разговор длится 2 минуты: 8 000 Гц, 8 бит, моно. Сколько занимает запись?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Время переводим в секунды: 2 мин = 120 с.</p>
+<p>V = 8 000 × 8 × 120 = 7 680 000 бит = 960 000 байт ≈ 937,5 Кбайт.</p>
+<p>Запись длинная, а объём меньше мегабайта — сказываются низкие частота и глубина.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Сколько различных уровней громкости можно передать при глубине кодирования 16 бит?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>N = 2^16 = 65 536 уровней.</p>
+<p>Для сравнения: 8 бит дают 256 уровней, 24 бита — 16 777 216. Каждый добавленный бит удваивает точность.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Файл объёмом 5 Мбайт содержит стереозапись 44 100 Гц, 16 бит. Сколько она длится?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>5 Мбайт = 5 × 1 048 576 = 5 242 880 байт = 41 943 040 бит.</p>
+<p>Поток данных: 44 100 × 16 × 2 = 1 411 200 бит/с.</p>
+<p>Время: 41 943 040 ÷ 1 411 200 ≈ 29,7 с.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Во сколько раз вырастет объём записи, если частоту дискретизации увеличить с 22 050 до 44 100 Гц, а глубину — с 8 до 16 бит?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Частота выросла в 44 100 ÷ 22 050 = 2 раза, глубина — в 16 ÷ 8 = 2 раза.</p>
+<p>Объём растёт пропорционально обоим параметрам: 2 × 2 = 4.</p>
+<p>Ответ: в 4 раза.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Почему для телефонной связи достаточно частоты дискретизации 8 000 Гц, а для музыки — нет?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Человеческий голос по телефонному каналу передаётся в полосе примерно до 3 400 Гц. По теореме Котельникова нужно f ≥ 2 × f_max, то есть около 6 800 Гц; 8 000 Гц это условие выполняет.</p>
+<p>Музыка содержит частоты до 20 000 Гц, поэтому для неё требуется не менее 40 000 Гц — отсюда стандарт 44 100 Гц у аудио-CD.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Трек длится 3 минуты. Несжатая стереозапись CD (44 100 Гц, 16 бит) занимает около 30 Мбайт, а файл MP3 с битрейтом 128 кбит/с — около 2,75 Мбайт. Во сколько раз сжатие уменьшило объём?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Считаем поток MP3: 128 кбит/с = 128 000 бит/с. За 180 с это 128 000 × 180 = 23 040 000 бит = 2 880 000 байт ≈ 2,75 Мбайт.</p>
+<p>Несжатая запись: 44 100 × 16 × 2 × 180 = 254 016 000 бит ≈ 30,3 Мбайт.</p>
+<p>30,3 ÷ 2,75 ≈ 11. Сжатие уменьшило файл примерно в 11 раз — за счёт отбрасывания части информации, которую слух замечает слабо.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Проверяйте три вещи: время в секундах, учтено ли число каналов и в каких единицах получился ответ. Объём в битах делят на 8, чтобы получить байты, и на 1024 — чтобы получить килобайты. Если задача обратная и дан объём файла, делите его на поток данных f × i × (число каналов).</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../15-graphics-coding/theory.html"><span class="dir">Предыдущая тема</span>Кодирование графической информации</a><a class="next" href="../17-sets/theory.html"><span class="dir">Следующая тема</span>Некоторые сведения из теории множеств</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

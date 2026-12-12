@@ -963,30 +963,103 @@ body.page-home {
 .soon-wrap .soon-icon { font-size: 48px; margin-bottom: 12px; }
 .soon-wrap p { color: var(--muted); font-size: 15px; line-height: 1.8; }
 
-/* ------------------------------------------------------------------- print */
+/* --------------------------------------------------------- печать и PDF */
+
+.print-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 20px;
+}
+.print-toolbar .btn { font-size: 14px; }
+
+.print-only { display: none; }
 
 @media print {
+  @page { size: A4; margin: 14mm 12mm; }
+
   body {
-    background: #fff;
-    color: #000;
-    padding: 0;
-    display: block;
+    background: #fff !important;
+    color: #000 !important;
+    padding: 0 !important;
+    display: block !important;
+    font-size: 11.5pt;
   }
-  .back, .practice-btn, .pager, .site-footer { display: none !important; }
+
+  .back,
+  .practice-btn,
+  .pager,
+  .print-toolbar,
+  .site-footer,
+  .trainer-panel .no-print { display: none !important; }
+
+  .print-only { display: block !important; }
+
+  .print-head {
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1.5pt solid #000;
+  }
+  .print-head .ph-title { font-size: 16pt; font-weight: 700; color: #000; }
+  .print-head .ph-sub { font-size: 10pt; color: #333; margin-top: 2px; }
+  .print-head .ph-fields { font-size: 10pt; color: #000; margin-top: 10px; }
+
   h1 {
-    background: none;
-    -webkit-text-fill-color: #000;
-    color: #000;
+    display: none !important;
   }
-  .theory-block, .example, .task {
-    background: #fff;
-    border: 1px solid #ccc;
+  .subtitle { display: none !important; }
+
+  .theory-block,
+  .task,
+  .example,
+  .note,
+  .warning,
+  .formula {
+    background: #fff !important;
+    border: 0.75pt solid #bbb !important;
+    box-shadow: none !important;
+    color: #000 !important;
     break-inside: avoid;
+    page-break-inside: avoid;
   }
-  .theory-block p, .theory-block li, td, .example p { color: #111; }
-  .theory-block h2 { color: #000; }
-  th { color: #000; background: #eee; }
-  details.answer { border: 1px solid #ccc; }
-  details.answer > summary { display: none; }
-  details.answer > *:not(summary) { display: block !important; padding: 12px 16px; }
+  .theory-block { padding: 10pt 12pt; margin-bottom: 10pt; }
+  .theory-block h2 { color: #000 !important; font-size: 12.5pt; margin-bottom: 6pt; }
+  .theory-block p, .theory-block li, .task p, .task li, .example p,
+  .note p, .warning p, td, .formula { color: #111 !important; font-size: 11pt; line-height: 1.55; }
+  .theory-block b, .task b, .example b { color: #000 !important; font-weight: 700; }
+
+  .formula, .note, .warning { border-left-width: 3pt !important; }
+
+  table { font-size: 10.5pt; }
+  th { background: #eee !important; color: #000 !important; }
+  th, td { border-bottom: 0.5pt solid #ccc !important; }
+
+  pre {
+    background: #f5f5f5 !important;
+    border: 0.5pt solid #ccc !important;
+    color: #000 !important;
+    font-size: 9.5pt;
+    white-space: pre-wrap;
+  }
+
+  details.answer { border: 0.75pt solid #bbb !important; background: #fff !important; }
+  details.answer > summary { display: none !important; }
+  details.answer > *:not(summary) { display: block !important; padding: 0 10pt; }
+
+  /* по умолчанию ответы в печать не идут */
+  body:not(.print-with-answers) details.answer { display: none !important; }
+  body.print-with-answers details.answer { display: block !important; }
+
+  .task { padding: 8pt 10pt; margin-bottom: 8pt; }
+  .task-num { color: #000 !important; }
+  .task::after {
+    content: "";
+    display: block;
+    height: 14pt;
+    border-bottom: 0.5pt dotted #999;
+    margin-top: 6pt;
+  }
+
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #555; }
 }
+

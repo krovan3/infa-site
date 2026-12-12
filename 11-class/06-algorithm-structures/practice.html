@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алгоритмические структуры — 11 класс · Информатика</title>
+<meta name="description" content="Следование, ветвление, цикл, вложенность, трассировка на Python.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Алгоритмические структуры</div>
+  <div class="ph-sub">§ 2.2 · 11 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 11 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Алгоритмические структуры</h1>
+<p class="subtitle">§ 2.2 · 11 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на алгоритмические структуры сначала определите, есть ли в описании выбор или повторение. Если нет — это следование. Потом проверьте отступы и условия, а результат сверяйте трассировкой.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Определите вид структуры: а) ввод числа, вычисление квадрата, вывод результата; б) «если балл больше 80, вывести "отлично"»; в) «пока счётчик меньше 5, увеличивать сумму»; г) «для каждой строки таблицы перебрать все её ячейки».</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>а) следование; б) неполное ветвление; в) цикл <code>while</code> с предусловием; г) вложенный цикл: внешний перебирает строки, внутренний — ячейки.</p>
+<p>В пункте «в» условие проверяется перед каждым повторением, поэтому цикл относится к типу с предусловием.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Выполните трассировку и скажите, что выведет программа.</p>
+<pre><code>s = 0
+i = 1
+while i &lt; 5:
+    s += i
+    i += 1
+print(s)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Программа выведет <code>10</code>.</p>
+<p>Трассировка:</p>
+<ul>
+<li><code>i = 1</code>: <code>s = 0 + 1 = 1</code>, затем <code>i = 2</code>;</li>
+<li><code>i = 2</code>: <code>s = 1 + 2 = 3</code>, затем <code>i = 3</code>;</li>
+<li><code>i = 3</code>: <code>s = 3 + 3 = 6</code>, затем <code>i = 4</code>;</li>
+<li><code>i = 4</code>: <code>s = 6 + 4 = 10</code>, затем <code>i = 5</code>;</li>
+<li><code>i = 5</code>: условие <code>5 &lt; 5</code> ложно, цикл закончен.</li>
+</ul>
+<p><code>print(s)</code> стоит без отступа, поэтому выполняется один раз после цикла.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Что выведет программа? Запишите числа по порядку.</p>
+<pre><code>for i in range(1, 10, 3):
+    print(i, end=&quot; &quot;)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>1 4 7</code>.</p>
+<p>Третий аргумент <code>range</code> — шаг. Числа начинаются с 1 и увеличиваются на 3, пока не дойдут до 10: 1, 4, 7. Следующее число 10 в диапазон не входит, потому что правая граница не включается.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Напишите программу, которая определяет, чётное ли число. Проверьте её для 14.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>x = int(input(&quot;Число: &quot;))
+if x % 2 == 0:
+    print(&quot;Чётное&quot;)
+else:
+    print(&quot;Нечётное&quot;)</code></pre>
+<p>Для 14 программа выведет <code>Чётное</code>.</p>
+<p>Остаток от деления на 2 равен нулю только у чётных чисел. Здесь использована полная форма ветвления: обе ветви содержат по одной команде.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Перепишите определение знака числа с помощью вложенного ветвления: положительное, отрицательное или ноль.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>x = int(input(&quot;Число: &quot;))
+if x &gt;= 0:
+    if x == 0:
+        print(&quot;Ноль&quot;)
+    else:
+        print(&quot;Положительное&quot;)
+else:
+    print(&quot;Отрицательное&quot;)</code></pre>
+<p>Для -7 программа выведет <code>Отрицательное</code>.</p>
+<p>Внутреннее условие проверяется только тогда, когда внешнее истинно. Ту же задачу короче решает цепочка <code>if … elif … else</code>, но вложенность показывает, как одна структура помещается внутрь другой.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Сколько чётных цифр в числе 2025? Напишите программу с циклом <code>while</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>n = 2025
+count = 0
+while n &gt; 0:
+    digit = n % 10
+    if digit % 2 == 0:
+        count += 1
+    n //= 10
+print(count)</code></pre>
+<p>Результат: <code>3</code> — цифры 2, 0 и 2 чётные, а 5 нет.</p>
+<p>Каждый шаг отбрасывает последнюю цифру делением на 10, а проверка <code>digit % 2 == 0</code> решает, увеличивать ли счётчик.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Найдите количество делителей числа 12 с помощью цикла <code>for</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>n = 12
+count = 0
+for d in range(1, n + 1):
+    if n % d == 0:
+        count += 1
+print(count)</code></pre>
+<p>Результат: <code>6</code> — делители 1, 2, 3, 4, 6 и 12.</p>
+<p>Цикл перебирает все числа от 1 до n включительно (<code>range(1, n + 1)</code>), а условие проверяет делимость без остатка.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Напишите программу, которая выводит прямоугольник из звёздочек: 3 строки по 5 звёзд.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>for i in range(3):
+    for j in range(5):
+        print(&quot;*&quot;, end=&quot;&quot;)
+    print()</code></pre>
+<p>Результат:</p>
+<ul>
+<li>первая строка: <code>*****</code>;</li>
+<li>вторая строка: <code>*****</code>;</li>
+<li>третья строка: <code>*****</code>.</li>
+</ul>
+<p>Внешний цикл отвечает за строки, внутренний печатает пять звёзд без перевода строки. Пустой <code>print()</code> после внутреннего цикла переводит курсор на новую строку.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>Найдите ошибку в программе и исправьте её.</p>
+<pre><code>n = 5
+total = 0
+i = 1
+while i &lt;= n:
+    total += i
+print(total)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Программа зациклится: переменная <code>i</code> не меняется, поэтому условие <code>i &lt;= n</code> всегда истинно.</p>
+<p>Исправленный вариант:</p>
+<pre><code>n = 5
+total = 0
+i = 1
+while i &lt;= n:
+    total += i
+    i += 1
+print(total)</code></pre>
+<p>Теперь программа выведет <code>15</code>: 1 + 2 + 3 + 4 + 5. Строка <code>i += 1</code> должна стоять в теле цикла, иначе счётчик не сдвинется с места.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Сомневаетесь в программе — трассируйте её на бумаге для маленьких данных. И проверяйте три вещи: стоит ли двоеточие после условия, все ли строки тела сдвинуты на одинаковый отступ и меняется ли переменная условия внутри цикла. Эти три ошибки встречаются чаще остальных.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../05-algorithms-basics/theory.html"><span class="dir">Предыдущая тема</span>Основные сведения об алгоритмах</a><a class="next" href="../07-programming-notation/theory.html"><span class="dir">Следующая тема</span>Запись алгоритмов на языках программирования</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

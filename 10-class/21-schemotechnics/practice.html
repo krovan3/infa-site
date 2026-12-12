@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Элементы схемотехники — 10 класс · Информатика</title>
+<meta name="description" content="Логические элементы, сумматор, триггер, схемы и их анализ.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Элементы схемотехники</div>
+  <div class="ph-sub">§ 4.5 · 10 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 10 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Элементы схемотехники</h1>
+<p class="subtitle">§ 4.5 · 10 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на схемы удобно действовать так: сначала запишите формулу по схеме (или схему по формуле), затем подставьте конкретные значения и проверьте результат. Одна и та же логика работают и в формуле, и в схеме.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Опишите схему для формулы F = ¬A ∧ (B ∨ C): какие элементы нужны и в каком порядке они соединяются?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Нужны три элемента: НЕ, ИЛИ и И.</p>
+<ol>
+<li>Вход B и вход C подаём на элемент ИЛИ — получаем B ∨ C.</li>
+<li>Вход A подаём на элемент НЕ — получаем ¬A.</li>
+<li>Выходы этих двух элементов подаём на элемент И — получаем F.</li>
+</ol>
+<p>Отрицание относится только к A, поэтому элемент НЕ стоит на отдельной ветке, а не после скобки.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Запишите формулу по описанию схемы: вход A подаётся на элемент НЕ; выход этого элемента вместе с входом B — на элемент И; результат вместе с входом C — на элемент ИЛИ. Выход обозначен F.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Выход элемента НЕ равен ¬A. Элемент И даёт ¬A ∧ B. Элемент ИЛИ добавляет C.</p>
+<p>Ответ: <b>F = (¬A ∧ B) ∨ C</b>.</p>
+<p>В этой формуле скобки можно было бы опустить: по приоритету запись ¬A ∧ B ∨ C читается как (¬A ∧ B) ∨ C, то есть так же. Но записывать выражение со скобками надёжнее — в более сложной схеме порядок операций может оказаться другим, и скобки покажут его явно.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Докажите таблицей, что ¬A = A И-НЕ A, то есть ¬A = ¬(A ∧ A).</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>A ∧ A</th><th>¬(A ∧ A)</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td></tr>
+</tbody></table></div>
+<p>По закону идемпотентности A ∧ A = A, поэтому ¬(A ∧ A) = ¬A. Столбец результата в точности повторяет отрицание A.</p>
+<p>Ответ: <b>равенство верно</b>: подав один и тот же сигнал на оба входа элемента И-НЕ, вы получите инверсию.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Соберите операцию ИЛИ из элементов И-НЕ. Сколько элементов понадобится?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Воспользуемся законом де Моргана: A ∨ B = ¬(¬A ∧ ¬B) = ¬(¬A ∧ ¬B).</p>
+<p>Порядок такой: два элемента И-НЕ дают ¬A и ¬B, затем третий элемент И-НЕ получает ¬A и ¬B и на выходе даёт ¬(¬A ∧ ¬B) = A ∨ B.</p>
+<p>Ответ: <b>три элемента И-НЕ</b>. Аналогично из трёх элементов ИЛИ-НЕ собирается операция И.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Полусумматор складывает A = 1 и B = 1. Чему равны сумма S и перенос P? Как записать результат в двоичном виде?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>S = A ⊕ B = 1 ⊕ 1 = 0, P = A ∧ B = 1 ∧ 1 = 1.</p>
+<p>Ответ: <b>S = 0, P = 1</b>. В двоичной записи 1 + 1 = 10, то есть в разряде остаётся 0, а единица уходит в следующий разряд как перенос.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>RS-триггер хранит 1. На входы подали S = 0, R = 1. Что будет на выходе Q?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Сигнал R = 1 — это сброс, поэтому триггер переходит в состояние 0.</p>
+<p>Ответ: <b>Q = 0</b>. Если после этого подать S = 0, R = 0, триггер сохранит 0 — он запомнил новое значение и будет хранить его до следующего управляющего сигнала.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Определите значение выхода схемы из задачи 1 при A = 1, B = 0, C = 1.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Подставим значения в формулу F = ¬A ∧ (B ∨ C):</p>
+<ul>
+<li>¬A = ¬1 = 0;</li>
+<li>B ∨ C = 0 ∨ 1 = 1;</li>
+<li>F = 0 ∧ 1 = 0.</li>
+</ul>
+<p>Ответ: <b>F = 0</b>. Ноль на выходе элемента НЕ «гасит» всю конъюнкцию: каким бы ни было второе слагаемое, произведение с нулём равно нулю.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Сколько различных наборов входных сигналов может быть у схемы с тремя входами? Почему сумматор считают схемой с памятью, а полусумматор — нет?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Каждый вход принимает два значения, поэтому наборов 2 × 2 × 2 = 8. Именно столько строк будет в таблице истинности такой схемы.</p>
+<p>Полусумматор — комбинационная схема: его выходы S и P зависят только от текущих значений A и B. Сумматор, в который входит триггер, хранит состояние, поэтому его выход зависит ещё и от предыдущих сигналов.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если схема «не работает», проверьте два места: не перепутаны ли входы элемента (у И и ИЛИ они равноправны, у И-НЕ — нет) и не потеряно ли отрицание на выходе. Помните, что двойное отрицание возвращает исходное значение, поэтому два элемента НЕ подряд можно просто убрать.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../20-logic-transformations/theory.html"><span class="dir">Предыдущая тема</span>Преобразование логических выражений</a><a class="next" href="../22-logic-problems/theory.html"><span class="dir">Следующая тема</span>Логические задачи и способы их решения</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

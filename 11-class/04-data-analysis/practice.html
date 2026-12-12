@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Инструменты анализа данных — 11 класс · Информатика</title>
+<meta name="description" content="Сортировка, фильтры, сводные таблицы, подбор параметра, диаграммы.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Инструменты анализа данных</div>
+  <div class="ph-sub">§ 1.4 · 11 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 11 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Инструменты анализа данных</h1>
+<p class="subtitle">§ 1.4 · 11 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Все задачи опираются на одну таблицу результатов пробного экзамена.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ученик</th><th>Класс</th><th>Балл</th></tr></thead>
+<tbody>
+<tr><td>Иванов</td><td>11</td><td>82</td></tr>
+<tr><td>Петрова</td><td>10</td><td>91</td></tr>
+<tr><td>Сидоров</td><td>11</td><td>67</td></tr>
+<tr><td>Кузнецова</td><td>10</td><td>74</td></tr>
+<tr><td>Смирнов</td><td>11</td><td>90</td></tr>
+<tr><td>Орлова</td><td>10</td><td>58</td></tr>
+<tr><td>Волков</td><td>11</td><td>74</td></tr>
+<tr><td>Зайцева</td><td>10</td><td>82</td></tr>
+</tbody></table></div>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Отсортируйте таблицу по столбцу «Балл» по убыванию. Запишите порядок фамилий.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Петрова (91), Смирнов (90), Иванов (82), Зайцева (82), Кузнецова (74), Волков (74), Сидоров (67), Орлова (58).</p>
+<p>У Иванова и Зайцевой одинаковый балл, у Кузнецовой и Волкова тоже. При равных значениях процессор сохраняет исходный порядок строк, поэтому Иванов стоит раньше Зайцевой.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Задайте два ключа сортировки: «Класс» по возрастанию, «Балл» по убыванию. Какие строки окажутся на первых четырёх местах?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Первыми идут десятиклассники: Петрова (91), Зайцева (82), Кузнецова (74), Орлова (58).</p>
+<p>Затем одиннадцатиклассники: Смирнов (90), Иванов (82), Волков (74), Сидоров (67). Второй ключ работает только внутри группы, заданной первым ключом.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>С помощью фильтра оставьте только учеников с баллом не меньше 80. Сколько записей останется?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Останутся 4 записи: Петрова (91), Смирнов (90), Иванов (82), Зайцева (82).</p>
+<p>Фильтр «Больше или равно 80» скрывает остальные строки, но не удаляет их: после снятия фильтра таблица вернётся в исходный вид.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Настройте фильтр из двух условий: класс равен 11 <b>и</b> балл больше 70. Кто попадёт в результат?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Смирнов (90), Иванов (82), Волков (74) — три записи.</p>
+<p>Сидоров не попал, потому что его балл 67 меньше 70, а десятиклассники отсечены первым условием.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Постройте сводную таблицу: строки — «Класс», значения — средний балл. Какие числа получатся?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Класс</th><th>Средний балл</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>76,25</td></tr>
+<tr><td>11</td><td>78,25</td></tr>
+</tbody></table></div>
+<p>Для 10 класса: (91 + 82 + 74 + 58) ÷ 4 = 305 ÷ 4 = 76,25. Для 11 класса: (90 + 82 + 74 + 67) ÷ 4 = 313 ÷ 4 = 78,25. Общий средний балл — (305 + 313) ÷ 8 = 77,25.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Школа продаёт 20 билетов по 2 500 рублей. Сколько должна стоить билет, чтобы выручка составила 60 000 рублей? Решите задачу подбором параметра.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>3 000 рублей: 20 × 3 000 = 60 000.</p>
+<p>В диалоге «Подбор параметра» указывают ячейку с формулой выручки, целевое значение 60 000 и ячейку с ценой как изменяемую. Цена 2 500 давала 50 000, то есть на 10 000 меньше; добавка 10 000 ÷ 20 = 500 рублей на билет.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Какой тип диаграммы выбрать: а) сравнить средние баллы двух классов; б) показать, какую долю от общего числа составляют десятиклассники; в) показать рост числа участников олимпиады по годам?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>а) столбчатая — два столбца рядом хорошо сравниваются по высоте; б) круговая — она показывает доли целого, а две группы дают понятные сектора; в) график или столбчатая с категориями по годам — для изменения во времени удобнее линия.</p>
+<p>Для распределения баллов по интервалам подошла бы гистограмма.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Напишите программу, которая сортирует список учеников по баллу по убыванию и выводит трёх лучших.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>data = [
+    (&quot;Иванов&quot;, 11, 82), (&quot;Петрова&quot;, 10, 91), (&quot;Сидоров&quot;, 11, 67),
+    (&quot;Кузнецова&quot;, 10, 74), (&quot;Смирнов&quot;, 11, 90), (&quot;Орлова&quot;, 10, 58),
+    (&quot;Волков&quot;, 11, 74), (&quot;Зайцева&quot;, 10, 82),
+]
+top = sorted(data, key=lambda s: s[2], reverse=True)
+for name, cls, mark in top[:3]:
+    print(name, cls, mark)</code></pre>
+<p>Результат: <code>Петрова 10 91</code>, <code>Смирнов 11 90</code>, <code>Иванов 11 82</code>.</p>
+<p>Сортировка в Python устойчивая: при равных баллах сохраняется исходный порядок, поэтому Иванов оказался выше Зайцевой.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>Ученик выделил только столбец «Балл» и нажал «Сортировка по убыванию». Что произойдёт и как исправить ситуацию?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Процессор предупредит, что рядом есть данные, но если продолжить, отсортируются только баллы, а фамилии останутся на своих местах. Пары «ученик — балл» разрушатся, и таблица станет бессмысленной.</p>
+<p>Исправление: отменить действие (Ctrl+Z), затем выделить всю таблицу с заголовками и повторить сортировку. В диалоге сортировки стоит включить флажок «Мои данные содержат заголовки».</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Перед анализом проверьте таблицу: нет ли пустых строк, объединённых ячеек и чисел, записанных как текст. Сортировка и фильтр на такой таблице работают непредсказуемо. И помните порядок действий: сначала очистите данные, потом стройте сводную таблицу и диаграммы — иначе отчёт придётся переделывать.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../03-functions/theory.html"><span class="dir">Предыдущая тема</span>Встроенные функции</a><a class="next" href="../05-algorithms-basics/theory.html"><span class="dir">Следующая тема</span>Основные сведения об алгоритмах</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

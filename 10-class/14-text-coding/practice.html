@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кодирование текстовой информации — 10 класс · Информатика</title>
+<meta name="description" content="Кодировки ASCII, Unicode, UTF-8, объём текста, проблемы кодировок.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Кодирование текстовой информации</div>
+  <div class="ph-sub">§ 3.5 · 10 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 10 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Кодирование текстовой информации</h1>
+<p class="subtitle">§ 3.5 · 10 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Перед вычислением объёма определите два числа: сколько символов в тексте и сколько бит весит один символ в выбранной кодировке. Дальше достаточно одного умножения.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Сколько байт займёт слово <code>Информатика</code> в кодировке Windows-1251?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>В слове 11 символов, в однобайтовой кодировке каждый символ занимает 1 байт.</p>
+<p>Ответ: 11 байт (88 бит).</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Сколько байт займёт то же слово в кодировке UTF-8?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>В UTF-8 каждая русская буква кодируется двумя байтами: 11 × 2 = 22 байта.</p>
+<p>Кодировка стала экономнее только для латиницы, а для кириллицы объём вырос вдвое.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Текст сохранён в ASCII и занимает 4 Кбайт. Сколько в нём символов?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>1 Кбайт = 1024 байта, значит, объём равен 4 × 1024 = 4096 байт. В ASCII символ весит 1 байт.</p>
+<p>Ответ: 4096 символов.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Текст содержит 500 символов и записан в UTF-16. Каков его объём в байтах и килобайтах?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>В UTF-16 символ весит 2 байта: V = 500 × 2 = 1000 байт.</p>
+<p>1000 ÷ 1024 ≈ 0,98 Кбайт. Ответ: 1000 байт, примерно 0,98 Кбайт.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Текст объёмом 1,5 Кбайт содержит 1024 символа. Найдите вес одного символа в битах.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>1,5 Кбайт = 1,5 × 1024 = 1536 байт = 1536 × 8 = 12 288 бит.</p>
+<p>Вес символа: 12 288 ÷ 1024 = 12 бит. Такой код позволяет закодировать 2^12 = 4096 разных символов.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Сколько байт в UTF-8 занимает строка <code>Привет, мир!</code>?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Разберём по частям:</p>
+<ul>
+<li>9 русских букв (П, р, и, в, е, т, м, и, р) — по 2 байта = 18 байт;</li>
+<li>3 символа ASCII (запятая, пробел, восклицательный знак) — по 1 байту = 3 байта.</li>
+</ul>
+<p>Итого: 18 + 3 = 21 байт при 12 символах. Здесь число байт и число символов не совпадают.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Файл сохранён в UTF-8, а открыт в редакторе с кодировкой Windows-1251. Что увидит пользователь и пострадал ли текст?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Пользователь увидит «кракозябры»: каждая пара байтов русской буквы будет прочитана как два отдельных символа из таблицы Windows-1251.</p>
+<p>Сам текст не испорчен — в файле остались те же байты. Достаточно открыть файл заново и выбрать кодировку UTF-8, и текст прочитается правильно.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Сравните объём двух текстов по 1000 символов в UTF-8: первый состоит только из латинских букв, второй — только из русских.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<ul>
+<li>латиница: 1000 × 1 = 1000 байт;</li>
+<li>кириллица: 1000 × 2 = 2000 байт.</li>
+</ul>
+<p>Русский текст занимает вдвое больше места. Именно поэтому страницы на русском языке «тяжелее» англоязычных при том же числе символов.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Сначала выясните, равномерная ли кодировка. В ASCII и Windows-1251 вес символа всегда 8 бит, и работает формула V = K × i. В UTF-8 вес зависит от символа, поэтому считайте группы символов отдельно. И не забывайте: 1 байт = 8 бит, 1 Кбайт = 1024 байта.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../13-numbers-in-computer/theory.html"><span class="dir">Предыдущая тема</span>Представление чисел в компьютере</a><a class="next" href="../15-graphics-coding/theory.html"><span class="dir">Следующая тема</span>Кодирование графической информации</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

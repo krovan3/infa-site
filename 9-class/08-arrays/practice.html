@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Одномерные массивы целых чисел — 9 класс · Информатика</title>
+<meta name="description" content="Описание массива, ввод и вывод, обработка, типовые алгоритмы на Python.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Одномерные массивы целых чисел</div>
+  <div class="ph-sub">§ 2.2 · 9 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 9 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Одномерные массивы целых чисел</h1>
+<p class="subtitle">§ 2.2 · 9 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на массивы сначала определите, что именно нужно найти: сумму, крайнее значение или позицию элемента. Затем выберите способ перебора — по значениям или по индексам. Проверяйте программы на списках из одного элемента и на пустом вводе.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Дан список <code>a = [4, 7, 2, 9, 5]</code>. Что вернут выражения <code>a[2]</code>, <code>a[-1]</code> и <code>len(a)</code>?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>a[2]</code> равно <b>2</b>, потому что нумерация идёт с нуля: <code>a[0] = 4</code>, <code>a[1] = 7</code>, <code>a[2] = 2</code>.</p>
+<p><code>a[-1]</code> равно <b>5</b> — отрицательный индекс отсчитывается от конца списка.</p>
+<p><code>len(a)</code> равно <b>5</b> — столько элементов в списке.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Пользователь вводит числа через пробел. Выведите их в обратном порядке, не создавая новый список.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = list(map(int, input(&quot;Числа: &quot;).split()))
+for i in range(len(a) - 1, -1, -1):
+    print(a[i], end=&quot; &quot;)</code></pre>
+<p>Для ввода <code>4 7 2 9 5</code> получится <code>5 9 2 7 4 </code>.</p>
+<p>Цикл начинается с последнего индекса <code>len(a) - 1</code> и идёт до нуля с шагом −1. Тот же результат даёт срез <code>a[::-1]</code>, но он создаёт копию списка.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Найдите сумму и среднее арифметическое чисел, введённых через пробел.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = list(map(int, input(&quot;Числа: &quot;).split()))
+print(&quot;Сумма:&quot;, sum(a))
+print(&quot;Среднее:&quot;, sum(a) / len(a))</code></pre>
+<p>Для ввода <code>4 7 2 9 5</code> сумма равна 27, а среднее — <code>5.4</code>. Делить нужно после того, как массив введён: <code>len(a)</code> известна только тогда.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Найдите наибольший элемент списка <code>[15, 3, 27, 8, 27]</code> и индекс его первого вхождения.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = [15, 3, 27, 8, 27]
+mx = max(a)
+print(&quot;Максимум:&quot;, mx)
+print(&quot;Первый индекс:&quot;, a.index(mx))</code></pre>
+<p>Вывод: <code>Максимум: 27</code> и <code>Первый индекс: 2</code>. Число 27 встречается дважды, но <code>index</code> возвращает только первое вхождение.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Найдите минимум списка <code>[15, 3, 27, 8, 27]</code>, не используя функцию <code>min</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = [15, 3, 27, 8, 27]
+m = a[0]
+for x in a:
+    if x &lt; m:
+        m = x
+print(&quot;Минимум:&quot;, m)</code></pre>
+<p>Вывод: <code>Минимум: 3</code>.</p>
+<p>Начальное значение берут из первого элемента, а не из нуля: если бы все числа были положительными, минимум нашёлся бы неверно.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Дан список <code>[5, 8, 3, 8, 7, 8]</code>. Сколько раз в нём встречается число, которое вводит пользователь?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = [5, 8, 3, 8, 7, 8]
+x = int(input(&quot;Число: &quot;))
+count = 0
+for y in a:
+    if y == x:
+        count += 1
+print(&quot;Встречается раз:&quot;, count)</code></pre>
+<p>Для <code>x = 8</code> вывод — <code>Встречается раз: 3</code>. Счётчик <code>count</code> считает события, поэтому обнуляется до цикла.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Подсчитайте количество чётных элементов в списке <code>[5, 8, 3, 12, 7]</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = [5, 8, 3, 12, 7]
+k = 0
+for x in a:
+    if x % 2 == 0:
+        k += 1
+print(&quot;Чётных:&quot;, k)</code></pre>
+<p>Вывод: <code>Чётных: 2</code> — это числа 8 и 12. Остаток от деления на 2 равен нулю только у чётных чисел.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Что выведет программа? Объясните каждую строку вывода.</p>
+<pre><code>a = [3, 1, 4]
+a.append(1)
+a[0] = 10
+print(a)
+print(a[-2])
+print(len(a))</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вывод:</p>
+<ul>
+<li><code>[10, 1, 4, 1]</code> — <code>append(1)</code> добавил элемент в конец, а <code>a[0] = 10</code> заменил первый;</li>
+<li><code>4</code> — предпоследний элемент;</li>
+<li><code>4</code> — длина стала равна четырём.</li>
+</ul>
+<p><code>append</code> увеличивает длину списка на единицу, а присваивание по индексу только заменяет значение.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>Выведите все элементы списка <code>[4, 7, 2, 9, 5]</code>, которые больше среднего арифметического.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = [4, 7, 2, 9, 5]
+avg = sum(a) / len(a)
+for x in a:
+    if x &gt; avg:
+        print(x, end=&quot; &quot;)</code></pre>
+<p>Сумма равна 27, среднее — 5.4, поэтому вывод: <code>7 9 </code>. Элемент 5 меньше среднего и в ответ не попадает. Среднее вычисляют до цикла, иначе его пришлось бы пересчитывать на каждом шаге.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если ответ не сходится, проверьте три вещи: с нуля ли вы начали нумерацию, обнулён ли накопитель до цикла и не путаете ли вы значение элемента с его индексом. Для поиска минимума и максимума начинайте с <code>a[0]</code>, а перед вызовом <code>index</code> убедитесь, что элемент вообще есть в списке.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../07-solving-on-computer/theory.html"><span class="dir">Предыдущая тема</span>Решение задач на компьютере</a><a class="next" href="../09-algorithm-design/theory.html"><span class="dir">Следующая тема</span>Конструирование алгоритмов</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

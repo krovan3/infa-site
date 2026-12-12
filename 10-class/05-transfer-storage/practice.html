@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Передача и хранение информации — 10 класс · Информатика</title>
+<meta name="description" content="Каналы связи, скорость передачи, носители, объём и надёжность хранения.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Передача и хранение информации</div>
+  <div class="ph-sub">§ 1.5 · 10 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 10 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Передача и хранение информации</h1>
+<p class="subtitle">§ 1.5 · 10 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на передачу первым делом запишите формулу V = I ÷ t и приведите все величины к одной системе единиц: биты и секунды либо байты и секунды. Ответ обязательно сопровождайте единицами измерения.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Файл объёмом 480 Мбайт передан по сети за 4 минуты. Найдите скорость передачи в Мбайт/с и в Мбит/с.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Время: 4 мин = 240 с.</p>
+<p>V = 480 Мбайт ÷ 240 с = <b>2 Мбайт/с</b>. В битах: 2 × 8 = <b>16 Мбит/с</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Сколько секунд займёт передача файла 2 Мбайт по каналу 500 Кбит/с?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Приведём объём к килобитам: 2 Мбайт = 2048 Кбайт = 16 384 Кбит.</p>
+<p>t = I ÷ V = 16 384 ÷ 500 ≈ <b>33 с</b>. Если считать по-крупному (2 Мбайт = 16 Мбит, 500 Кбит/с = 0,5 Мбит/с), получим 32 с — разница из-за округления приставок.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Канал имеет скорость 10 Мбит/с. Какой объём данных можно передать за 1 минуту? Ответ дайте в мегабайтах.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>1 мин = 60 с. I = V × t = 10 Мбит/с × 60 с = 600 Мбит.</p>
+<p>Переведём в мегабайты: 600 ÷ 8 = <b>75 Мбайт</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Текст объёмом 1 Кбайт передаётся по каналу со скоростью 1024 бит/с. Сколько это займёт времени?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>1 Кбайт = 1024 байт = 8192 бит.</p>
+<p>t = 8192 ÷ 1024 = <b>8 секунд</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Сколько времени нужно на скачивание файла 700 Мбайт при скорости 100 Мбит/с?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Переведём объём в мегабиты: 700 × 8 = 5600 Мбит.</p>
+<p>t = 5600 ÷ 100 = <b>56 секунд</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>На флешку объёмом 16 Гбайт записывают фотографии по 4 Мбайт. Сколько снимков поместится?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Объём флешки в мегабайтах: 16 × 1024 = 16 384 Мбайт.</p>
+<p>16 384 ÷ 4 = <b>4096 фотографий</b>. Служебные данные файловой системы немного уменьшат это число.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Файл объёмом 1,5 Мбайт передан за 24 секунды. Определите скорость канала в Кбит/с.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>1,5 Мбайт = 1,5 × 8 = 12 Мбит.</p>
+<p>V = 12 Мбит ÷ 24 с = 0,5 Мбит/с = <b>500 Кбит/с</b>. Обратите внимание на порядок величин: килобиты, а не килобайты.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Фильм занимает 1 Гбайт. Сколько времени займёт его загрузка при скорости 16 Мбит/с? Ответ дайте в минутах и секундах.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>1 Гбайт = 1024 Мбайт = 8192 Мбит.</p>
+<p>t = 8192 ÷ 16 = 512 с. Это 8 мин 32 с (8 × 60 = 480, остаток 32).</p>
+<p>Ответ: <b>512 секунд, или 8 мин 32 с</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>Нужно записать на CD (700 Мбайт) архив объёмом 2 Гбайт. Сколько дисков потребуется и сколько места останется на последнем?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>2 Гбайт = 2 × 1024 = 2048 Мбайт.</p>
+<p>2048 ÷ 700 ≈ 2,93, значит целых дисков нужно <b>3</b>.</p>
+<p>На двух дисках поместится 1400 Мбайт, остаток 648 Мбайт уйдёт на третий. Свободно на нём останется 700 − 648 = <b>52 Мбайт</b>.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Перед подстановкой в формулу выпишите, что дано, в каких единицах, и переведите всё в биты и секунды. Если ответ «некрасивый», проверьте, не перепутаны ли биты с байтами. И помните: скорость канала — это не объём файла, а объём, проходящий за одну секунду.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../04-processing/theory.html"><span class="dir">Предыдущая тема</span>Обработка информации</a><a class="next" href="../06-history-computing/theory.html"><span class="dir">Следующая тема</span>История развития вычислительной техники</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

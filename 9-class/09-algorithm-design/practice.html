@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Конструирование алгоритмов — 9 класс · Информатика</title>
+<meta name="description" content="Метод последовательной детализации, вспомогательные алгоритмы, структурирование.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Конструирование алгоритмов</div>
+  <div class="ph-sub">§ 2.3 · 9 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 9 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Конструирование алгоритмов</h1>
+<p class="subtitle">§ 2.3 · 9 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на конструирование алгоритмов сначала составьте план из крупных шагов, затем уточните каждый шаг и только после этого пишите код. Если одно и то же действие встречается дважды, вынесите его во вспомогательный алгоритм.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Что такое метод последовательной детализации? Почему его называют нисходящим проектированием?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Метод последовательной детализации — это построение алгоритма от общей задачи к частным подзадачам. Сначала задачу делят на несколько крупных частей, затем каждую часть уточняют, пока шаг не станет простой командой.</p>
+<p>Нисходящим его называют потому, что движение идёт «сверху вниз»: от целого к деталям, а не наоборот.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Разбейте задачу «перевести число секунд в часы, минуты и секунды» на подзадачи методом последовательной детализации.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Крупные шаги:</p>
+<ol>
+<li>Ввести количество секунд <code>s</code>.</li>
+<li>Вычислить часы: <code>s // 3600</code>.</li>
+<li>Вычислить остаток секунд после часов и минуты: <code>(s % 3600) // 60</code>.</li>
+<li>Вычислить оставшиеся секунды: <code>s % 60</code>.</li>
+<li>Вывести результат.</li>
+</ol>
+<p>Шаги 2–4 уже простые: каждый выражается одной формулой, поэтому дальнейшая детализация не нужна.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Напишите программу из задачи 2. Проверьте её на числе 3725.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>s = int(input(&quot;Секунды: &quot;))
+
+hours = s // 3600
+minutes = (s % 3600) // 60
+seconds = s % 60
+
+print(hours, &quot;ч&quot;, minutes, &quot;мин&quot;, seconds, &quot;с&quot;)</code></pre>
+<p>Для 3725 программа выведет <code>1 ч 2 мин 5 с</code>: 3725 = 3600 + 120 + 5. Остаток от деления на 3600 отбрасывает уже посчитанные часы, а <code>// 60</code> превращает его в минуты.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>В программе формула площади круга записана дважды. Перепишите её так, чтобы формула встречалась один раз.</p>
+<pre><code>r1 = float(input())
+s1 = 3.14 * r1 * r1
+r2 = float(input())
+s2 = 3.14 * r2 * r2
+print(s1 - s2)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def circle_area(r):
+    return 3.14 * r * r
+
+r1 = float(input())
+r2 = float(input())
+print(circle_area(r1) - circle_area(r2))</code></pre>
+<p>Формула теперь записана один раз во вспомогательном алгоритме. Если понадобится повысить точность и заменить 3.14 на <code>math.pi</code>, правка будет в одном месте.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Напишите вспомогательный алгоритм <code>is_even(n)</code>, который возвращает <code>True</code>, если число чётное, и <code>False</code> в противном случае. Проверьте его на числах 4, 7, 10 и 13.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def is_even(n):
+    return n % 2 == 0
+
+for x in [4, 7, 10, 13]:
+    print(x, is_even(x))</code></pre>
+<p>Вывод:</p>
+<ul>
+<li><code>4 True</code>;</li>
+<li><code>7 False</code>;</li>
+<li><code>10 True</code>;</li>
+<li><code>13 False</code>.</li>
+</ul>
+<p>Функция возвращает результат сравнения, а не печатает его. Поэтому её можно использовать внутри условия <code>if is_even(n):</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Составьте программу, которая по сторонам прямоугольника находит его периметр и площадь. Оформите вычисления как два вспомогательных алгоритма.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def perimeter(a, b):
+    return 2 * (a + b)
+
+def area(a, b):
+    return a * b
+
+a = float(input(&quot;a: &quot;))
+b = float(input(&quot;b: &quot;))
+
+print(&quot;Периметр:&quot;, perimeter(a, b))
+print(&quot;Площадь:&quot;, area(a, b))</code></pre>
+<p>Для сторон 3 и 4 вывод: <code>Периметр: 14.0</code> и <code>Площадь: 12.0</code>. Каждая функция отвечает за одну формулу, поэтому главная часть программы читается как план задачи.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Что выведет программа? Опишите порядок вызовов.</p>
+<pre><code>def square(x):
+    return x * x
+
+def total(x, y):
+    return square(x) + square(y)
+
+print(total(3, 4))
+print(square(total(1, 2)))</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вывод: <code>25</code> и <code>25</code>.</p>
+<p>Первый вызов: <code>total(3, 4)</code> вычисляет <code>9 + 16 = 25</code>.</p>
+<p>Второй вызов идёт изнутри наружу: сначала <code>total(1, 2)</code> даёт <code>1 + 4 = 5</code>, затем <code>square(5)</code> даёт 25. Вспомогательные алгоритмы могут вызывать друг друга.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Зачем в программе о кольце проверяется условие <code>R &gt; r</code>? Что будет, если его убрать, а радиусы ввести наоборот?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Проверка нужна потому, что внешний радиус по смыслу задачи больше внутреннего. Если ввести <code>R = 3</code>, <code>r = 5</code>, площадь кольца по формуле получится отрицательной: 28.27 − 78.54 = −50.27, а площадь не может быть меньше нуля.</p>
+<p>Условие относится к формализации: в математической модели задачи записано ограничение <code>R &gt; r</code>. Программа должна проверять такие ограничения до вычислений.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если программа становится длинной, вернитесь к плану: сколько в задаче крупных шагов и какие из них повторяются? Повторяющийся шаг оформляйте как функцию с понятным именем. Не начинайте писать код, пока не можете объяснить решение по шагам своими словами.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../08-arrays/theory.html"><span class="dir">Предыдущая тема</span>Одномерные массивы целых чисел</a><a class="next" href="../10-subroutines-python/theory.html"><span class="dir">Следующая тема</span>Запись вспомогательных алгоритмов на языке Python</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

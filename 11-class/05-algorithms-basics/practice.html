@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Основные сведения об алгоритмах — 11 класс · Информатика</title>
+<meta name="description" content="Свойства алгоритмов, способы записи, оценка сложности.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Основные сведения об алгоритмах</div>
+  <div class="ph-sub">§ 2.1 · 11 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 11 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Основные сведения об алгоритмах</h1>
+<p class="subtitle">§ 2.1 · 11 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на алгоритмы полезно сначала ответить на два вопроса: что дано и что нужно получить. Потом выбирают способ записи, а в конце проверяют свойства — особенно конечность и результативность.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Определите, какое свойство алгоритма нарушено: а) «повторяй, пока не надоест»; б) «добавь немного соли»; в) «сложи 2 и 3»; г) алгоритм считает ответ, но нигде его не выводит.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>а) <b>конечность</b> — не указано, когда повторение закончится; б) <b>детерминированность</b> — «немного» каждый понимает по-своему; в) <b>массовость</b> — алгоритм решает один пример, а не класс задач; г) <b>результативность</b> — результата нет, хотя работа выполнена.</p>
+<p>Понятность и дискретность в этих примерах не нарушены: шаги отдельные и записаны доступными командами.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Какая фигура блок-схемы обозначает: а) начало и конец; б) действие; в) проверку условия; г) ввод и вывод данных?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>а) овал; б) прямоугольник; в) ромб; г) параллелограмм.</p>
+<p>Из ромба выходят две стрелки — «да» и «нет», поэтому именно он задаёт ветвление. У начала одна выходящая стрелка, у конца — ни одной.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Запишите псевдокод в виде программы на Python: ввод n, сумма цифр числа, вывод суммы.</p>
+<pre><code>нач
+  ввод n
+  s := 0
+  пока n &gt; 0
+    s := s + n mod 10
+    n := n div 10
+  кц
+  вывод s
+кон</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>n = int(input(&quot;n: &quot;))
+s = 0
+while n &gt; 0:
+    s += n % 10
+    n //= 10
+print(s)</code></pre>
+<p>Для n = 2026 результат 10: 2 + 0 + 2 + 6. В Python <code>mod</code> записывается как <code>%</code>, а <code>div</code> — как <code>//</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Определите сложность функции и число операций при n = 50.</p>
+<pre><code>def total(n):
+    s = 0
+    for i in range(n):
+        s += i
+    return s</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Сложность O(n): один цикл, тело выполняется n раз. При n = 50 цикл сделает 50 шагов.</p>
+<p>Постоянные операции до и после цикла (присваивание нуля, возврат значения) на класс сложности не влияют.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Определите сложность фрагмента и число операций при n = 100.</p>
+<pre><code>n = 100
+count = 0
+for i in range(n):
+    for j in range(n):
+        count += 1</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Сложность O(n²): внешний цикл выполняется n раз, и на каждом шаге внутренний тоже n раз, значит n × n = 10 000 операций при n = 100.</p>
+<p>Вложенные циклы перемножаются, поэтому рост квадратичный: при n = 1000 операций станет уже миллион.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Сколько шагов выполнит цикл при n = 1024? Как называется такая сложность?</p>
+<pre><code>n = 1024
+steps = 0
+while n &gt; 1:
+    n = n // 2
+    steps += 1
+print(steps)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>10 шагов: 1024 → 512 → 256 → 128 → 64 → 32 → 16 → 8 → 4 → 2 → 1. Каждое деление уменьшает число вдвое, всего получилось десять делений; когда остаётся 1, условие <code>1 &gt; 1</code> ложно и цикл заканчивается.</p>
+<p>Объём данных каждый раз уменьшается вдвое — это сложность O(log n). Именно поэтому двоичный поиск так быстро работает на больших массивах.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Сколько сравнений потребуется двоичному поиску в худшем случае для массива из 1024 элементов? А для 1 048 576 элементов?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Для 1024 элементов — 10 сравнений, потому что 2¹⁰ = 1024. Для 1 048 576 элементов — 20 сравнений, потому что 2²⁰ = 1 048 576.</p>
+<p>Линейному поиску в тех же условиях понадобилось бы 1024 и 1 048 576 сравнений соответственно.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Напишите программу линейного поиска, которая выводит индекс найденного элемента и число выполненных сравнений.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>data = [5, 12, 7, 30, 18, 3]
+target = 18
+comparisons = 0
+found = -1
+for i in range(len(data)):
+    comparisons += 1
+    if data[i] == target:
+        found = i
+        break
+print(&quot;Индекс:&quot;, found, &quot;Сравнений:&quot;, comparisons)</code></pre>
+<p>Результат: <code>Индекс: 4 Сравнений: 5</code>.</p>
+<p>Элемент 18 стоит пятым по счёту, поэтому понадобилось 5 сравнений. Если бы искомого числа не было, счётчик дошёл бы до 6 — это худший случай O(n).</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>Проверьте работу двоичного поиска на массиве из восьми чисел. Что выведет программа?</p>
+<pre><code>def binary_search(data, target):
+    left, right = 0, len(data) - 1
+    steps = 0
+    while left &lt;= right:
+        steps += 1
+        mid = (left + right) // 2
+        if data[mid] == target:
+            return mid, steps
+        if data[mid] &lt; target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1, steps
+
+numbers = [2, 4, 8, 16, 32, 64, 128, 256]
+print(binary_search(numbers, 64))</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Программа выведет <code>(5, 2)</code>.</p>
+<p>Первый шаг: <code>mid = 3</code>, значение 16 меньше 64, поэтому <code>left</code> становится 4. Второй шаг: <code>mid = 5</code>, значение 64 совпало — найдено за 2 сравнения. Для восьми элементов это максимум возможного при O(log n).</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Оценивая сложность, считайте не строки кода, а количество повторений: один цикл — O(n), вложенные циклы перемножаются, деление задачи пополам даёт O(log n). И не забывайте: двоичный поиск работает только в отсортированном массиве — иначе он найдёт не то или не найдёт ничего.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../04-data-analysis/theory.html"><span class="dir">Предыдущая тема</span>Инструменты анализа данных</a><a class="next" href="../06-algorithm-structures/theory.html"><span class="dir">Следующая тема</span>Алгоритмические структуры</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

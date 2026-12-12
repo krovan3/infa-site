@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Файловая система компьютера — 10 класс · Информатика</title>
+<meta name="description" content="Файлы, каталоги, путь, файловые системы, права доступа, архивация.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Файловая система компьютера</div>
+  <div class="ph-sub">§ 2.4 · 10 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 10 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Файловая система компьютера</h1>
+<p class="subtitle">§ 2.4 · 10 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на файловую систему главное — внимательно читать путь и маску. Символ <code>*</code> заменяет любое число символов, <code>?</code> — ровно один, а расширение отделяется от имени точкой. Для расчёта места помните: файл занимает целое число кластеров.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Дан файл <code>C:\Школа\10 класс\Информатика\итог.docx</code>. Назовите расширение, имя файла, папку, в которой он лежит, и полное имя файла.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Расширение — <code>docx</code>, имя — <code>итог</code>, папка — <code>Информатика</code>. Полное имя файла — <code>C:\Школа\10 класс\Информатика\итог.docx</code>, то есть путь плюс имя с расширением.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>В каталоге есть файлы <code>dom.doc</code>, <code>dom.docx</code>, <code>dom.txt</code>, <code>dom2.doc</code>, <code>domm.doc</code>. Какие из них подходят под маску <code>*.doc</code>?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Подходят <code>dom.doc</code>, <code>dom2.doc</code> и <code>domm.doc</code>: маска требует, чтобы имя заканчивалось на <code>.doc</code>. Файл <code>dom.docx</code> не подходит, потому что его расширение — <code>docx</code>, а <code>dom.txt</code> имеет другое расширение.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Размер кластера — 4096 байт, размер файла — 15 000 байт. Сколько кластеров займёт файл и каков будет перерасход места?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>15 000 ÷ 4096 ≈ 3,66, значит нужно 4 кластера. Реальный объём: 4 × 4096 = 16 384 байт. Перерасход: 16 384 − 15 000 = 1384 байта. Трёх кластеров не хватило бы: 3 × 4096 = 12 288 байт.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>На диске объёмом 16 Гбайт хранят файлы по 2,5 Мбайт. Сколько целых файлов поместится?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>16 Гбайт = 16 × 1024 = 16 384 Мбайт. Делим: 16 384 ÷ 2,5 = 6553,6. Значит, поместится 6553 целых файла, а остаток места составит 0,6 × 2,5 = 1,5 Мбайт.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Можно ли записать файл размером 6 Гбайт на флешку, отформатированную в FAT32? Ответ объясните.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Нельзя: в FAT32 размер одного файла ограничен 4 Гбайт. Чтобы записать такой файл, флешку нужно отформатировать в exFAT или NTFS — эти файловые системы поддерживают файлы больше 4 Гбайт.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Файл <code>more.jpg</code> лежит в папке <code>Лето</code>, которая вложена в папку <code>Фото</code> на диске <code>D:</code>. Запишите полное имя файла.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>D:\Фото\Лето\more.jpg</code>. Сначала указывают диск, затем папки от корня к вложенной, а в конце — имя файла с расширением. Разделитель в Windows — обратная косая черта.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Файл перестал быть виден в Проводнике, хотя точно существует. В чём причина и что делать?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Скорее всего, у файла установлен атрибут «скрытый». Нужно включить показ скрытых элементов в Проводнике: вкладка «Вид» → «Показать» → «Скрытые элементы». Атрибут не удаляет файл и не меняет его содержимое.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>В каталоге лежат файлы <code>a.doc</code>, <code>b.docx</code>, <code>c.txt</code>, <code>d.jpeg</code>, <code>e.mp3</code>. Какие подходят под маску <code>*.???</code>?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Подходят <code>a.doc</code>, <code>c.txt</code> и <code>e.mp3</code>: знак <code>?</code> заменяет ровно один символ, поэтому маска требует расширения из трёх символов. У файлов <code>b.docx</code> и <code>d.jpeg</code> расширения длиннее, поэтому они не подходят.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>При разборе пути двигайтесь от корня к файлу: диск, затем папки по порядку, затем имя с расширением. При работе с маской проверяйте конец имени: <code>*</code> может заменить и пустую строку, поэтому <code>*.doc</code> подходит и для файла <code>a.doc</code>. И помните, что маленький файл всё равно занимает целый кластер.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../08-software/theory.html"><span class="dir">Предыдущая тема</span>Программное обеспечение компьютера</a><a class="next" href="../10-numbers-positional/theory.html"><span class="dir">Следующая тема</span>Представление чисел в позиционных системах</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

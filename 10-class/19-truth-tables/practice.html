@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Таблицы истинности — 10 класс · Информатика</title>
+<meta name="description" content="Построение таблиц для сложных выражений, порядок действий, число строк.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Таблицы истинности</div>
+  <div class="ph-sub">§ 4.3 · 10 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 10 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Таблицы истинности</h1>
+<p class="subtitle">§ 4.3 · 10 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на таблицы истинности действуйте по порядку: выпишите переменные, посчитайте число строк, затем добавьте столбцы для промежуточных операций. Готовую таблицу проверяйте по строкам — ошибка почти всегда обнаруживается в одной из них.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Постройте таблицу истинности для выражения F = A ∧ ¬B.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>¬B</th><th>F</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<p>Переменных две, поэтому строк 2² = 4. Выражение истинно только на наборе A = 1, B = 0: конъюнкция требует, чтобы оба её операнда были равны 1.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Постройте таблицу истинности для F = (A ∨ B) → ¬A. При каких значениях A выражение истинно?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>A ∨ B</th><th>¬A</th><th>F</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<p>Импликация ложна только тогда, когда посылка истинна, а следствие ложно. Здесь это происходит в двух нижних строках: при A = 1 посылка A ∨ B всегда равна 1, а ¬A равно 0. Значит, F истинно только при A = 0.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Постройте таблицу истинности для F = (A → B) ∨ C.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>A → B</th><th>F</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+<p>Переменных три, поэтому строк 2³ = 8. Дизъюнкция равна 0 только тогда, когда оба её операнда равны 0: A → B = 0 и C = 0. Импликация ложна только при A = 1, B = 0, значит F = 0 на единственном наборе A = 1, B = 0, C = 0.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Сколько строк и сколько столбцов понадобится для таблицы истинности выражения F = ¬A ∨ B ∧ C, если считать все промежуточные операции?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Переменных три (A, B, C), значит строк 2³ = 8. Столбцы: A, B, C, ¬A, B ∧ C и итоговый F — всего 6 столбцов.</p>
+<p>Порядок операций подсказывает и порядок столбцов: сначала ¬A, затем B ∧ C (операция И старше ИЛИ), и только в конце дизъюнкция.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>В таблице истинности некоторой операции F потерялись два значения. Восстановите их и назовите операцию.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>F</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>?</td></tr>
+<tr><td>1</td><td>0</td><td>?</td></tr>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Пропущенные значения — 0 и 0, а операция — <b>эквивалентность</b>: F = A ↔ B.</p>
+<p>Она истинна тогда и только тогда, когда значения A и B совпадают, поэтому единицы стоят в строках 00 и 11. Ни одна другая операция из двух переменных такой столбец не даёт.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Равносильны ли выражения A → B и ¬A ∨ B? Ответ обоснуйте таблицей.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>A → B</th><th>¬A</th><th>¬A ∨ B</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p>Столбцы совпадают во всех четырёх строках, значит выражения равносильны: A → B = ¬A ∨ B.</p>
+<p>Это важное тождество: оно позволяет заменять импликацию дизъюнкцией и упрощать сложные условия. Запомните и обратную запись: ¬A ∨ B читается «не A или B».</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Вычислите значение выражения F = ¬(A ∨ B) ∧ C при A = 0, B = 0, C = 1, не строя таблицу.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Действуем по приоритету. Сначала скобки: A ∨ B = 0 ∨ 0 = 0. Затем отрицание: ¬0 = 1. И последняя операция: 1 ∧ C = 1 ∧ 1 = <b>1</b>.</p>
+<p>Ответ: <b>F = 1</b>. Обратите внимание: отрицание относится ко всей скобке, а не только к переменной A.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Логическая функция задана таблицей. Определите, какая формула ей соответствует: A ∧ B, A ∨ B или A → B.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>F</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Подходит формула <b>A → B</b>.</p>
+<p>Единственный ноль стоит в строке A = 1, B = 0 — это как раз единственный случай, когда импликация ложна. Конъюнкция дала бы единицу только в последней строке, а дизъюнкция — во всех строках, кроме первой.</p>
+<p>Проверка: при A = 0 обе строки дают 1 (ложная посылка), при A = 1, B = 1 — тоже 1.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если таблица «не сходится», начните с проверки числа строк: для трёх переменных их должно быть ровно 8. Затем убедитесь, что столбцы идут в порядке приоритета операций. И помните: строку с A = 0, B = 0 не нужно путать со строкой A = 1, B = 1 — именно в крайних строках чаще всего и прячется ошибка.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../18-logic-algebra/theory.html"><span class="dir">Предыдущая тема</span>Алгебра логики</a><a class="next" href="../20-logic-transformations/theory.html"><span class="dir">Следующая тема</span>Преобразование логических выражений</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

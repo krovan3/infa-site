@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кодирование графической информации — 10 класс · Информатика</title>
+<meta name="description" content="Пиксель, разрешение, глубина цвета, палитра, объём изображения.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Кодирование графической информации</div>
+  <div class="ph-sub">§ 3.6 · 10 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 10 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Кодирование графической информации</h1>
+<p class="subtitle">§ 3.6 · 10 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Во всех задачах используйте формулу V = W × H × i, а результат переводите в байты делением на 8. Следите за единицами: глубина цвета задаётся в битах, а объём файла — в байтах и килобайтах.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Изображение имеет размер 640 × 480 пикселей и глубину цвета 8 бит. Каков его объём без сжатия?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>V = 640 × 480 × 8 = 2 457 600 бит = 307 200 байт = 300 Кбайт.</p>
+<p>Ровно 300 Кбайт — потому что 8 бит на пиксель равны одному байту.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Экран 1024 × 768 работает в режиме High Color (16 бит на пиксель). Сколько видеопамяти нужно для одного кадра?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>V = 1024 × 768 × 16 = 12 582 912 бит = 1 572 864 байт = 1536 Кбайт = 1,5 Мбайт.</p>
+<p>Именно столько занимает один кадр; для плавной анимации кадры приходится обновлять десятки раз в секунду.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Сколько цветов содержит палитра изображения с глубиной цвета 5 бит?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>N = 2^5 = 32 цвета.</p>
+<p>Каждый новый бит удваивает число цветов: 1 бит — 2 цвета, 2 бита — 4, 3 бита — 8 и так далее.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Изображение 512 × 512 пикселей содержит 256 цветов. Найдите его объём.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>256 цветов означают глубину 8 бит, так как 2^8 = 256.</p>
+<p>V = 512 × 512 × 8 = 2 097 152 бита = 262 144 байта = 256 Кбайт.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Фотография 1280 × 1024 сохранена без сжатия в режиме True Color (24 бита). Каков её объём в мегабайтах?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>V = 1280 × 1024 × 24 = 31 457 280 бит = 3 932 160 байт.</p>
+<p>3 932 160 ÷ 1024 = 3840 Кбайт, а 3840 ÷ 1024 = 3,75 Мбайт.</p>
+<p>Ответ: 3,75 Мбайт.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Изображение с глубиной цвета 24 бита занимает 2,25 Мбайт. Сколько в нём пикселей?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Переведём объём в байты: 2,25 × 1024 × 1024 = 2 359 296 байт. На один пиксель приходится 24 ÷ 8 = 3 байта.</p>
+<p>Число пикселей: 2 359 296 ÷ 3 = 786 432.</p>
+<p>Это, например, кадр 1024 × 768: 1024 × 768 = 786 432.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Во сколько раз увеличится объём изображения при переходе от 8-битной палитры к 24-битному цвету, если разрешение не меняется?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Объём пропорционален глубине цвета, разрешение одинаково: 24 ÷ 8 = 3.</p>
+<p>Ответ: в 3 раза. Число цветов при этом вырастет с 256 до 16 777 216, то есть в 65 536 раз.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Изображение 200 × 150 пикселей имеет палитру из 64 цветов. Каков его объём в килобайтах?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>64 = 2^6, значит, глубина цвета равна 6 битам.</p>
+<p>V = 200 × 150 × 6 = 180 000 бит = 22 500 байт ≈ 22 Кбайт (22 500 ÷ 1024 ≈ 21,97).</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Порядок решения: найдите N = 2^i (или i по числу цветов), перемножьте ширину, высоту и глубину, затем разделите на 8 и на 1024. Если в задаче дан объём файла, а нужен размер картинки, действуйте в обратном порядке. Помните, что размер сжатого файла (JPEG, PNG) всегда меньше расчётного.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../14-text-coding/theory.html"><span class="dir">Предыдущая тема</span>Кодирование текстовой информации</a><a class="next" href="../16-audio-coding/theory.html"><span class="dir">Следующая тема</span>Кодирование звуковой информации</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

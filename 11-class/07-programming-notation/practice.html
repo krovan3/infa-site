@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Запись алгоритмов на языках программирования — 11 класс · Информатика</title>
+<meta name="description" content="Синтаксис Python, типы данных, ввод-вывод, отладка и тестирование.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Запись алгоритмов на языках программирования</div>
+  <div class="ph-sub">§ 2.3 · 11 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 11 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Запись алгоритмов на языках программирования</h1>
+<p class="subtitle">§ 2.3 · 11 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на запись алгоритмов сначала выпишите на бумаге, что дано и что нужно найти, и только потом пишите код. Проверяйте программу на маленьких числах — так ошибка видна сразу.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Даны два катета прямоугольного треугольника. Составьте программу, которая находит гипотенузу по теореме Пифагора.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>import math
+
+a = float(input(&quot;Катет a: &quot;))
+b = float(input(&quot;Катет b: &quot;))
+c = math.sqrt(a * a + b * b)
+print(&quot;Гипотенуза:&quot;, c)</code></pre>
+<p>Для катетов 3 и 4 программа выведет <code>Гипотенуза: 5.0</code>. Функция <code>math.sqrt</code> из модуля <code>math</code> извлекает квадратный корень; сумму квадратов считаем в скобках, чтобы корень относился ко всему выражению.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Поменяйте местами значения двух переменных <code>a</code> и <code>b</code>, введённых с клавиатуры.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = int(input(&quot;a: &quot;))
+b = int(input(&quot;b: &quot;))
+a, b = b, a
+print(&quot;a =&quot;, a, &quot;b =&quot;, b)</code></pre>
+<p>Для <code>5</code> и <code>9</code> получим <code>a = 9 b = 5</code>. В Python обмен делается одной командой: правая часть вычисляется до присваивания, поэтому значения не теряются. Без этой возможности понадобилась бы третья переменная: <code>c = a</code>, <code>a = b</code>, <code>b = c</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Дано число секунд <code>5000</code>. Переведите его в часы, минуты и секунды, используя целочисленное деление и остаток.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>total = 5000
+h = total // 3600
+m = total % 3600 // 60
+s = total % 60
+print(h, &quot;ч&quot;, m, &quot;мин&quot;, s, &quot;с&quot;)</code></pre>
+<p>Результат: <code>1 ч 23 мин 20 с</code>. Проверка: 5000 = 3600 + 1400, а 1400 = 23 × 60 + 20. Каждый следующий разряд получается из остатка предыдущего — так же переводят рубли в копейки и наоборот.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Найдите среднее арифметическое трёх чисел, введённых с клавиатуры, и выведите его с двумя знаками после запятой.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = float(input(&quot;a: &quot;))
+b = float(input(&quot;b: &quot;))
+c = float(input(&quot;c: &quot;))
+avg = (a + b + c) / 3
+print(&quot;Среднее:&quot;, round(avg, 2))</code></pre>
+<p>Для 4, 5 и 3 получим <code>Среднее: 4.0</code>. Скобки обязательны: без них разделилось бы только число <code>c</code>. Функция <code>round</code> округляет результат до нужного числа знаков.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Что выведет программа? Объясните каждую строку.</p>
+<pre><code>a = 9
+b = 2
+print(a / b)
+print(a // b)
+print(a % b)
+print(a ** b)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вывод:</p>
+<pre><code>4.5
+4
+1
+81</code></pre>
+<p>Первая строка — обычное деление, оно всегда даёт вещественное число. Вторая — целочисленное деление: 4 целых «двойки» входят в 9. Третья — остаток: 9 = 4 × 2 + 1. Четвёртая — возведение в степень: 9² = 81.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Магазин продаёт товар по цене <code>price</code> в количестве <code>count</code>. Если стоимость покупки больше 1000 рублей, предоставляется скидка 10 процентов. Выведите сумму к оплате.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>price = float(input(&quot;Цена: &quot;))
+count = int(input(&quot;Количество: &quot;))
+cost = price * count
+if cost &gt; 1000:
+    cost = cost * 0.9
+print(&quot;К оплате:&quot;, round(cost, 2))</code></pre>
+<p>Для цены 250 и количества 5 стоимость равна 1250, после скидки — <code>К оплате: 1125.0</code>. Обратите внимание на порядок: сначала считается полная стоимость, и только потом проверяется условие.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Найдите ошибку в программе и исправьте её. Программа должна выводить удвоенное число.</p>
+<pre><code>x = input(&quot;Число: &quot;)
+y = x * 2
+print(&quot;Удвоенное:&quot;, y)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Ошибка в типе данных: <code>input()</code> возвращает строку, поэтому для ввода <code>5</code> получится <code>55</code> — строка повторилась дважды, а не число удвоилось.</p>
+<pre><code>x = int(input(&quot;Число: &quot;))
+y = x * 2
+print(&quot;Удвоенное:&quot;, y)</code></pre>
+<p>Теперь для 5 вывод будет <code>Удвоенное: 10</code>. Если допускаются дробные значения, берут <code>float</code> вместо <code>int</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Автомобиль проехал <code>s</code> километров за <code>t</code> минут. Запишите алгоритм и программу, которые находят среднюю скорость в километрах в час.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>s = float(input(&quot;Расстояние, км: &quot;))
+t = float(input(&quot;Время, мин: &quot;))
+v = s / (t / 60)
+print(&quot;Скорость:&quot;, round(v, 1), &quot;км/ч&quot;)</code></pre>
+<p>Для 12 км и 15 минут получим <code>Скорость: 48.0 км/ч</code>. Минуты переводим в часы делением на 60, а затем делим расстояние на время в часах. Если разделить на <code>t</code> сразу, единицы измерения не совпадут и результат будет бессмысленным.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Перед запуском программы ответьте на три вопроса: какие данные вводятся и какого они типа, что именно нужно вычислить и в каких единицах, что должно появиться на экране. Если ответ не совпал с ожидаемым, подставьте вместо <code>input()</code> числа прямо в код — так проще отделить ошибку ввода от ошибки в формуле.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../06-algorithm-structures/theory.html"><span class="dir">Предыдущая тема</span>Алгоритмические структуры</a><a class="next" href="../08-arrays/theory.html"><span class="dir">Следующая тема</span>Структурированные типы данных. Массивы</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

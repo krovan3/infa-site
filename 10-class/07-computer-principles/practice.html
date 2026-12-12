@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Принципы устройства ЭВМ — 10 класс · Информатика</title>
+<meta name="description" content="Принципы фон Неймана, архитектура, магистраль, процессор и память.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Принципы устройства ЭВМ</div>
+  <div class="ph-sub">§ 2.2 · 10 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 10 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Принципы устройства ЭВМ</h1>
+<p class="subtitle">§ 2.2 · 10 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Задачи этой темы — на расчёт характеристик компьютера. Держите под рукой две формулы: адресуемая память равна 2ⁿ байт, а время работы — N × CPI ÷ f. Считать удобно степенями двойки: 2¹⁰ = 1024, 2²⁰ = 1 048 576, 2³⁰ = 1 073 741 824.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Процессор имеет 20-разрядную шину адреса. Сколько байт памяти он может адресовать? Ответ выразите в мегабайтах.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>2²⁰ = 1 048 576 байт. Переводим: 1 048 576 ÷ 1024 = 1024 Кбайт = 1 Мбайт. Именно поэтому 20-разрядная адресация даёт ровно 1 Мбайт.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Сколько байт может адресовать 32-разрядный процессор? Выразите ответ в гигабайтах.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>2³² = 4 294 967 296 байт. В гигабайтах: 4 294 967 296 ÷ 1024³ = 4 Гбайт. Это и есть знаменитый предел в 4 Гбайт для 32-разрядных систем.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Процессор с частотой 2,5 ГГц выполняет программу из 1 млрд команд, в среднем по 2 такта на команду. За какое время он справится?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Всего нужно 1 000 000 000 × 2 = 2 000 000 000 тактов. Время: 2 000 000 000 ÷ 2 500 000 000 = 0,8 с.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Сколько 4-байтных ячеек содержится в 8 Гбайт оперативной памяти?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>8 Гбайт = 8 × 1024³ = 8 589 934 592 байт. Делим на 4: 8 589 934 592 ÷ 4 = 2 147 483 648 ячеек. Это 2³¹ ячеек — иначе говоря, для адреса хватит 31 разряда.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Сколько тактов успеет выполнить процессор с частотой 3 ГГц за 1 мс?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>1 мс = 0,001 с. Тогда 3 000 000 000 × 0,001 = 3 000 000 тактов, то есть 3 миллиона.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Сравните два процессора: первый имеет частоту 2 ГГц и CPI = 4, второй — 1,6 ГГц и CPI = 2. Какой из них быстрее и во сколько раз?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Первый выполняет 2 000 000 000 ÷ 4 = 500 000 000 команд в секунду, второй — 1 600 000 000 ÷ 2 = 800 000 000 команд в секунду. Второй быстрее в 800 000 000 ÷ 500 000 000 = 1,6 раза, хотя его тактовая частота ниже.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Распределите устройства по видам памяти: ОЗУ, ПЗУ, SSD, кэш, жёсткий диск. Какие из них энергозависимы?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Энергозависимы ОЗУ и кэш: при выключении питания данные в них пропадают. ПЗУ, SSD и жёсткий диск данные сохраняют. При этом кэш и ОЗУ — оперативная память, а SSD и жёсткий диск — долговременная.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Файл размером 1 Гбайт переписывают на диск. Сколько это бит?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>1 Гбайт = 1024³ = 1 073 741 824 байт. В битах: 1 073 741 824 × 8 = 8 589 934 592 бит.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если в задаче встречается «сколько ячеек можно адресовать», ответ — это 2 в степени разрядности адреса. Если нужен объём в байтах, помните, что 1 Кбайт = 2¹⁰ байт, 1 Мбайт = 2²⁰ байт, 1 Гбайт = 2³⁰ байт. И не путайте байты с битами: бит в 8 раз меньше.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../06-history-computing/theory.html"><span class="dir">Предыдущая тема</span>История развития вычислительной техники</a><a class="next" href="../08-software/theory.html"><span class="dir">Следующая тема</span>Программное обеспечение компьютера</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

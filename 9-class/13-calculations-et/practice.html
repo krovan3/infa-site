@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Организация вычислений в электронных таблицах — 9 класс · Информатика</title>
+<meta name="description" content="Относительные и абсолютные ссылки, встроенные и логические функции, ошибки.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Организация вычислений в электронных таблицах</div>
+  <div class="ph-sub">§ 3.2 · 9 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 9 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Организация вычислений в электронных таблицах</h1>
+<p class="subtitle">§ 3.2 · 9 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на копирование формул сначала определите, какие ссылки должны «ехать» вместе с формулой, а какие — оставаться на месте. Записывайте ответ, а потом открывайте проверку.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>В ячейке D2 стоит формула <code>=B2*C2</code>. Её скопировали в ячейку D5. Какая формула получится и что она вычислит, если B5 = 10, а C5 = 3?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Получится <code>=B5*C5</code>. <b>Обе ссылки относительные</b>, поэтому строка выросла на 3 (с 2-й по 5-ю), а столбцы остались прежними. Значение — 10 × 3 = <b>30</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Формула <code>=B2/$B$10</code> записана в C2 и скопирована в C5. Запишите новую формулу и объясните, почему вторая ссылка не изменилась.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><b><code>=B5/$B$10</code></b>. Относительная B2 сдвинулась на три строки вниз, а у <code>$B$10</code> закреплены и столбец, и строка, поэтому делитель во всех строках остаётся одним и тем же — например, общей суммой.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Формула <code>=B$1*$A2</code> стоит в C3. Как она будет выглядеть после копирования в D5?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Получится <code>=C$1*$A4</code>. Копирование идёт на один столбец вправо и на две строки вниз. В <code>B$1</code> строка закреплена, поэтому меняется только столбец: B → C. В <code>$A2</code> закреплён столбец, поэтому меняется только строка: 2 → 4.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Общий итог записан в B1 и равен 800. В B3:B5 находятся значения 120, 200 и 480. Какую формулу нужно записать в C3, чтобы после копирования в C4 и C5 получить долю каждого значения от итога?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><b><code>=B3/$B$1</code></b>. Результаты: 120 ÷ 800 = 0,15; 200 ÷ 800 = 0,25; 480 ÷ 800 = 0,6, то есть 15 %, 25 % и 60 %. Сумма долей равна 1 — это хорошая проверка правильности расчёта.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Оценки за контрольную — 3, 5, 4, 4, 5. Какие значения дадут формулы <code>=СРЗНАЧ(B2:B6)</code> и <code>=ОКРУГЛ(СРЗНАЧ(B2:B6);1)</code>?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Сумма равна 21, чисел — 5, поэтому среднее — 21 ÷ 5 = <b>4,2</b>. Вторая формула округляет до одного знака после запятой, и результат остаётся <b>4,2</b>. Если бы среднее было 4,25, округление дало бы 4,3.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>В B2 записан итоговый балл ученика. Проходной балл — 12. Запишите формулу, которая выводит слово «зачислен», если балл не меньше 12, и «нет» в противном случае.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><b><code>=ЕСЛИ(B2&gt;=12;"зачислен";"нет")</code></b>. При B2 = 12 условие истинно — «зачислен»; при B2 = 11,9 ложно — «нет». Текстовые значения обязательно заключаются в кавычки.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Составьте формулу, которая переводит балл в оценку: от 90 — «5», от 75 — «4», от 60 — «3», иначе — «2». Что покажет формула при балле 78?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>=ЕСЛИ(B2&gt;=90;"5";ЕСЛИ(B2&gt;=75;"4";ЕСЛИ(B2&gt;=60;"3";"2")))</code>. При 78 первое условие ложно, второе истинно — формула выдаст <b>«4»</b>. Условия должны идти от самого строгого к самому мягкому, иначе, например, балл 95 сначала «попал» бы под проверку <code>&gt;=60</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>В A1 записано 5, в B1 — слово «пять», в C1 — 0. Объясните, какие ошибки дадут формулы <code>=A1+B1</code>, <code>=A1/C1</code> и <code>=СУММ(A1:C1)</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>=A1+B1</code> даст <b><code>#ЗНАЧ!</code></b>: складывать число с текстом нельзя. <code>=A1/C1</code> даст <b><code>#ДЕЛ/0!</code></b>: на ноль делить нельзя. <code>=СУММ(A1:C1)</code> вернёт <b>5</b>: функция просто пропускает текст, поэтому ошибки в этом случае не будет.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>В ячейку A1 записали формулу <code>=A1+1</code>. Что произойдёт и как называется такая ошибка?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Формула ссылается на собственную ячейку, поэтому вычислить её невозможно: чтобы получить результат, нужно уже иметь его. Это <b>циклическая ссылка</b>. Табличный процессор выдаёт предупреждение, а в ячейке показывает 0 или сообщение об ошибке. Исправление одно — убрать ссылку на саму себя, например перенести исходное число в другую ячейку.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Проверяйте ссылки до копирования: мысленно перенесите формулу в новую ячейку и сдвиньте все ссылки без <code>$</code> на столько же строк и столбцов. Если величина должна быть всегда одной и той же (курс, ставка, итог), закрепите её клавишей F4 — получится <code>$B$1</code>. После копирования выделите новую ячейку и посмотрите на строку формул: там видно, что именно получилось.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../12-spreadsheets/theory.html"><span class="dir">Предыдущая тема</span>Электронные таблицы</a><a class="next" href="../14-data-analysis/theory.html"><span class="dir">Следующая тема</span>Средства анализа и визуализации данных</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

@@ -48,12 +48,23 @@ CALLBACK_ICONS = {
 # --------------------------------------------------------------------------- #
 
 def inline(text):
-    """Инлайн-разметка: `код`, **жирный**, *курсив*, [ссылка](url)."""
+    """Инлайн-разметка: `код`, **жирный**, *курсив*, [ссылка](url).
+
+    Код временно заменяется на плейсхолдеры, чтобы звёздочки внутри него
+    не участвовали в разборе курсива и жирного.
+    """
     text = html.escape(text, quote=False)
-    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+    code_spans = []
+
+    def stash(match):
+        code_spans.append(match.group(1))
+        return "\x00%d\x00" % (len(code_spans) - 1)
+
+    text = re.sub(r"`([^`]+)`", stash, text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", text)
     text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<i>\1</i>", text)
     text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', text)
+    text = re.sub(r"\x00(\d+)\x00", lambda m: "<code>%s</code>" % code_spans[int(m.group(1))], text)
     return text
 
 
@@ -304,25 +315,68 @@ def lesson_page(title, num, grade_num, desc, body, rel, kind, pager=""):
     sub_label = "базовый уровень" if kind == "theory" else "практика"
     if kind == "theory":
         cta = '<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>'
+        toolbar = (
+            '<div class="print-toolbar">\n'
+            '  <button type="button" class="btn btn-ghost" onclick="window.print()">🖨 Печать конспекта</button>\n'
+            "</div>\n"
+        )
+        print_head = (
+            '<div class="print-only print-head">\n'
+            '  <div class="ph-title">%s</div>\n'
+            '  <div class="ph-sub">§ %s · %s класс · конспект</div>\n'
+            "</div>\n" % (html.escape(title), num, grade_num)
+        )
     else:
         cta = '<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>'
+        toolbar = (
+            '<div class="print-toolbar">\n'
+            '  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>\n'
+            '  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>\n'
+            "</div>\n"
+        )
+        print_head = (
+            '<div class="print-only print-head">\n'
+            '  <div class="ph-title">%s</div>\n'
+            '  <div class="ph-sub">§ %s · %s класс · практика</div>\n'
+            '  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>\n'
+            "</div>\n" % (html.escape(title), num, grade_num)
+        )
 
-    return (
-        head("%s — %s класс · Информатика" % (title, grade_num), rel, desc)
-        + "<body>\n"
-        '<div class="container">\n'
-        '<a href="../index.html" class="back">← К темам %s класса</a>\n'
-        '<a href="../../index.html" class="back">← На главную</a>\n'
-        "<h1>%s</h1>\n"
-        '<p class="subtitle">§ %s · %s класс · %s</p>\n'
-        "%s\n"
-        "%s\n"
-        "%s\n"
-        "</div>\n"
-        "</body>\n"
-        "</html>\n"
-        % (grade_num, html.escape(title), num, grade_num, sub_label, body, cta, pager)
+    print_script = (
+        "<script>\n"
+        "function openAnswers(state) {\n"
+        "  var list = document.querySelectorAll('details.answer');\n"
+        "  for (var i = 0; i < list.length; i++) list[i].open = state;\n"
+        "}\n"
+        "function printTasks(withAnswers) {\n"
+        "  document.body.classList.toggle('print-with-answers', !!withAnswers);\n"
+        "  openAnswers(!!withAnswers);\n"
+        "  window.print();\n"
+        "}\n"
+        "if (/[?&]answers=1/.test(location.search)) {\n"
+        "  document.body.classList.add('print-with-answers');\n"
+        "  openAnswers(true);\n"
+        "}\n"
+        "</script>\n"
+        if kind == "practice" else ""
     )
+
+    page = head("%s — %s класс · Информатика" % (title, grade_num), rel, desc)
+    page += "<body>\n"
+    page += print_head
+    page += '<div class="container">\n'
+    page += '<a href="../index.html" class="back">← К темам %s класса</a>\n' % grade_num
+    page += '<a href="../../index.html" class="back">← На главную</a>\n'
+    page += "<h1>%s</h1>\n" % html.escape(title)
+    page += '<p class="subtitle">§ %s · %s класс · %s</p>\n' % (num, grade_num, sub_label)
+    page += toolbar
+    page += body + "\n"
+    page += cta + "\n"
+    page += pager + "\n"
+    page += "</div>\n"
+    page += print_script
+    page += "</body>\n</html>\n"
+    return page
 
 
 def pager_html(prev_t, next_t):
@@ -447,6 +501,15 @@ def build_lessons(grade_dir, g):
     for chapter in g.get("chapters", []):
         flat.extend(chapter["topics"])
 
+    stub_body = (
+        '<div class="theory-block">\n'
+        "<h2>🚧 Материал готовится</h2>\n"
+        "<p>Конспект и задания по этой теме ещё пишутся. Загляните позже — "
+        "страница появится автоматически.</p>\n"
+        '<p><a href="../index.html">← Вернуться к списку тем</a></p>\n'
+        "</div>\n"
+    )
+
     missing = []
     for idx, t in enumerate(flat):
         slug = t["slug"]
@@ -473,6 +536,10 @@ def build_lessons(grade_dir, g):
             )
         else:
             missing.append(str(theory_src.relative_to(ROOT)))
+            (topic_dir / "theory.html").write_text(
+                lesson_page(t["title"], t["num"], g["classNum"], t["desc"], stub_body, "../../", "theory"),
+                encoding="utf-8",
+            )
 
         if practice_manual.exists():
             shutil.copyfile(str(practice_manual), str(topic_dir / "practice.html"))
@@ -485,6 +552,11 @@ def build_lessons(grade_dir, g):
             )
         else:
             missing.append(str(practice_src.relative_to(ROOT)))
+            (topic_dir / "practice.html").write_text(
+                lesson_page(t["title"], t["num"], g["classNum"], t["desc"], stub_body, "../../", "practice",
+                            pager_html(prev_t, next_t)),
+                encoding="utf-8",
+            )
 
     return missing
 
@@ -499,6 +571,9 @@ def check_links():
         if rel.parts and rel.parts[0] == "content":
             continue
         text = path.read_text(encoding="utf-8", errors="ignore")
+        # примеры кода не содержат настоящих ссылок — не проверяем их
+        text = re.sub(r"<pre\b[\s\S]*?</pre>", " ", text)
+        text = re.sub(r"<code\b[\s\S]*?</code>", " ", text)
         for m in re.finditer(r'(?:href|src)="([^"]+)"', text):
             target = m.group(1)
             if target.startswith(("http://", "https://", "mailto:", "data:", "#", "tel:")):
@@ -524,7 +599,7 @@ def main():
         print("  %s/index.html" % grade_dir)
 
     missing = []
-    for grade_dir in ("7-class", "8-class"):
+    for grade_dir in ("7-class", "8-class", "9-class", "10-class", "11-class"):
         missing.extend(build_lessons(grade_dir, data[grade_dir]))
 
     total = len(list(ROOT.rglob("*.html")))

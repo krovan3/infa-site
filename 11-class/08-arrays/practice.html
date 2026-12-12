@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Структурированные типы данных. Массивы — 11 класс · Информатика</title>
+<meta name="description" content="Одномерные и двумерные массивы, сортировка, поиск, обработка данных.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Структурированные типы данных. Массивы</div>
+  <div class="ph-sub">§ 2.4 · 11 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 11 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Структурированные типы данных. Массивы</h1>
+<p class="subtitle">§ 2.4 · 11 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на массивы рисуйте список на бумаге: так видно, где начинается нумерация и куда попадает результат. Проверяйте программу на массиве из трёх-четырёх элементов, прежде чем запускать на большом.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Дан массив оценок <code>[5, 4, 3, 4, 5, 5, 2, 4]</code>. Найдите сумму и среднее арифметическое оценок.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>marks = [5, 4, 3, 4, 5, 5, 2, 4]
+total = 0
+for x in marks:
+    total += x
+print(&quot;Сумма:&quot;, total)
+print(&quot;Среднее:&quot;, total / len(marks))</code></pre>
+<p>Результат: <code>Сумма: 32</code> и <code>Среднее: 4.0</code>. Сумма считается в цикле, а длина берётся у списка. Если добавить в массив ещё одну оценку, программа пересчитает среднее без исправлений — в этом и преимущество массива.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Найдите наибольший элемент массива <code>[7, 2, 9, 4, 9, 1]</code> и индекс его первого вхождения, не используя <code>max</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = [7, 2, 9, 4, 9, 1]
+best = a[0]
+index = 0
+for i in range(1, len(a)):
+    if a[i] &gt; best:
+        best = a[i]
+        index = i
+print(&quot;Максимум:&quot;, best)
+print(&quot;Первый индекс:&quot;, index)</code></pre>
+<p>Результат: <code>Максимум: 9</code> и <code>Первый индекс: 2</code>. Начальное значение берут у первого элемента, а не у нуля: иначе на массиве из отрицательных чисел ответ был бы неверным. Условие строгое (<code>&gt;</code>), поэтому сохраняется именно первое вхождение максимума.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>В массиве <code>[7, 2, 9, 4, 6, 1]</code> посчитайте количество чётных элементов и их сумму.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = [7, 2, 9, 4, 6, 1]
+count = 0
+total = 0
+for x in a:
+    if x % 2 == 0:
+        count += 1
+        total += x
+print(&quot;Чётных:&quot;, count)
+print(&quot;Их сумма:&quot;, total)</code></pre>
+<p>Результат: <code>Чётных: 3</code> и <code>Их сумма: 12</code> — это числа 2, 4 и 6. Чётность проверяют остатком от деления на 2. Счётчик и накопитель работают вместе: один считает, другой складывает.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Сформируйте новый список из оценок, которые выше среднего: <code>[4, 5, 3, 5, 4, 2, 5]</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>marks = [4, 5, 3, 5, 4, 2, 5]
+avg = sum(marks) / len(marks)
+better = []
+for m in marks:
+    if m &gt; avg:
+        better.append(m)
+print(&quot;Среднее:&quot;, avg)
+print(&quot;Выше среднего:&quot;, better)</code></pre>
+<p>Результат: <code>Среднее: 4.0</code> и <code>Выше среднего: [5, 5, 5]</code>. Новый список создают <b>до</b> цикла, а внутри только добавляют элементы методом <code>append</code>. Если создавать список в теле цикла, предыдущие находки будут теряться.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Найдите позицию числа 4 в массиве <code>[7, 2, 9, 4, 6]</code> линейным поиском. Если числа нет, выведите сообщение об этом.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = [7, 2, 9, 4, 6]
+key = 4
+position = -1
+for i in range(len(a)):
+    if a[i] == key:
+        position = i
+        break
+if position != -1:
+    print(&quot;Индекс:&quot;, position)
+else:
+    print(&quot;Не найдено&quot;)</code></pre>
+<p>Результат: <code>Индекс: 3</code>. Значение <code>-1</code> заранее означает «не найдено», потому что настоящих отрицательных индексов в этой переменной быть не может. <code>break</code> прекращает перебор, как только элемент найден.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Дан двумерный массив:</p>
+<pre><code>table = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+]</code></pre>
+<p>Найдите сумму всех элементов и сумму элементов главной диагонали.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>table = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+]
+total = 0
+diag = 0
+for i in range(len(table)):
+    for j in range(len(table[i])):
+        total += table[i][j]
+        if i == j:
+            diag += table[i][j]
+print(&quot;Сумма:&quot;, total)
+print(&quot;Диагональ:&quot;, diag)</code></pre>
+<p>Результат: <code>Сумма: 45</code> и <code>Диагональ: 15</code>. Главная диагональ — элементы, у которых номер строки совпадает с номером столбца: 1, 5 и 9. Два вложенных цикла перебирают таблицу целиком.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Для таблицы оценок найдите сумму и средний балл каждой строки:</p>
+<pre><code>table = [
+    [5, 4, 4],
+    [4, 3, 5],
+    [5, 4, 5],
+]</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>table = [
+    [5, 4, 4],
+    [4, 3, 5],
+    [5, 4, 5],
+]
+for i in range(len(table)):
+    row = table[i]
+    print(&quot;Строка&quot;, i + 1, &quot;— сумма&quot;, sum(row), &quot;— средний&quot;, round(sum(row) / len(row), 2))</code></pre>
+<p>Результат: <code>Строка 1 — сумма 13 — средний 4.33</code>, <code>Строка 2 — сумма 12 — средний 4.0</code>, <code>Строка 3 — сумма 14 — средний 4.67</code>. Каждая строка — отдельный список, поэтому её удобно обрабатывать функциями <code>sum</code> и <code>len</code> независимо от остальных.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Отсортируйте массив <code>[5, 2, 9, 1, 7]</code> по возрастанию методом пузырька, не используя <code>sort</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = [5, 2, 9, 1, 7]
+n = len(a)
+for i in range(n - 1):
+    for j in range(n - 1 - i):
+        if a[j] &gt; a[j + 1]:
+            a[j], a[j + 1] = a[j + 1], a[j]
+print(a)</code></pre>
+<p>Результат: <code>[1, 2, 5, 7, 9]</code>. На каждом проходе самый большой элемент «всплывает» в конец, поэтому внешний цикл делает на один проход меньше числа элементов, а внутренний с каждым разом короче: последние элементы уже стоят на местах.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Проверяя решение, задайте себе четыре вопроса: с какого индекса начинается перебор, не выходит ли он за границы, создан ли новый список до цикла и не перепутаны ли строка со столбцом в двумерном массиве. Именно эти ошибки дают <code>IndexError</code> и пустые списки в ответе.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../07-programming-notation/theory.html"><span class="dir">Предыдущая тема</span>Запись алгоритмов на языках программирования</a><a class="next" href="../09-structured-programming/theory.html"><span class="dir">Следующая тема</span>Структурное программирование</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

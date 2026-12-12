@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Табличный процессор: основные сведения — 11 класс · Информатика</title>
+<meta name="description" content="Объекты табличного процессора, книга и лист, типы данных, адресация.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Табличный процессор: основные сведения</div>
+  <div class="ph-sub">§ 1.1 · 11 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 11 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Табличный процессор: основные сведения</h1>
+<p class="subtitle">§ 1.1 · 11 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на табличный процессор сначала решите, что лежит в ячейке — число, текст или формула, — и только потом считайте. Ответы открываются нажатием на кнопку «Показать ответ».</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Запишите адреса: а) пятая строка, столбец D; б) столбец AB, двенадцатая строка; в) прямоугольный диапазон из столбцов B, C, D и строк 2–5.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>а) <code>D5</code>; б) <code>AB12</code>; в) <code>B2:D5</code>.</p>
+<p>В адресе сначала идёт буква столбца, затем номер строки. В диапазоне <code>B2:D5</code> три столбца и четыре строки, то есть 12 ячеек.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Сколько ячеек входит в диапазон <code>C3:F12</code>?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>40 ячеек: столбцы C, D, E, F — это 4 столбца, строки с 3 по 12 — это 10 строк, значит 4 × 10 = 40.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Определите тип данных, который процессор присвоит записям: <code>25</code>, <code>25 руб.</code>, <code>=A1+1</code>, <code>25%</code>, <code>ИСТИНА</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<ul>
+<li><code>25</code> — число;</li>
+<li><code>25 руб.</code> — текст, потому что есть буквы; в вычислениях не участвует;</li>
+<li><code>=A1+1</code> — формула;</li>
+<li><code>25%</code> — число: процент хранится как доля, то есть 0,25;</li>
+<li><code>ИСТИНА</code> — логическое значение.</li>
+</ul>
+<p>Процент — числовой формат, а не отдельный тип данных: значение остаётся числом 0,25.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>В ячейках A1, A2 и A3 записаны числа 12, 7 и 31. Запишите двумя способами формулу, которая находит их сумму, и укажите результат.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Первый способ: <code>=A1+A2+A3</code>. Второй способ: <code>=СУММ(A1:A3)</code>. Обе формулы дают 50.</p>
+<p>Вторая запись удобнее: диапазон можно растянуть, не переписывая каждую ссылку.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>В ячейке B1 стоит формула <code>=A1+5</code>. Её скопировали в B2 и B3. В A2 записано 7, в A3 — 11. Какие формулы и результаты окажутся в B2 и B3?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>В B2 будет <code>=A2+5</code> и результат 12, в B3 — <code>=A3+5</code> и результат 16.</p>
+<p>Ссылка <code>A1</code> относительная, поэтому при копировании вниз она сдвигается на строку вместе с формулой.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>В B1 записана цена 100, в A2 и A3 — количества 3 и 5. В B2 стоит формула <code>=$B$1*A2</code>. Её скопировали в B3. Заполните таблицу.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Ячейка</th><th>Формула</th><th>Результат</th></tr></thead>
+<tbody>
+<tr><td>B2</td><td><code>=$B$1*A2</code></td><td>300</td></tr>
+<tr><td>B3</td><td><code>=$B$1*A3</code></td><td>500</td></tr>
+</tbody></table></div>
+<p>В B3 после копирования получится <code>=$B$1*A3</code>, результат 500.</p>
+<p>Абсолютная ссылка <code>$B$1</code> не изменилась, а относительная A2 сдвинулась в A3. Если бы знаков <code>$</code> не было, формула в B3 стала бы <code>=B2*A3</code> и умножила бы не цену, а результат из B2: получилось бы 1 500 вместо 500.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Что означает формула <code>=Лист2!B2+Лист2!B3</code>? Найдите результат, если на листе «Лист2» в B2 записано 40, а в B3 — 60.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Формула складывает значения двух ячеек с другого листа книги: <code>Лист2!B2</code> — это ячейка B2 на листе с именем «Лист2». Результат — 100.</p>
+<p>Восклицательный знак отделяет имя листа от адреса ячейки; без него процессор искал бы B2 на текущем листе.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Дан список значений: 12, 7, 15, 3, 8. Напишите программу на Python, которая находит их сумму, среднее, минимум и максимум — те же величины, что дают функции <code>СУММ</code>, <code>СРЗНАЧ</code>, <code>МИН</code> и <code>МАКС</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>data = [12, 7, 15, 3, 8]
+print(&quot;Сумма:&quot;, sum(data))
+print(&quot;Среднее:&quot;, sum(data) / len(data))
+print(&quot;Минимум:&quot;, min(data), &quot;Максимум:&quot;, max(data))</code></pre>
+<p>Результат: <code>Сумма: 45</code>, <code>Среднее: 9.0</code>, <code>Минимум: 3 Максимум: 15</code>.</p>
+<p>Функции <code>sum</code>, <code>min</code> и <code>max</code> уже есть в Python, а среднее считают как сумму, делённую на количество элементов <code>len(data)</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>Вы составляете таблицу «Расписание уроков». Предложите, какие столбцы в ней будут, где хранятся числа, где текст и какие формулы пригодятся.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Один из вариантов:</p>
+<ul>
+<li>столбцы: «День», «Урок», «Предмет», «Кабинет», «Класс»;</li>
+<li>текст: «День», «Предмет», «Кабинет» (кабинет удобнее хранить текстом, если бывают записи вида «спортзал»);</li>
+<li>числа: «Урок» (номер), «Класс»;</li>
+<li>формулы: количество уроков по дням <code>=СЧЁТЕСЛИ(A2:A40; "Понедельник")</code>, общее число уроков за неделю <code>=СЧЁТ(B2:B40)</code>.</li>
+</ul>
+<p>Главный принцип: одна строка — одна запись, один столбец — один признак. Тогда таблицу можно сортировать и фильтровать.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если результат в ячейке не считается, проверьте три вещи: начинается ли формула со знака <code>=</code>, не стало ли число текстом (выравнивание по левому краю — первый признак) и не «уехали» ли ссылки после копирования. Знаки <code>####</code> в ячейке означают только одно: число не помещается, увеличьте ширину столбца.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><span style="flex:1 1 200px"></span><a class="next" href="../02-edit-format/theory.html"><span class="dir">Следующая тема</span>Редактирование и форматирование</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

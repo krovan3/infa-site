@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Графические информационные модели — 9 класс · Информатика</title>
+<meta name="description" content="Схемы, графы, деревья и сети, таблица как информационная модель.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Графические информационные модели</div>
+  <div class="ph-sub">§ 1.3 · 9 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 9 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Графические информационные модели</h1>
+<p class="subtitle">§ 1.3 · 9 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>При работе с графами удобно рисовать схему на черновике: точки — вершины, линии — рёбра. Тогда степени и пути считаются без ошибок.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Что такое граф, вершина, ребро и степень вершины? Приведите пример графа из повседневной жизни.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><b>Граф</b> — модель, состоящая из вершин и рёбер. <b>Вершина</b> — точка, изображающая объект; <b>ребро</b> — линия, показывающая связь двух объектов. <b>Степень вершины</b> — число рёбер, которые из неё выходят.</p>
+<p>Пример: схема дорог между посёлками. Вершины — посёлки, рёбра — дороги. Степень вершины показывает, сколько дорог ведёт из посёлка.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Постройте граф по описанию: A соединён с B и C, B соединён с C и D, C соединён с D. Найдите число рёбер и степени всех вершин.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Рёбра: A—B, A—C, B—C, B—D, C—D — всего <b>5 рёбер</b>.</p>
+<p>Степени: A — 2, B — 3, C — 3, D — 2. Проверка: 2 + 3 + 3 + 2 = 10 = 2 × 5, формула суммы степеней выполняется.</p>
+<p>В этом графе есть цикл A—B—C—A, поэтому деревом он не является.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Определите, является ли граф деревом:</p>
+<ol>
+<li>A—B, B—C, C—D;</li>
+<li>A—B, B—C, C—A;</li>
+<li>A—B, A—C, A—D.</li>
+</ol>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<ol>
+<li><b>Дерево</b>: это цепочка без циклов, между любыми вершинами ровно один путь.</li>
+<li><b>Не дерево</b>: вершины A, B и C образуют цикл, а в дереве циклов быть не может.</li>
+<li><b>Дерево</b>: это «звезда» с центром A. Циклов нет, все вершины связаны.</li>
+</ol>
+<p>Общее правило: дерево связно и не содержит циклов. Если добавить к дереву ещё одно ребро, обязательно появится цикл.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Школьный архив описан деревом: корень «Архив», у него потомки «9А» и «9Б». У «9А» потомки «Иванов» и «Петрова», у «9Б» — «Сидоров». Найдите листья дерева и число уровней.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><b>Листья</b> — вершины без потомков: «Иванов», «Петрова», «Сидоров».</p>
+<p><b>Уровней три</b>: корень «Архив» (1-й), классы (2-й), фамилии (3-й). «Архив» — корень, «9А» и «9Б» — потомки корня, фамилии — потомки классов.</p>
+<p>Такое дерево показывает подчинение: папка класса содержит файлы учеников, а сами ученики уже никого не содержат.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Дороги между городами: A—B — 6 км, A—C — 3 км, C—B — 2 км, B—D — 4 км, C—D — 9 км. Найдите кратчайший путь из A в D.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Переберём маршруты:</p>
+<ul>
+<li>A—B—D: 6 + 4 = 10 км;</li>
+<li>A—C—B—D: 3 + 2 + 4 = 9 км;</li>
+<li>A—C—D: 3 + 9 = 12 км.</li>
+</ul>
+<p>Кратчайший путь — <b>A—C—B—D, 9 км</b>. Он состоит из трёх рёбер, но короче маршрута из двух рёбер, поэтому сравнивать нужно сумму весов, а не количество дорог.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Односторонние дороги заданы графом: A → B, B → C, C → A, C → D. Можно ли доехать из B в D? А из D в A?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Из B в D: B → C → D, путь существует — <b>можно</b>.</p>
+<p>Из D в A: из D не выходит ни одной дороги, поэтому <b>нельзя</b>. Дороги C → A и C → D ведут из C, но не в C.</p>
+<p>Цикл A → B → C → A показывает, что по кругу ездить можно, а вот направление стрелок менять нельзя.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Дана таблица смежности. Постройте граф по таблице, найдите степени вершин и определите, является ли граф деревом.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Вершина</th><th>A</th><th>B</th><th>C</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>B</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>C</td><td>1</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Единица означает наличие ребра. Рёбра: A—B и A—C.</p>
+<p>Степени: A — 2, B — 1, C — 1. Сумма 2 + 1 + 1 = 4 = 2 × 2, всё верно.</p>
+<p>Граф связен и не содержит циклов, значит, это <b>дерево</b> — «звезда» с центром A. Вершины B и C — листья.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Схема метро — это дерево или сеть? Объясните ответ.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Это <b>сеть</b>: между двумя станциями часто есть несколько маршрутов с пересадками, а линии образуют циклы.</p>
+<p>Например, от станции A до станции D можно доехать через B или через C — путей несколько. В дереве путь между вершинами всегда ровно один, поэтому схема метро деревом не является.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если вершины и рёбра названы, начинайте с рисунка. Затем проверьте три свойства: связность, наличие циклов и сумму степеней. Для поиска кратчайшего пути выпишите все маршруты и сложите веса рёбер — на небольших графах это быстрее любого алгоритма.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../02-sign-models/theory.html"><span class="dir">Предыдущая тема</span>Знаковые модели</a><a class="next" href="../04-table-models/theory.html"><span class="dir">Следующая тема</span>Табличные информационные модели</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модели и моделирование — 11 класс · Информатика</title>
+<meta name="description" content="Классификация моделей, этапы моделирования, компьютерный эксперимент.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Модели и моделирование</div>
+  <div class="ph-sub">§ 3.1 · 11 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 11 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Модели и моделирование</h1>
+<p class="subtitle">§ 3.1 · 11 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на моделирование половина работы — правильно сформулировать, что дано и что считается. Поэтому в ответах сначала идёт модель, а потом программа.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Определите вид каждой модели: глобус; формула площади круга; макет нового здания; прогноз погоды на завтра; компьютерная модель полёта самолёта. Укажите, материальная модель или информационная.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Модель</th><th>Вид</th></tr></thead>
+<tbody>
+<tr><td>глобус</td><td>материальная, образная</td></tr>
+<tr><td>формула площади круга</td><td>информационная, знаковая</td></tr>
+<tr><td>макет здания</td><td>материальная, натурная</td></tr>
+<tr><td>прогноз погоды</td><td>информационная, знаковая, динамическая</td></tr>
+<tr><td>компьютерная модель полёта</td><td>информационная, компьютерная, динамическая</td></tr>
+</tbody></table></div>
+<p>Глобус и макет можно потрогать — это материальные модели. Формула, таблица и программа описывают объект сведениями, то есть являются информационными моделями.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Расставьте этапы моделирования в правильном порядке: вычислительный эксперимент; постановка задачи; анализ результатов; построение модели; разработка алгоритма и программы.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<ol>
+<li>Постановка задачи.</li>
+<li>Построение модели.</li>
+<li>Разработка алгоритма и программы.</li>
+<li>Вычислительный эксперимент.</li>
+<li>Анализ результатов.</li>
+</ol>
+<p>После анализа часто возвращаются к построению модели: если расчёт расходится с известными данными, уточняют допущения. Поэтому моделирование — не прямая линия, а цикл.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Такси берёт 250 рублей за посадку и 20 рублей за каждый километр. Постройте математическую модель стоимости поездки и программу, которая считает стоимость для 12 км.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Модель: стоимость = 250 + 20 × (число километров). Допущения: нет ожидания, нет ночного тарифа, расстояние целое или дробное, но оплачивается точно.</p>
+<pre><code>boarding = 250
+per_km = 20
+distance = 12
+cost = boarding + per_km * distance
+print(&quot;Стоимость:&quot;, cost)</code></pre>
+<p>Результат: <code>Стоимость: 490</code>. Проверка: 12 × 20 = 240, плюс 250 за посадку. Если в реальности есть плата за ожидание, модель даст заниженный ответ — это её граница применимости.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Постройте модель индекса массы тела: вес в килограммах делится на квадрат роста в метрах. Посчитайте ИМТ для веса 70 кг и роста 175 см.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>weight = 70
+height = 1.75
+bmi = weight / (height * height)
+print(&quot;ИМТ:&quot;, round(bmi, 1))</code></pre>
+<p>Результат: <code>ИМТ: 22.9</code>. Рост из сантиметров переведён в метры — без этого результат был бы в 10 000 раз меньше. Скобки в знаменателе обязательны: возводится в квадрат именно рост, а не всё выражение.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Модель свободного падения: путь h = g × t² / 2, где g = 9.8. Выведите для каждой секунды от 1 до 4, сколько метров тело пролетело за эту секунду и сколько всего.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>g = 9.8
+prev = 0
+for t in range(1, 5):
+    h = g * t ** 2 / 2
+    print(t, &quot;с: за секунду&quot;, round(h - prev, 1), &quot;м, всего&quot;, round(h, 1), &quot;м&quot;)
+    prev = h</code></pre>
+<p>Вывод: <code>1 с: за секунду 4.9 м, всего 4.9 м</code>, затем 14.7 и 19.6, затем 24.5 и 44.1, затем 34.3 и 78.4. Путь за отдельную секунду — это разность двух соседних значений, поэтому предыдущий результат запоминают в <code>prev</code>. Модель не учитывает сопротивление воздуха.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Вклад 10 000 рублей под 8 процентов годовых, в конце каждого года добавляют 2 000 рублей. Посчитайте размер вклада через 5 лет.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>money = 10000
+for year in range(1, 6):
+    money = money * 1.08 + 2000
+    print(year, round(money, 2))</code></pre>
+<p>Вывод: <code>1 12800.0</code>, <code>2 15824.0</code>, <code>3 19089.92</code>, <code>4 22617.11</code>, <code>5 26426.48</code>. Порядок действий важен: проценты начисляют на уже накопленную сумму, и только потом добавляют взнос. Пополнение в начале года дало бы другой результат — это параметр модели, а не мелочь.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Модель времени в пути: время = расстояние / скорость. Для поездки на 240 км со скоростью 80 км/ч модель даёт 3 часа. Какие допущения здесь приняты и где модель ошибётся?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Приняты допущения: скорость постоянна, машина не останавливается, движение начинается сразу и без пробок, время не зависит от погоды и загрузки дороги.</p>
+<p>Проверка: 240 / 80 = 3 часа — это оценка снизу, то есть самый оптимистичный вариант. В реальности добавятся заправки, светофоры, ограничения скорости и отдых, поэтому фактическое время будет больше.</p>
+<p>Чтобы уточнить модель, в неё вводят остановки: время = расстояние / скорость + время стоянок. Каждое новое допущение делает модель точнее, но и сложнее — в этом и состоит компромисс моделирования.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Вклад 10 000 рублей под 8 процентов годовых. Сколько лет пройдёт, пока сумма не превысит 20 000 рублей? Найдите ответ вычислительным экспериментом, а не формулой.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>money = 10000
+rate = 0.08
+years = 0
+while money &lt; 20000:
+    money = money * 1.08
+    years += 1
+print(&quot;Лет:&quot;, years)
+print(&quot;Итог:&quot;, round(money, 2))</code></pre>
+<p>Результат: <code>Лет: 10</code> и <code>Итог: 21589.25</code>. Через 9 лет на счёте было бы около 19 990 рублей — чуть меньше цели, поэтому цикл выполняется ещё раз. Правило удвоения: при ставке 8 процентов сумма удваивается примерно за 9 лет, но точный расчёт даёт 10-й год.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Начиная задачу на моделирование, выпишите три вещи: что известно, что нужно найти и какие допущения вы принимаете. Если ответ «не сходится» с ожидаемым, сначала проверьте единицы измерения и порядок действий в формуле, а уже потом переписывайте программу.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../09-structured-programming/theory.html"><span class="dir">Предыдущая тема</span>Структурное программирование</a><a class="next" href="../11-graphs/theory.html"><span class="dir">Следующая тема</span>Моделирование на графах</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Всемирная компьютерная сеть Интернет — 9 класс · Информатика</title>
+<meta name="description" content="IP-адреса, доменные имена, протоколы, маршрутизация пакетов.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Всемирная компьютерная сеть Интернет</div>
+  <div class="ph-sub">§ 4.2 · 9 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 9 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Всемирная компьютерная сеть Интернет</h1>
+<p class="subtitle">§ 4.2 · 9 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах об интернете удобно различать три слоя: <b>имена</b> (домены), <b>адреса</b> (IP) и <b>правила</b> (протоколы). Определите, о каком слое идёт речь, и ответ приходит сам.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Какие из записей могут быть корректными IPv4-адресами: <code>192.168.1.15</code>, <code>256.1.1.1</code>, <code>10.0.0.255</code>, <code>172.16.300.1</code>, <code>8.8.8.8</code>?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Корректны <b><code>192.168.1.15</code></b>, <b><code>10.0.0.255</code></b> и <b><code>8.8.8.8</code></b>. В IPv4 каждая из четырёх частей лежит в диапазоне от 0 до 255, поэтому <code>256</code> и <code>300</code> недопустимы: адрес <code>256.1.1.1</code> и <code>172.16.300.1</code> ошибочны.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Сколько бит и байт занимает IPv4-адрес? Сколько всего различных адресов можно в нём записать?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Четыре части по 1 байту — всего <b>4 байта, или 32 бита</b>. Различных адресов 2³² = 4 294 967 296, то есть чуть больше четырёх миллиардов. Именно поэтому вводится IPv6 длиной 128 бит.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Разберите доменное имя <code>urok.informatika.school12.ru</code>: где зона страны, где имя организации, а где имя сервера?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Читаем справа налево: <code>ru</code> — домен первого уровня, зона страны; <code>school12</code> — домен второго уровня, имя организации; <code>informatika</code> — домен третьего уровня, раздел сайта; <code>urok</code> — имя конкретного сервера (или подраздела). Чем левее часть, тем она «мельче».</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Пользователь ввёл адрес сайта, но DNS-сервер не отвечает. Откроется ли сайт, если сам веб-сервер полностью исправен? Объясните.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Сайт <b>не откроется</b>. Браузер знает только имя, а соединяться ему нужно с IP-адресом, который как раз и сообщает DNS. Без ответа службы компьютер не знает, куда отправлять запрос. Если адрес уже есть в кэше браузера или системы, страница может открыться — но это лишь временное исключение.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Распределите обязанности: разбиение файла на пакеты, нумерация и сборка, доставка пакета по адресу, проверка целостности. Что делает IP, а что TCP?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><b>IP</b> отвечает за доставку пакета по IP-адресу, то есть за «куда везти». <b>TCP</b> разбивает данные на пакеты, нумерует их, проверяет целостность и собирает файл в правильном порядке, то есть отвечает за «чтобы всё дошло и сложилось». Вместе они образуют набор протоколов TCP/IP.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Разберите адрес <code>https://school12.ru/uroki/9-class/test.html</code>. Назовите протокол, домен и путь. Что изменится, если убрать путь?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Протокол — <code>https</code>, домен — <code>school12.ru</code>, путь — <code>/uroki/9-class/test.html</code>. Без пути сервер отдаст главную страницу сайта. Протокол <code>https</code> означает, что данные передаются в зашифрованном виде.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Браузер показал страницу с кодом 404. Что это значит и кто виноват: пользователь, сеть или сервер?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Код <b>404</b> означает «страница не найдена»: соединение с сервером установилось, но файла по указанному пути нет. Виноват не канал связи, а адрес: страницу переименовали, удалили или в ссылке опечатка. Код 200, наоборот, сообщает об успешном ответе.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Восстановите порядок действий при открытии сайта: получение HTTP-ответа; запрос к DNS; установка соединения с сервером; отправка HTTP-запроса; отображение страницы; получение IP-адреса.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<ol>
+<li>Запрос к DNS.</li>
+<li>Получение IP-адреса.</li>
+<li>Установка соединения с сервером.</li>
+<li>Отправка HTTP-запроса.</li>
+<li>Получение HTTP-ответа.</li>
+<li>Отображение страницы.</li>
+</ol>
+<p>Если ломается любой шаг — нет ответа DNS, не устанавливается соединение, сервер вернул ошибку, — страница не появится.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Держите в голове три вопроса: <b>имя</b> (что вы набрали), <b>адрес</b> (куда идти) и <b>правила</b> (как разговаривать). Домен и IP связаны службой DNS, а за порядок и целостность данных отвечает TCP. И не забывайте про множитель 8, когда переходите от байтов к битам: IPv4 занимает 4 байта, но 32 бита.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../15-networks/theory.html"><span class="dir">Предыдущая тема</span>Локальные и глобальные компьютерные сети</a><a class="next" href="../17-internet-services/theory.html"><span class="dir">Следующая тема</span>Информационные ресурсы и сервисы Интернета</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

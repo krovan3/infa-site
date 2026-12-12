@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Представление чисел в позиционных системах — 10 класс · Информатика</title>
+<meta name="description" content="Развёрнутая форма, основание, диапазон представления чисел.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Представление чисел в позиционных системах</div>
+  <div class="ph-sub">§ 3.1 · 10 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 10 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Представление чисел в позиционных системах</h1>
+<p class="subtitle">§ 3.1 · 10 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на представление чисел удобно сразу выписывать развёрнутую форму: цифра, умноженная на степень основания. Проверяйте себя по таблице степеней: 2⁰ = 1, 2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16, 2⁵ = 32, 2⁶ = 64.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Переведите число 10110₂ в десятичную систему.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>10110₂ = 1·2⁴ + 0·2³ + 1·2² + 1·2¹ + 0·2⁰ = 16 + 0 + 4 + 2 + 0 = 22₁₀.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Переведите число 47₈ в десятичную систему.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>47₈ = 4·8¹ + 7·8⁰ = 32 + 7 = 39₁₀.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Переведите число B7₁₆ в десятичную систему.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>B = 11, поэтому B7₁₆ = 11·16¹ + 7·16⁰ = 176 + 7 = 183₁₀.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Переведите число 101,01₂ в десятичную систему.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Целая часть: 1·2² + 0·2¹ + 1·2⁰ = 4 + 0 + 1 = 5. Дробная часть: 0·2⁻¹ + 1·2⁻² = 0 + 0,25 = 0,25. Ответ: 101,01₂ = 5,25₁₀.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Переведите число 2103₄ в десятичную систему.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>2103₄ = 2·4³ + 1·4² + 0·4¹ + 3·4⁰ = 2·64 + 1·16 + 0 + 3 = 128 + 16 + 3 = 147₁₀.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Сколько различных чисел можно записать четырьмя разрядами в восьмеричной системе? Чему равно наибольшее из них?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Число комбинаций равно 8⁴ = 4096. Они нумеруются от 0 до 4095, а наибольшее число — 7777₈ = 4095₁₀. Проверка: 7·512 + 7·64 + 7·8 + 7 = 3584 + 448 + 56 + 7 = 4095.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Каково наименьшее возможное основание системы счисления для записи числа 302?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>В записи есть цифра 3, а любая цифра должна быть меньше основания. Значит, основание больше 3, то есть наименьшее основание равно 4. В системе с основанием 3 число 302 записать нельзя: там допустимы только цифры 0, 1 и 2.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Расположите числа по возрастанию: 100₁₆, 100₈, 100₁₀, 1000₂.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Переведём всё в десятичную систему: 100₁₆ = 256, 100₈ = 64, 100₁₀ = 100, 1000₂ = 8. По возрастанию: 1000₂ (8), 100₈ (64), 100₁₀ (100), 100₁₆ (256).</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Сравнивать числа в разных системах можно только после перевода в одну систему — обычно в десятичную. Помните, что запись <code>100</code> в разных системах означает разные числа. И проверяйте себя: цифра в записи всегда меньше основания.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../09-file-system/theory.html"><span class="dir">Предыдущая тема</span>Файловая система компьютера</a><a class="next" href="../11-number-conversion/theory.html"><span class="dir">Следующая тема</span>Перевод чисел между системами счисления</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

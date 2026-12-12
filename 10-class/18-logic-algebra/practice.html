@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алгебра логики — 10 класс · Информатика</title>
+<meta name="description" content="Высказывания, логические операции, формулы, приоритет операций.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Алгебра логики</div>
+  <div class="ph-sub">§ 4.2 · 10 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 10 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Алгебра логики</h1>
+<p class="subtitle">§ 4.2 · 10 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>При вычислении логических выражений двигайтесь от скобок к внешним операциям. Если выражение содержит импликацию, вспомните: она ложна только при 1 → 0.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Какие из предложений являются высказываниями: а) 5 &gt; 3; б) «Сколько тебе лет?»; в) x + 2 = 7; г) «Волга впадает в Каспийское море»; д) «Реши задачу».</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<ul>
+<li>а) высказывание, истинное;</li>
+<li>б) не высказывание — это вопрос;</li>
+<li>в) не высказывание: значение зависит от x, пока x неизвестен, говорить об истинности нельзя;</li>
+<li>г) высказывание, истинное;</li>
+<li>д) не высказывание — это побуждение к действию.</li>
+</ul>
+<p>Высказывание всегда можно оценить как истинное или ложное.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Вычислите ¬A ∧ B при A = 0, B = 1.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>¬A = ¬0 = 1. Тогда ¬A ∧ B = 1 ∧ 1 = 1.</p>
+<p>Ответ: 1. Сначала выполняется отрицание, потом конъюнкция.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Вычислите (A ∨ B) → A при A = 0, B = 1.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>A ∨ B = 0 ∨ 1 = 1. Подставляем в импликацию: 1 → 0.</p>
+<p>Импликация из истины в ложь равна 0. Ответ: 0.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Постройте таблицу истинности для выражения A → B.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>A → B</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+<p>Ложь встречается ровно один раз — в строке 1 → 0. В остальных случаях импликация истинна.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Сколько строк в таблице истинности для трёх переменных? А для четырёх?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Число строк равно 2^n, где n — число переменных.</p>
+<ul>
+<li>для 3 переменных: 2^3 = 8 строк;</li>
+<li>для 4 переменных: 2^4 = 16 строк.</li>
+</ul>
+<p>Строки удобно заполнять по двоичному счёту: 000, 001, 010, …</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Истинно ли высказывание «Если натуральное число делится на 4, то оно чётное»? А обратное «Если число чётное, то оно делится на 4»?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Прямое высказывание истинно: любое число, кратное 4, делится и на 2.</p>
+<p>Обратное ложно. Контрпример — число 6: оно чётное, но на 4 не делится. Из истинности A → B не следует истинность B → A.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>При каких значениях A и B ложно высказывание A ↔ B?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Эквивалентность истинна, когда значения совпадают, и ложна, когда различаются.</p>
+<p>Ложна при A = 1, B = 0 и при A = 0, B = 1 — в двух строках из четырёх.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Обещание звучит так: «Если я выучу теорию, то сдам экзамен». В каком случае это высказывание ложно?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Импликация ложна только тогда, когда посылка истинна, а следствие ложно: теорию выучил, но экзамен не сдал.</p>
+<p>Если теорию не выучил, обещание не нарушено — импликация истинна независимо от результата экзамена. Именно это правило чаще всего вызывает вопросы.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Порядок операций без скобок: ¬, ∧, ∨, →, ↔. Если сомневаетесь, постройте таблицу истинности: для двух переменных это всего четыре строки. И проверяйте импликацию отдельно — она ложна лишь при 1 → 0, а во всех остальных случаях истинна.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../17-sets/theory.html"><span class="dir">Предыдущая тема</span>Некоторые сведения из теории множеств</a><a class="next" href="../19-truth-tables/theory.html"><span class="dir">Следующая тема</span>Таблицы истинности</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

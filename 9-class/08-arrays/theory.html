@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Одномерные массивы целых чисел — 9 класс · Информатика</title>
+<meta name="description" content="Описание массива, ввод и вывод, обработка, типовые алгоритмы на Python.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Одномерные массивы целых чисел</div>
+  <div class="ph-sub">§ 2.2 · 9 класс · конспект</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 9 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Одномерные массивы целых чисел</h1>
+<p class="subtitle">§ 2.2 · 9 класс · базовый уровень</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="window.print()">🖨 Печать конспекта</button>
+</div>
+<div class="theory-block">
+<h2>📦 Что такое массив</h2>
+<p><b>Массив</b> — это набор элементов одного типа, у каждого из которых есть номер. В Python массив удобно хранить в <b>списке</b>:</p>
+<pre><code>a = [5, 8, 3, 12, 7]</code></pre>
+<p>Элементы нумеруются с нуля: <code>a[0]</code> равно 5, <code>a[1]</code> равно 8, а последний элемент — <code>a[4]</code> или <code>a[-1]</code>. Число элементов возвращает функция <code>len(a)</code> — здесь она даёт 5. Массив нужен, когда данных много и обрабатывать их нужно по общему правилу, а не по отдельности.</p>
+</div>
+<div class="theory-block">
+<h2>✍️ Ввод и вывод массива</h2>
+<p>Самый короткий способ ввести числа с клавиатуры — прочитать строку, разрезать её по пробелам и превратить каждую часть в целое число:</p>
+<div class="example">
+<div class="example-title">Пример 1: ввод строкой</div>
+<pre><code>a = list(map(int, input(&quot;Числа через пробел: &quot;).split()))
+print(&quot;Массив:&quot;, a)
+print(&quot;Длина:&quot;, len(a))
+print(&quot;Сумма:&quot;, sum(a))</code></pre>
+<p>Если ввести <code>4 7 2 9</code>, программа выведет <code>Массив: [4, 7, 2, 9]</code>, затем <code>Длина: 4</code> и <code>Сумма: 22</code>.</p>
+<p>Разберём цепочку: <code>split()</code> разрезает строку по пробелам на части, <code>map(int, ...)</code> превращает каждую часть в число, <code>list(...)</code> собирает числа в список. Функция <code>sum</code> сразу складывает все элементы.</p>
+</div>
+<p>Если количество чисел известно заранее, удобен цикл:</p>
+<pre><code>n = int(input(&quot;Сколько чисел: &quot;))
+a = []
+for i in range(n):
+    a.append(int(input(&quot;Число: &quot;)))</code></pre>
+<p>Элементы выводят по одному или через звёздочку: <code>print(a)</code> печатает <code>[4, 7, 2, 9]</code>, а <code>print(*a)</code> — <code>4 7 2 9</code>.</p>
+</div>
+<div class="theory-block">
+<h2>🔁 Перебор элементов, сумма и среднее</h2>
+<p>Перебрать массив можно двумя способами, и выбирать нужно осознанно:</p>
+<ul>
+<li><code>for x in a:</code> — переменная <code>x</code> по очереди принимает <b>значения</b> элементов;</li>
+<li><code>for i in range(len(a)):</code> — переменная <code>i</code> принимает <b>индексы</b>, и через <code>a[i]</code> доступен элемент.</li>
+</ul>
+<div class="example">
+<div class="example-title">Пример 2: сумма, среднее, минимум и максимум</div>
+<pre><code>a = [5, 8, 3, 12, 7]
+
+s = 0
+for x in a:
+    s += x
+print(&quot;Сумма:&quot;, s)
+print(&quot;Среднее:&quot;, s / len(a))
+print(&quot;Минимум:&quot;, min(a), &quot;Максимум:&quot;, max(a))</code></pre>
+<p>Вывод: <code>Сумма: 35</code>, <code>Среднее: 7.0</code>, <code>Минимум: 3 Максимум: 12</code>.</p>
+<p>Накопитель <code>s</code> обнуляют до цикла. Среднее — это сумма, делённая на количество элементов, поэтому делить нужно после цикла. Функции <code>min</code> и <code>max</code> находят наименьший и наибольший элементы за один вызов.</p>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Что нужно найти</th><th>Готовая функция</th><th>Своими руками в цикле</th></tr></thead>
+<tbody>
+<tr><td>сумму элементов</td><td><code>sum(a)</code></td><td><code>s += x</code></td></tr>
+<tr><td>минимум</td><td><code>min(a)</code></td><td><code>if x &lt; m: m = x</code></td></tr>
+<tr><td>максимум</td><td><code>max(a)</code></td><td><code>if x &gt; m: m = x</code></td></tr>
+<tr><td>количество элементов</td><td><code>len(a)</code></td><td><code>k += 1</code></td></tr>
+</tbody></table></div>
+</div>
+<div class="theory-block">
+<h2>🔎 Минимум, максимум и поиск</h2>
+<p>Своя реализация поиска минимума начинается с первого элемента: <code>m = a[0]</code>, иначе не с чем сравнивать. Если начать с <code>m = 0</code>, а все числа положительные, минимум будет найден неверно.</p>
+<div class="example">
+<div class="example-title">Пример 3: поиск элемента</div>
+<pre><code>a = [5, 8, 3, 12, 7]
+x = int(input(&quot;Что искать: &quot;))
+
+if x in a:
+    print(&quot;Элемент есть, его индекс:&quot;, a.index(x))
+else:
+    print(&quot;Такого элемента нет&quot;)</code></pre>
+<p>Для <code>x = 12</code> выводится <code>Элемент есть, его индекс: 3</code>. Оператор <code>in</code> проверяет наличие, а <code>index</code> сообщает номер <b>первого</b> подходящего элемента. Если элемент встречается несколько раз, <code>index</code> вернёт только первый номер.</p>
+<p>Если нужно не первое вхождение, а количество подходящих элементов, массив перебирают вручную и увеличивают счётчик при каждом совпадении.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>⚠️ Типичные ошибки</h2>
+<div class="warning">
+<ul>
+<li>Нумерация начинается с нуля: у массива из пяти элементов последний индекс — 4, а обращение к <code>a[5]</code> вызовет ошибку.</li>
+<li><code>min</code> и <code>max</code> не работают с пустым списком: сначала нужно убедиться, что данные введены.</li>
+<li>В цикле <code>for x in a</code> переменная <code>x</code> — копия значения. Присваивание <code>x = 0</code> не изменит массив, для изменения нужен индекс: <code>a[i] = 0</code>.</li>
+<li><code>a.index(x)</code> при отсутствии элемента не возвращает −1, а завершает программу ошибкой. Поэтому сначала проверяют <code>x in a</code>.</li>
+<li><code>sum(a) / len(a)</code> при пустом списке делит на ноль.</li>
+</ul>
+</div>
+</div>
+<div class="theory-block">
+<h2>✅ Что нужно запомнить</h2>
+<ul>
+<li>Массив — набор однотипных элементов с индексами, в Python это список, нумерация начинается с нуля.</li>
+<li><code>list(map(int, input().split()))</code> читает числа, введённые через пробел.</li>
+<li><code>for x in a</code> даёт значения, <code>for i in range(len(a))</code> — индексы.</li>
+<li>Сумму находят накопителем <code>s += x</code>, среднее — делением суммы на <code>len(a)</code>.</li>
+<li>Минимум и максимум ищут сравнением с текущим значением, начиная с <code>a[0]</code>.</li>
+<li>Поиск выполняют через <code>in</code>, <code>index</code> или перебор со счётчиком.</li>
+</ul>
+</div>
+<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>
+
+</div>
+</body>
+</html>

@@ -9,11 +9,20 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
 </head>
 <body>
+<div class="print-only print-head">
+  <div class="ph-title">Графика в Python</div>
+  <div class="ph-sub">§ 3.10 · 8 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
 <div class="container">
 <a href="../index.html" class="back">← К темам 8 класса</a>
 <a href="../../index.html" class="back">← На главную</a>
 <h1>Графика в Python</h1>
 <p class="subtitle">§ 3.10 · 8 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
 <div class="theory-block">
 <h2>🎯 Задачи для тренировки</h2>
 <p>В задачах на turtle главное — понять, какой угол нужен для поворота. Проверяйте себя так: сумма всех поворотов за один обход фигуры должна дать 360 градусов.</p>
@@ -161,5 +170,20 @@ turtle.done()</code></pre>
 <a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
 <nav class="pager"><a href="../17-functions/theory.html"><span class="dir">Предыдущая тема</span>Функции</a><a class="next" href="../19-info-security/theory.html"><span class="dir">Следующая тема</span>Информационная безопасность</a></nav>
 </div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
 </body>
 </html>

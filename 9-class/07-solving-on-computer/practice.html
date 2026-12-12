@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Решение задач на компьютере — 9 класс · Информатика</title>
+<meta name="description" content="Этапы решения задачи, формализация, алгоритм, программа, тестирование и отладка.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Решение задач на компьютере</div>
+  <div class="ph-sub">§ 2.1 · 9 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 9 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Решение задач на компьютере</h1>
+<p class="subtitle">§ 2.1 · 9 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на решение задач на компьютере сначала определите, что дано и что нужно найти, затем запишите формулы и только потом программу. Сверяйте результат с ответом и проверяйте программу на нескольких наборах данных.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Перечислите этапы решения задачи на компьютере. Зачем нужен этап тестирования, если программа уже написана?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Этапы: постановка задачи → формализация → разработка алгоритма → программирование → тестирование и отладка.</p>
+<p>Тестирование нужно потому, что программа может запускаться без ошибок, но считать неверно. Только сравнение результатов с ожидаемыми значениями показывает, правильно ли понята задача и верна ли формула.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Пользователь вводит стороны прямоугольника. Составьте программу, которая выводит его площадь.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = float(input(&quot;a: &quot;))
+b = float(input(&quot;b: &quot;))
+print(&quot;Площадь:&quot;, a * b)</code></pre>
+<p>Для сторон 4 и 5 результат — <code>Площадь: 20.0</code>. Формализация здесь простая: площадь прямоугольника равна произведению сторон.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>В программе для равностороннего треугольника допущена ошибка. Найдите её и объясните, как она повлияет на результат при стороне 5.</p>
+<pre><code>import math
+
+a = float(input(&quot;a: &quot;))
+p = (a + a + a) // 2
+s = math.sqrt(p * (p - a) * (p - a) * (p - a))
+print(&quot;Площадь:&quot;, round(s, 2))</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Ошибка в строке <code>p = (a + a + a) // 2</code>: целочисленное деление отбрасывает дробную часть.</p>
+<p>При <code>a = 5</code> правильный полупериметр равен 7.5, а программа получает 7. Тогда площадь считается как √(7 × 2 × 2 × 2) = √56 ≈ 7.48 вместо верных √(7.5 × 2.5 × 2.5 × 2.5) = √117.1875 ≈ 10.83.</p>
+<p>Нужно заменить <code>//</code> на <code>/</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Пользователь вводит цену товара и количество. Если итоговая стоимость больше 1000 рублей, магазин даёт скидку 5 %. Выведите итоговую сумму с двумя знаками после запятой.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>price = float(input(&quot;Цена: &quot;))
+count = int(input(&quot;Количество: &quot;))
+total = price * count
+if total &gt; 1000:
+    total = total * 0.95
+print(&quot;Итого:&quot;, round(total, 2))</code></pre>
+<p>Для цены 120 и количества 10 стоимость 1200 больше 1000, поэтому выводится <code>Итого: 1140.0</code>. При цене 100 и количестве 5 скидки нет — <code>Итого: 500.0</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Что выведет программа? Объясните результат.</p>
+<pre><code>a = 2
+b = 3
+print(a + b * 2)
+print((a + b) * 2)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вывод:</p>
+<ul>
+<li><code>8</code> — сначала выполняется умножение <code>3 × 2 = 6</code>, затем сложение <code>2 + 6</code>;</li>
+<li><code>10</code> — скобки меняют порядок: сначала <code>2 + 3 = 5</code>, затем <code>5 × 2</code>.</li>
+</ul>
+<p>Программа показывает, что порядок действий в формулах так же важен, как и в математике.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Составьте программу, которая находит среднюю скорость движения. Пользователь вводит два участка пути и время на каждом.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>s1 = float(input(&quot;Путь 1, км: &quot;))
+t1 = float(input(&quot;Время 1, ч: &quot;))
+s2 = float(input(&quot;Путь 2, км: &quot;))
+t2 = float(input(&quot;Время 2, ч: &quot;))
+print(&quot;Средняя скорость:&quot;, round((s1 + s2) / (t1 + t2), 2))</code></pre>
+<p>Для пути 60 км за 1 ч и 40 км за 0.5 ч результат — <code>Средняя скорость: 66.67</code>: общий путь 100 км делится на общее время 1.5 ч. Средняя скорость — это не среднее арифметическое двух скоростей.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Составьте набор тестов для программы, которая делит одно число на другое. Какие данные обязательно нужно проверить?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Нужны три вида тестов:</p>
+<ul>
+<li><b>обычный</b>: 10 и 4 → <code>2.5</code>;</li>
+<li><b>граничный</b>: делимое 0 → <code>0.0</code>;</li>
+<li><b>ошибочный</b>: делитель 0 → сообщение о недопустимости деления.</li>
+</ul>
+<p>Без третьего теста программа при делении на ноль завершится с ошибкой, и пользователь не поймёт, что произошло.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Составьте программу из задачи 7, которая проверяет делитель и не завершается с ошибкой.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>a = float(input(&quot;Делимое: &quot;))
+b = float(input(&quot;Делитель: &quot;))
+if b == 0:
+    print(&quot;На ноль делить нельзя&quot;)
+else:
+    print(&quot;Частное:&quot;, a / b)</code></pre>
+<p>При <code>a = 10</code> и <code>b = 0</code> выводится сообщение, при <code>b = 4</code> — <code>Частное: 2.5</code>. Проверка допустимости данных — часть формализации: в модели деление на ноль запрещено.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>Почему программу нужно проверять не только при «красивых» входных данных? Приведите пример, когда программа работает, но результат неверный.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>«Красивые» данные скрывают ошибки: на них формула может случайно дать верный ответ. Проверка на нуле, больших числах и недопустимых значениях показывает, где программа ломается.</p>
+<p>Пример: программа считает среднее как <code>(a + b) // 2</code>. При <code>a = 2</code>, <code>b = 4</code> получается 3 — верно. А при <code>a = 2</code>, <code>b = 5</code> — тоже 3, хотя правильный ответ 3.5. Программа запускается, но ответ неточный.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Перед программированием ответьте на три вопроса: что дано, что нужно найти и какими формулами это связано. Если в задаче упоминаются ограничения (треугольник существует, делитель не равен нулю, скидка даётся только при большой сумме), проверьте их в программе. И не забывайте про тесты: обычный, граничный и заведомо ошибочный.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../06-dbms/theory.html"><span class="dir">Предыдущая тема</span>Система управления базами данных</a><a class="next" href="../08-arrays/theory.html"><span class="dir">Следующая тема</span>Одномерные массивы целых чисел</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

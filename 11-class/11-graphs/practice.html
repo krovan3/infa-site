@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Моделирование на графах — 11 класс · Информатика</title>
+<meta name="description" content="Графы, деревья, поиск кратчайшего пути, задачи на графах.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Моделирование на графах</div>
+  <div class="ph-sub">§ 3.2 · 11 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 11 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Моделирование на графах</h1>
+<p class="subtitle">§ 3.2 · 11 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на графы сначала нарисуйте схему и подпишите вершины так же, как в программе. Половина ошибок здесь — не в коде, а в неверно переписанном ребре.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Постройте матрицу смежности неориентированного графа с вершинами 1, 2, 3, 4, 5 и рёбрами: 1–2, 1–3, 2–3, 3–4, 4–5.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>m = [
+    [0, 1, 1, 0, 0],
+    [1, 0, 1, 0, 0],
+    [1, 1, 0, 1, 0],
+    [0, 0, 1, 0, 1],
+    [0, 0, 0, 1, 0],
+]
+for row in m:
+    print(row)</code></pre>
+<p>Единица стоит на пересечении строки и столбца соединённых вершин. Матрица симметрична: если <code>m[0][1]</code> равно 1, то и <code>m[1][0]</code> равно 1. На главной диагонали нули — петель в графе нет.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Для графа из задачи 1 найдите степени всех вершин и число рёбер.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>m = [
+    [0, 1, 1, 0, 0],
+    [1, 0, 1, 0, 0],
+    [1, 1, 0, 1, 0],
+    [0, 0, 1, 0, 1],
+    [0, 0, 0, 1, 0],
+]
+degrees = [sum(row) for row in m]
+print(&quot;Степени:&quot;, degrees)
+print(&quot;Рёбер:&quot;, sum(degrees) // 2)</code></pre>
+<p>Результат: <code>Степени: [2, 2, 3, 2, 1]</code> и <code>Рёбер: 5</code>. Сумма степеней равна 10, а рёбер вдвое меньше: каждое ребро посчитано дважды — со стороны каждой из своих вершин. Вершина 5 имеет степень 1, то есть является концевой.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Преобразуйте матрицу смежности в список смежности:</p>
+<pre><code>m = [
+    [0, 1, 1, 0],
+    [1, 0, 0, 1],
+    [1, 0, 0, 1],
+    [0, 1, 1, 0],
+]
+names = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;]</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>m = [
+    [0, 1, 1, 0],
+    [1, 0, 0, 1],
+    [1, 0, 0, 1],
+    [0, 1, 1, 0],
+]
+names = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;]
+graph = {}
+for i in range(len(m)):
+    graph[names[i]] = [names[j] for j in range(len(m)) if m[i][j] == 1]
+print(graph)</code></pre>
+<p>Результат: <code>{'A': ['B', 'C'], 'B': ['A', 'D'], 'C': ['A', 'D'], 'D': ['B', 'C']}</code>. Список смежности занимает памяти меньше, чем матрица, и позволяет сразу перебрать соседей вершины, не просматривая всю строку.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Дан словарь потомков. Найдите листья, число вершин и число рёбер. Убедитесь, что перед вами дерево.</p>
+<pre><code>tree = {
+    &quot;A&quot;: [&quot;B&quot;, &quot;C&quot;],
+    &quot;B&quot;: [&quot;D&quot;, &quot;E&quot;],
+    &quot;C&quot;: [&quot;F&quot;],
+    &quot;D&quot;: [],
+    &quot;E&quot;: [],
+    &quot;F&quot;: [],
+}</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>tree = {
+    &quot;A&quot;: [&quot;B&quot;, &quot;C&quot;],
+    &quot;B&quot;: [&quot;D&quot;, &quot;E&quot;],
+    &quot;C&quot;: [&quot;F&quot;],
+    &quot;D&quot;: [],
+    &quot;E&quot;: [],
+    &quot;F&quot;: [],
+}
+edges = sum(len(children) for children in tree.values())
+leaves = [v for v in tree if not tree[v]]
+print(&quot;Вершин:&quot;, len(tree))
+print(&quot;Рёбер:&quot;, edges)
+print(&quot;Листья:&quot;, leaves)</code></pre>
+<p>Результат: <code>Вершин: 6</code>, <code>Рёбер: 5</code>, <code>Листья: ['D', 'E', 'F']</code>. Условие дерева выполнено: рёбер ровно на единицу меньше числа вершин. Каждая вершина, кроме корня A, имеет ровно одного родителя, поэтому циклов нет.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Найдите кратчайший путь из A в E и выведите сам маршрут, а не только длину.</p>
+<pre><code>graph = {
+    &quot;A&quot;: [&quot;B&quot;, &quot;C&quot;],
+    &quot;B&quot;: [&quot;A&quot;, &quot;D&quot;],
+    &quot;C&quot;: [&quot;A&quot;, &quot;D&quot;],
+    &quot;D&quot;: [&quot;B&quot;, &quot;C&quot;, &quot;E&quot;],
+    &quot;E&quot;: [&quot;D&quot;],
+}</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>from collections import deque
+
+graph = {
+    &quot;A&quot;: [&quot;B&quot;, &quot;C&quot;],
+    &quot;B&quot;: [&quot;A&quot;, &quot;D&quot;],
+    &quot;C&quot;: [&quot;A&quot;, &quot;D&quot;],
+    &quot;D&quot;: [&quot;B&quot;, &quot;C&quot;, &quot;E&quot;],
+    &quot;E&quot;: [&quot;D&quot;],
+}
+
+def shortest_path(start, finish):
+    parent = {start: None}
+    queue = deque([start])
+    while queue:
+        v = queue.popleft()
+        for u in graph[v]:
+            if u not in parent:
+                parent[u] = v
+                queue.append(u)
+    if finish not in parent:
+        return None
+    path = []
+    v = finish
+    while v is not None:
+        path.append(v)
+        v = parent[v]
+    return path[::-1]
+
+print(shortest_path(&quot;A&quot;, &quot;E&quot;))</code></pre>
+<p>Результат: <code>['A', 'B', 'D', 'E']</code>. Словарь <code>parent</code> запоминает, из какой вершины пришли в каждую новую, поэтому маршрут восстанавливается «пятясь» от финиша к старту, а затем разворачивается срезом. Длина пути 3 ребра.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Обойдите граф поиском в глубину, начиная с вершины 1, и выведите порядок обхода.</p>
+<pre><code>graph = {
+    1: [2, 3],
+    2: [4],
+    3: [4],
+    4: [5],
+    5: [],
+}</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>graph = {
+    1: [2, 3],
+    2: [4],
+    3: [4],
+    4: [5],
+    5: [],
+}
+
+def dfs(v, visited):
+    visited.append(v)
+    for u in graph[v]:
+        if u not in visited:
+            dfs(u, visited)
+
+order = []
+dfs(1, order)
+print(&quot;Обход:&quot;, order)</code></pre>
+<p>Результат: <code>Обход: [1, 2, 4, 5, 3]</code>. Из вершины 1 алгоритм уходит в 2, оттуда в 4 и 5, и только потом возвращается к 3. Вершина 4 уже посещена, поэтому повторно в неё не заходят — именно проверка <code>u not in visited</code> защищает от зацикливания.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Взвешенный граф задан словарём. Найдите кратчайшие расстояния от вершины A.</p>
+<pre><code>graph = {
+    &quot;A&quot;: {&quot;B&quot;: 4, &quot;C&quot;: 2},
+    &quot;B&quot;: {&quot;D&quot;: 5},
+    &quot;C&quot;: {&quot;B&quot;: 1, &quot;D&quot;: 8},
+    &quot;D&quot;: {},
+}</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>import heapq
+
+graph = {
+    &quot;A&quot;: {&quot;B&quot;: 4, &quot;C&quot;: 2},
+    &quot;B&quot;: {&quot;D&quot;: 5},
+    &quot;C&quot;: {&quot;B&quot;: 1, &quot;D&quot;: 8},
+    &quot;D&quot;: {},
+}
+
+def dijkstra(start):
+    dist = {v: float(&quot;inf&quot;) for v in graph}
+    dist[start] = 0
+    heap = [(0, start)]
+    while heap:
+        d, v = heapq.heappop(heap)
+        if d &gt; dist[v]:
+            continue
+        for u, w in graph[v].items():
+            if d + w &lt; dist[u]:
+                dist[u] = d + w
+                heapq.heappush(heap, (d + w, u))
+    return dist
+
+print(dijkstra(&quot;A&quot;))</code></pre>
+<p>Результат: <code>{'A': 0, 'B': 3, 'C': 2, 'D': 8}</code>. Прямое ребро A–B весит 4, но путь A–C–B короче: 2 + 1 = 3. До D дешевле ехать через B: 3 + 5 = 8, а не напрямую из C за 2 + 8 = 10. Куча позволяет каждый раз брать вершину с меньшим известным расстоянием.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Граф распался на несколько частей. Найдите число компонент связности и состав каждой из них.</p>
+<pre><code>graph = {
+    1: [2],
+    2: [1],
+    3: [4],
+    4: [3],
+    5: [],
+}</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>graph = {
+    1: [2],
+    2: [1],
+    3: [4],
+    4: [3],
+    5: [],
+}
+
+seen = set()
+components = []
+for start in graph:
+    if start in seen:
+        continue
+    stack = [start]
+    component = []
+    seen.add(start)
+    while stack:
+        v = stack.pop()
+        component.append(v)
+        for u in graph[v]:
+            if u not in seen:
+                seen.add(u)
+                stack.append(u)
+    components.append(sorted(component))
+
+print(&quot;Компонент:&quot;, len(components))
+print(components)</code></pre>
+<p>Результат: <code>Компонент: 3</code> и <code>[[1, 2], [3, 4], [5]]</code>. Внешний цикл перебирает все вершины, а внутренний обход «вычерпывает» одну компоненту целиком. Изолированная вершина 5 тоже считается отдельной компонентой.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Универсальный порядок действий: нарисуйте граф, пронумеруйте вершины, выберите представление (матрица для плотного графа, список смежности для редкого), затем отметьте посещённые вершины до начала обхода. Если обход «зависает», почти всегда виновата отсутствующая пометка посещения.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../10-models/theory.html"><span class="dir">Предыдущая тема</span>Модели и моделирование</a><a class="next" href="../12-databases/theory.html"><span class="dir">Следующая тема</span>База данных как модель предметной области</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Система управления базами данных — 9 класс · Информатика</title>
+<meta name="description" content="Создание таблиц, формы, запросы, отчёты, сортировка и фильтрация.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Система управления базами данных</div>
+  <div class="ph-sub">§ 1.6 · 9 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 9 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Система управления базами данных</h1>
+<p class="subtitle">§ 1.6 · 9 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на СУБД сначала решите, какая операция нужна: хранение, отбор, ввод или печать. От этого зависит, какой объект вы будете использовать.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Что такое СУБД и чем она отличается от базы данных? Приведите два примера СУБД.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><b>База данных</b> — сами данные и их структура: таблицы, записи, поля. <b>СУБД</b> — программа, которая этой базой управляет: создаёт таблицы, проверяет типы, ищет данные, обеспечивает связи.</p>
+<p>Примеры СУБД: Microsoft Access и LibreOffice Base, а также серверные MySQL и PostgreSQL.</p>
+<p>Разница в роли: база данных — это содержимое, а СУБД — инструмент для работы с ним.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Сопоставьте объект СУБД и его назначение.</p>
+<ol>
+<li>Таблица.</li>
+<li>Запрос.</li>
+<li>Форма.</li>
+<li>Отчёт.</li>
+</ol>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Объект</th><th>Назначение</th></tr></thead>
+<tbody>
+<tr><td>Таблица</td><td>хранит записи и поля</td></tr>
+<tr><td>Запрос</td><td>отбирает и вычисляет данные по условию</td></tr>
+<tr><td>Форма</td><td>вводит и просматривает одну запись</td></tr>
+<tr><td>Отчёт</td><td>выводит данные на печать с оформлением</td></tr>
+</tbody></table></div>
+<p>Форма удобна для ввода, запрос — для поиска, отчёт — для печати, а таблица служит основой для всех остальных объектов.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Расставьте по порядку действия при создании таблицы: ввести данные, назначить ключ, открыть конструктор, сохранить таблицу, задать поля и типы.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<ol>
+<li>Открыть <b>конструктор</b> таблицы.</li>
+<li>Задать <b>поля и их типы</b>.</li>
+<li>Назначить <b>первичный ключ</b>.</li>
+<li><b>Сохранить</b> таблицу под именем.</li>
+<li><b>Ввести данные</b> в режиме таблицы.</li>
+</ol>
+<p>Структуру продумывают до заполнения: если тип поля выбран неверно, часть уже введённых значений может не преобразоваться.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Напишите запрос, который выведет фамилии всех учеников 9 класса.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>SELECT Фамилия
+FROM Ученики
+WHERE Класс = 9;</code></pre>
+<p><code>SELECT Фамилия</code> указывает, что нужен один столбец. <code>FROM Ученики</code> выбирает таблицу, а <code>WHERE Класс = 9</code> оставляет только девятиклассников. Остальные записи в результат не попадут.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Напишите запрос, который выведет названия книг и годы издания, начиная с самой новой книги.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>SELECT Название, Год
+FROM Книги
+ORDER BY Год DESC;</code></pre>
+<p><code>ORDER BY Год</code> сортирует по возрастанию года, а <code>DESC</code> меняет порядок на обратный — от большего к меньшему. Если убрать <code>DESC</code>, первой в списке окажется самая старая книга.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Что вернёт запрос? Выпишите фамилии в нужном порядке.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Фамилия</th><th>Класс</th><th>Оценка</th></tr></thead>
+<tbody>
+<tr><td>Иванов</td><td>9</td><td>5</td></tr>
+<tr><td>Петров</td><td>8</td><td>4</td></tr>
+<tr><td>Сидорова</td><td>8</td><td>5</td></tr>
+<tr><td>Орлова</td><td>9</td><td>4</td></tr>
+</tbody></table></div>
+<pre><code>SELECT Фамилия, Класс
+FROM Ученики
+WHERE Класс = 8 OR Оценка = 5
+ORDER BY Фамилия;</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Связка <code>OR</code> требует выполнения <b>хотя бы одного</b> условия: подходят все восьмиклассники и все ученики с оценкой 5.</p>
+<ul>
+<li>Иванов — 9 класс, но оценка 5, подходит;</li>
+<li>Петров — 8 класс, подходит;</li>
+<li>Сидорова — 8 класс и оценка 5, подходит;</li>
+<li>Орлова — 9 класс и оценка 4, не подходит.</li>
+</ul>
+<p>Результат по алфавиту: <b>Иванов, Петров, Сидорова</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Определите, где нужна сортировка, а где фильтрация.</p>
+<ol>
+<li>Показать только отличников.</li>
+<li>Расставить фамилии по алфавиту.</li>
+<li>Показать книги, изданные после 2015 года.</li>
+<li>Выстроить оценки по убыванию.</li>
+</ol>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<ol>
+<li><b>Фильтрация</b> — условие «оценка = 5» уменьшает набор записей.</li>
+<li><b>Сортировка</b> — порядок меняется, но все записи остаются.</li>
+<li><b>Фильтрация</b> — отбор по году издания.</li>
+<li><b>Сортировка</b> — упорядочивание по значению оценки.</li>
+</ol>
+<p>Главное различие: фильтрация отвечает на вопрос «какие записи показать», а сортировка — «в каком порядке их расположить».</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Что лучше использовать — форму или отчёт?</p>
+<ol>
+<li>Библиотекарь вводит нового читателя.</li>
+<li>Нужно распечатать ведомость с итогами за четверть.</li>
+<li>Надо просмотреть карточку одного ученика.</li>
+<li>Нужен список должников на бумаге для стенда.</li>
+</ol>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<ol>
+<li><b>Форма</b> — ввод одной записи с подписями полей.</li>
+<li><b>Отчёт</b> — печатный документ с группировкой и итогами.</li>
+<li><b>Форма</b> — просмотр одной записи.</li>
+<li><b>Отчёт</b> — вывод списка на печать.</li>
+</ol>
+<p>Форма работает с одной записью на экране, отчёт — с набором записей на бумаге. Для печати с итогами отчёт подходит гораздо лучше таблицы.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если не понимаете, что делает запрос, читайте его по частям: <code>SELECT</code> — что показать, <code>FROM</code> — откуда, <code>WHERE</code> — какие записи оставить, <code>ORDER BY</code> — как расположить. Проверяйте результат на маленькой таблице, где ответ можно посчитать вручную.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../05-databases/theory.html"><span class="dir">Предыдущая тема</span>База данных как модель предметной области</a><a class="next" href="../07-solving-on-computer/theory.html"><span class="dir">Следующая тема</span>Решение задач на компьютере</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Представление чисел в компьютере — 10 класс · Информатика</title>
+<meta name="description" content="Прямой, обратный и дополнительный код, разрядность, диапазон значений.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Представление чисел в компьютере</div>
+  <div class="ph-sub">§ 3.4 · 10 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 10 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Представление чисел в компьютере</h1>
+<p class="subtitle">§ 3.4 · 10 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на машинные коды действуйте по алгоритму: определите разрядность, запишите модуль числа, затем знак и код. Проверяйте себя обратным переводом — так ошибку видно сразу.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Запишите в 8-разрядной сетке прямой код чисел +37 и −37.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>37 = <code>0010 0101</code> (32 + 4 + 1).</p>
+<ul>
+<li>+37: <code>0010 0101</code> — знаковый разряд 0;</li>
+<li>−37: <code>1010 0101</code> — знаковый разряд 1, модуль тот же.</li>
+</ul>
+<p>В прямом коде знак и модуль хранятся отдельно, поэтому запись читается легко.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Постройте обратный и дополнительный код числа −12 в 8 разрядах.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Модуль: 12 = <code>0000 1100</code>.</p>
+<ul>
+<li>обратный код: <code>1111 0011</code> (инверсия всех бит модуля);</li>
+<li>дополнительный код: <code>1111 0100</code> (к обратному прибавлена 1).</li>
+</ul>
+<p>Проверка: 256 − 12 = 244, а 244 = <code>1111 0100</code>. Совпало.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Число записано дополнительным кодом <code>1110 0110</code>. Какое это число?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Знаковый разряд равен 1, значит, число отрицательное. Инвертируем: <code>0001 1001</code> = 16 + 8 + 1 = 25. Прибавляем единицу: 26.</p>
+<p>Ответ: −26. Проверка: 256 − 26 = 230 = <code>1110 0110</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Каков диапазон 8-разрядной знаковой сетки? Можно ли записать в неё числа 200 и −200?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Диапазон: −128 … 127 (по формуле −2^7 … 2^7 − 1).</p>
+<ul>
+<li>200 записать нельзя: это больше верхней границы 127;</li>
+<li>−200 записать нельзя: это меньше нижней границы −128.</li>
+</ul>
+<p>Для обоих чисел нужна сетка шире: например, 9 разрядов дают диапазон −256 … 255.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Вычислите 60 − 25 в 8-разрядной сетке, заменив вычитание сложением.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>60 = <code>0011 1100</code>. Для −25: модуль 25 = <code>0001 1001</code>, обратный код <code>1110 0110</code>, дополнительный <code>1110 0111</code>.</p>
+<p><code>0011 1100</code> + <code>1110 0111</code> = <code>1 0010 0011</code>.</p>
+<p>Перенос за старший разряд отбрасываем: <code>0010 0011</code> = 32 + 2 + 1 = 35. Ответ: 35.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Сколько разрядов достаточно, чтобы хранить любое целое число от −100 до 100 включительно?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Достаточно 8 разрядов: знаковая 8-битная сетка покрывает −128 … 127, а весь нужный отрезок −100 … 100 лежит внутри.</p>
+<p>Семи разрядов не хватило бы: диапазон −64 … 63 слишком узок.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Ученик сложил числа в прямом коде: <code>1000 0101</code> (−5) + <code>0000 0011</code> (3) = <code>1000 1000</code>, и получил −8. Найдите ошибку и посчитайте верно.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Ошибка в том, что для сложения взяли <b>прямой</b> код: складывать знак с модулем нельзя, поэтому результат неверен.</p>
+<p>Правильно — через дополнительный код. −5 в дополнительном коде: <code>1111 1011</code>. Тогда <code>1111 1011</code> + <code>0000 0011</code> = <code>1111 1110</code>. Переводим обратно: инверсия <code>0000 0001</code>, плюс 1 — получаем 2, то есть −2.</p>
+<p>Ответ: −5 + 3 = −2.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Сложите в 8-разрядной знаковой сетке 100 + 50. Объясните результат.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>100 = <code>0110 0100</code>, 50 = <code>0011 0010</code>. Сумма: <code>1001 0110</code>.</p>
+<p>Знаковый разряд стал равен 1, хотя складывали положительные числа, — это <b>переполнение</b>. Формально <code>1001 0110</code> читается как −106.</p>
+<p>Правильный ответ 150 в такую сетку не помещается: максимум равен 127. Нужна сетка шире — 16 разрядов.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Порядок действий для отрицательного числа: модуль → прямой код → инверсия (обратный) → плюс единица (дополнительный). Для проверки переведите код обратно: инверсия и плюс единица дают модуль. И всегда сверяйтесь с диапазоном: для 8 бит со знаком это −128 … 127.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../12-arithmetic-systems/theory.html"><span class="dir">Предыдущая тема</span>Арифметические операции в системах счисления</a><a class="next" href="../14-text-coding/theory.html"><span class="dir">Следующая тема</span>Кодирование текстовой информации</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

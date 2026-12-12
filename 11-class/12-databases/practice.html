@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>База данных как модель предметной области — 11 класс · Информатика</title>
+<meta name="description" content="Реляционная модель, таблицы, связи, ключи, нормализация.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">База данных как модель предметной области</div>
+  <div class="ph-sub">§ 3.3 · 11 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 11 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>База данных как модель предметной области</h1>
+<p class="subtitle">§ 3.3 · 11 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на базы данных сначала нарисуйте таблицы и стрелки связей. Если схема на бумаге получилась без дублей, запросы и код пишутся почти автоматически.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Для школьной библиотеки нужна таблица «Книга». Назовите её поля, объясните, что будет записью, и предложите первичный ключ.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Поля: <code>id</code> (инвентарный номер), <code>nazvanie</code> (название), <code>avtor</code> (автор), <code>god</code> (год издания), <code>polka</code> (номер полки).</p>
+<p>Запись — одна книга, то есть одна строка таблицы. Первичный ключ — <code>id</code>: инвентарные номера не повторяются и не меняются. Название ключом быть не может: в библиотеке бывает несколько экземпляров одной книги, а название при переиздании может уточняться.</p>
+<p>Поле <code>polka</code> — обычное: по нему удобно искать, где стоит книга, но однозначно определить экземпляр оно не может.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Можно ли выбрать первичным ключом таблицы «Ученик» поле «Фамилия»? А поле «Дата рождения»? Ответ обоснуйте.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Ни то, ни другое не подходит.</p>
+<ul>
+<li>Фамилия не уникальна: в школе вполне могут учиться два Иванова, а в разных классах — тем более. Кроме того, фамилия может измениться, а первичный ключ обязан быть постоянным.</li>
+<li>Дата рождения тоже повторяется: у одноклассников часто совпадают дни рождения, и даже полные даты встречаются дважды.</li>
+</ul>
+<p>Правильный вариант — искусственный ключ <code>id</code> (номер личного дела) или составной ключ из нескольких полей, которые вместе уникальны. Практичнее всего <code>id</code>: он короткий, целый и никогда не меняется.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Определите тип связи между таблицами: «Класс» и «Ученик»; «Ученик» и «Медицинская карта»; «Ученик» и «Кружок»; «Издательство» и «Книга».</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Пара таблиц</th><th>Тип связи</th><th>Пояснение</th></tr></thead>
+<tbody>
+<tr><td>Класс — Ученик</td><td>один ко многим</td><td>в классе много учеников, ученик учится в одном классе</td></tr>
+<tr><td>Ученик — Медицинская карта</td><td>один к одному</td><td>у каждого ученика ровно одна карта</td></tr>
+<tr><td>Ученик — Кружок</td><td>многие ко многим</td><td>ученик ходит в разные кружки, кружок посещают разные ученики</td></tr>
+<tr><td>Издательство — Книга</td><td>один ко многим</td><td>издательство выпускает много книг</td></tr>
+</tbody></table></div>
+<p>Для связи «многие ко многим» понадобится промежуточная таблица с парами ключей: <code>id_ученика</code> и <code>id_кружка</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Приведите таблицу к третьей нормальной форме:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ученик</th><th>Класс</th><th>Предмет</th><th>Учитель</th><th>Оценка</th></tr></thead>
+<tbody>
+<tr><td>Иванов</td><td>11А</td><td>Информатика</td><td>Петрова Н. И.</td><td>5</td></tr>
+<tr><td>Иванов</td><td>11А</td><td>Математика</td><td>Орлов А. С.</td><td>4</td></tr>
+<tr><td>Петрова</td><td>11А</td><td>Информатика</td><td>Петрова Н. И.</td><td>5</td></tr>
+</tbody></table></div>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>В таблице есть транзитивная зависимость: учитель определяется предметом, а не парой «ученик и предмет». Кроме того, класс и фамилия повторяются в каждой строке. Разделим данные на три таблицы:</p>
+<ul>
+<li><b>Ученики</b>: <code>id</code>, <code>fam</code>, <code>klass</code>;</li>
+<li><b>Предметы</b>: <code>id</code>, <code>nazvanie</code>, <code>uchitel</code>;</li>
+<li><b>Оценки</b>: <code>id_uchenika</code>, <code>id_predmeta</code>, <code>mark</code>.</li>
+</ul>
+<p>Теперь фамилия хранится в одном месте, учитель — тоже, а таблица оценок содержит только ключи и саму оценку. Исправление фамилии или смена учителя требует правки одной строки, а не десятка.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Есть таблица <code>marks (fam, subject, mark)</code>. Напишите запрос: фамилии и оценки тех, кто получил 5 по информатике, в алфавитном порядке фамилий.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>SELECT fam, mark
+FROM marks
+WHERE subject = &#x27;Информатика&#x27; AND mark = 5
+ORDER BY fam;</code></pre>
+<p><code>WHERE</code> оставляет только строки, где выполнены оба условия, <code>ORDER BY fam</code> сортирует результат по фамилии. Текст в SQL записывают в одинарных кавычках. Если убрать <code>ORDER BY</code>, строки выйдут в произвольном порядке, и полагаться на него нельзя.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Напишите запрос, который для каждого предмета выводит средний балл, отсортировав предметы по убыванию среднего.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>SELECT subject, AVG(mark) AS sredniy
+FROM marks
+GROUP BY subject
+ORDER BY sredniy DESC;</code></pre>
+<p><code>GROUP BY subject</code> собирает строки в группы по предметам, <code>AVG(mark)</code> считает среднее в каждой группе, а <code>DESC</code> задаёт порядок по убыванию. Псевдоним <code>sredniy</code> нужен, чтобы обращаться к вычисленному столбцу в <code>ORDER BY</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Создайте в Python таблицу оценок и выведите фамилии тех, кто получил 5.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>import sqlite3
+
+conn = sqlite3.connect(&quot;:memory:&quot;)
+cur = conn.cursor()
+cur.execute(&quot;CREATE TABLE marks (id INTEGER PRIMARY KEY, fam TEXT, subject TEXT, mark INTEGER)&quot;)
+cur.executemany(
+    &quot;INSERT INTO marks (fam, subject, mark) VALUES (?, ?, ?)&quot;,
+    [
+        (&quot;Иванов&quot;, &quot;Информатика&quot;, 5),
+        (&quot;Петрова&quot;, &quot;Информатика&quot;, 4),
+        (&quot;Сидоров&quot;, &quot;Информатика&quot;, 3),
+        (&quot;Иванов&quot;, &quot;Математика&quot;, 4),
+    ],
+)
+cur.execute(&quot;SELECT fam FROM marks WHERE mark = 5&quot;)
+for row in cur.fetchall():
+    print(row[0])
+conn.close()</code></pre>
+<p>Вывод: <code>Иванов</code>. Каждая строка результата — кортеж, поэтому фамилию берут по индексу <code>row[0]</code>. Соединение <code>conn.close()</code> освобождает базу; для учебных примеров достаточно памяти, а для постоянного хранения указывают имя файла.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>В таблице оценок поле «ученик» хранит фамилию текстом. Чем это плохо и как исправить схему?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Недостатки: фамилия дублируется в каждой строке, при её изменении придётся править много записей, а опечатка создаст «нового» ученика. Кроме того, однофамильцев невозможно различить, поэтому связь с таблицей учеников становится неоднозначной.</p>
+<p>Исправление: в таблицу оценок добавить поле <code>id_uchenika</code> — внешний ключ на первичный ключ таблицы «Ученики».</p>
+<pre><code>CREATE TABLE marks (
+    id INTEGER PRIMARY KEY,
+    id_uchenika INTEGER,
+    subject TEXT,
+    mark INTEGER,
+    FOREIGN KEY (id_uchenika) REFERENCES students (id)
+);</code></pre>
+<p>Теперь СУБД не позволит поставить оценку несуществующему ученику, а фамилия хранится в одном месте.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Проверяя схему базы, задайте два вопроса: что однозначно определяет запись (ключ) и не повторяется ли один и тот же факт в разных местах. Если повторяется — разделяйте таблицы. А в запросах на изменение и удаление всегда сначала пишите <code>WHERE</code> и только потом запускайте команду.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../11-graphs/theory.html"><span class="dir">Предыдущая тема</span>Моделирование на графах</a><a class="next" href="../13-dbms/theory.html"><span class="dir">Следующая тема</span>Системы управления базами данных</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

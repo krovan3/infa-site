@@ -9,11 +9,18 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
 </head>
 <body>
+<div class="print-only print-head">
+  <div class="ph-title">Файлы и файловая система</div>
+  <div class="ph-sub">§ 2.3 · 7 класс · конспект</div>
+</div>
 <div class="container">
 <a href="../index.html" class="back">← К темам 7 класса</a>
 <a href="../../index.html" class="back">← На главную</a>
 <h1>Файлы и файловая система</h1>
 <p class="subtitle">§ 2.3 · 7 класс · базовый уровень</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="window.print()">🖨 Печать конспекта</button>
+</div>
 <div class="theory-block">
 <h2>📄 Файл: имя и расширение</h2>
 <p><b>Файл</b> — это поименованная область информации на носителе. Всё, что хранится на диске, хранится в файлах: тексты, рисунки, музыка, программы.</p>
@@ -85,7 +92,7 @@
 <li><code>*</code> заменяет <b>любое количество</b> символов (в том числе ни одного);</li>
 <li><code>?</code> заменяет <b>ровно один</b> символ.</li>
 </ul>
-<p>Примеры: <code><i>.doc</code> — все файлы с расширением <code>doc</code>; <code>Д?м.txt</code> — файлы <code>Дом.txt</code> и <code>Дим.txt</code>; <code>Фото</i></code> — все файлы, имя которых начинается со слова «Фото».</p>
+<p>Примеры: <code>*.doc</code> — все файлы с расширением <code>doc</code>; <code>Д?м.txt</code> — файлы <code>Дом.txt</code> и <code>Дим.txt</code>; <code>Фото*</code> — все файлы, имя которых начинается со слова «Фото».</p>
 <div class="warning">
 <p>Расширение лишь <b>подсказывает</b> тип файла. Если переименовать файл и изменить расширение, программа перестанет его открывать. Не меняйте расширения без необходимости и не удаляйте старые файлы без спроса — их восстановить бывает трудно.</p>
 </div>

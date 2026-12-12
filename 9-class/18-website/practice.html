@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Создание Web-сайта — 9 класс · Информатика</title>
+<meta name="description" content="Структура сайта, HTML и CSS, оформление страниц, публикация в сети.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Создание Web-сайта</div>
+  <div class="ph-sub">§ 4.4 · 9 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 9 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Создание Web-сайта</h1>
+<p class="subtitle">§ 4.4 · 9 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах по HTML полезно представлять, что вы объясняете разметку компьютеру: у каждого тега есть начало и конец, а у атрибута — имя и значение в кавычках. Проверяйте себя, открывая готовый код в браузере.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Напишите минимальный HTML-документ: заголовок вкладки «Моя школа», главный заголовок «Добро пожаловать!» и один абзац текста.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Моя школа&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Добро пожаловать!&lt;/h1&gt;
+    &lt;p&gt;Это сайт нашей школы.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><code>title</code> попадает во вкладку браузера, <code>h1</code> и <code>p</code> — на саму страницу. Без <code>meta charset="utf-8"</code> русский текст отобразится неправильно.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Найдите три ошибки в коде:</p>
+<pre><code>&lt;h1&gt;Наш класс
+&lt;p&gt;Мы дружные.&lt;/p&gt;
+&lt;img src=&quot;foto.jpg&quot; alt=&quot;Фото класса&quot;&gt;&lt;/img&gt;
+&lt;a href=klass.html&gt;Подробнее&lt;/a&gt;</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<ol>
+<li>У заголовка нет закрывающего тега: нужно <code>&lt;/h1&gt;</code>.</li>
+<li>Тег <code>img</code> одинарный — <code>&lt;/img&gt;</code> писать нельзя, его нужно убрать.</li>
+<li>Значение атрибута <code>href</code> не взято в кавычки: правильно <code>href="klass.html"</code>.</li>
+</ol>
+<p>Остальное верно: <code>alt</code> у картинки указан, абзац закрыт.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Запишите два тега-ссылки: первая ведёт на внешний сайт <code>https://school12.ru</code>, вторая — на файл <code>raspisanie.html</code> в той же папке.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>&lt;a href="https://school12.ru"&gt;Сайт школы&lt;/a&gt;</code></p>
+<p><code>&lt;a href="raspisanie.html"&gt;Расписание уроков&lt;/a&gt;</code></p>
+<p>У внешней ссылки адрес полный, с протоколом <code>https://</code>. У внутренней достаточно имени файла: он лежит рядом с текущей страницей.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Вставьте на страницу картинку <code>images/logo.png</code> шириной 150 пикселей. Зачем нужен атрибут <code>alt</code>?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><code>&lt;img src="images/logo.png" alt="Логотип школы" width="150"&gt;</code></p>
+<p><code>alt</code> — текстовое описание изображения. Оно появляется, если картинка не загрузилась, и озвучивается программами для незрячих пользователей. Без <code>alt</code> страница считается недооформленной, а пользователь не понимает, что должно быть на месте пустого прямоугольника.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Напишите правило CSS, которое делает все абзацы страницы тёмно-серыми (<code>#333333</code>), а заголовки первого уровня — красными и размером 30 пикселей. Куда помещают такой код?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>&lt;style&gt;
+    p  { color: #333333; }
+    h1 { color: red; font-size: 30px; }
+&lt;/style&gt;</code></pre>
+<p>Код помещают в <code>head</code> внутри тега <code>style</code>. Селектор <code>p</code> действует на все абзацы, <code>h1</code> — на все главные заголовки. Цвет можно задавать словом (<code>red</code>) или кодом (<code>#333333</code>).</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Что увидит посетитель на странице с таким кодом?</p>
+<pre><code>&lt;body&gt;
+    &lt;h1&gt;Погода&lt;/h1&gt;
+    &lt;p&gt;Сегодня &lt;strong&gt;солнечно&lt;/strong&gt; и тепло.&lt;/p&gt;
+&lt;/body&gt;</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Крупный заголовок «Погода», ниже абзац «Сегодня <b>солнечно</b> и тепло», где слово «солнечно» выделено жирным. Сами теги на экране не видны: браузер использует их как указания к оформлению.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Определите, что из этого кода попадёт во вкладку браузера, а что — на страницу:</p>
+<pre><code>&lt;head&gt;
+    &lt;title&gt;Урок информатики&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Тема: сайты&lt;/h1&gt;
+    &lt;p&gt;Сегодня мы делаем страницу.&lt;/p&gt;
+&lt;/body&gt;</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Во вкладке браузера появится <b>«Урок информатики»</b> — это содержимое <code>title</code> из <code>head</code>. На странице — заголовок «Тема: сайты» и абзац «Сегодня мы делаем страницу»: всё, что находится в <code>body</code>. Содержимое <code>head</code>, кроме <code>title</code>, посетитель не видит.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Ученик выложил на хостинг файлы <code>main.html</code>, <code>О школе.html</code> и папку <code>foto</code>. Сайт по адресу <code>school12.ru</code> не открывается, а картинки не видны. Найдите две причины и предложите исправления.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Первая причина — главная страница должна называться <b><code>index.html</code></b>, иначе сервер не знает, какой файл показывать по адресу без имени файла. Вторая — в именах файлов нельзя использовать пробелы и кириллицу: файл <code>О школе.html</code> нужно переименовать, например в <code>o-shkole.html</code>, и исправить ссылки на него. Кроме того, стоит проверить пути к картинкам: папка <code>foto</code> должна лежать рядом со страницами, а в теге <code>img</code> путь должен совпадать с её именем.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Проверяйте страницу «глазами браузера»: откройте файл и посмотрите, всё ли на месте. Если текст выглядит странно, проверьте <code>meta charset="utf-8"</code>. Если ссылка не работает, сверьте имя файла с точностью до буквы и расширения. И помните порядок: сначала структура (<code>html</code>, <code>head</code>, <code>body</code>), потом содержимое (<code>h1</code>, <code>p</code>, <code>a</code>, <code>img</code>), и только затем оформление в <code>style</code>.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../17-internet-services/theory.html"><span class="dir">Предыдущая тема</span>Информационные ресурсы и сервисы Интернета</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

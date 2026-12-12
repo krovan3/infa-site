@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>База данных как модель предметной области — 9 класс · Информатика</title>
+<meta name="description" content="Реляционные базы данных, запись, поле, ключ, типы полей.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">База данных как модель предметной области</div>
+  <div class="ph-sub">§ 1.5 · 9 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 9 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>База данных как модель предметной области</h1>
+<p class="subtitle">§ 1.5 · 9 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на базы данных сначала назовите объекты предметной области, затем решите, какие свойства станут полями, а какое поле — ключом.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Что называют предметной областью? Приведите пример предметной области и трёх её объектов.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><b>Предметная область</b> — часть реального мира, сведения о которой хранятся в базе данных.</p>
+<p>Пример — школьная библиотека. Её объекты: читатель, книга, выдача. Для каждого объекта создают таблицу, а связи между ними задают внешними ключами. База данных становится информационной моделью этой предметной области.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>В таблице «Читатели» 6 записей и 4 поля. Что это означает?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><b>6 записей</b> — в библиотеке шесть читателей, каждый описан отдельной строкой.</p>
+<p><b>4 поля</b> — у читателя учитывают четыре свойства, например: код читателя, фамилия, телефон, класс.</p>
+<p>Если добавить нового читателя, появится седьмая запись, а число полей не изменится: структура таблицы задаёт свойства, а записи — конкретные объекты.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Какое поле лучше выбрать первичным ключом таблицы «Ученики»: фамилия, код ученика, класс или дата рождения? Объясните выбор.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Первичным ключом подходит <b>код ученика</b>: он уникален и не повторяется.</p>
+<ul>
+<li>Фамилия не годится: в школе могут учиться однофамильцы.</li>
+<li>Класс не годится: в одном классе много учеников.</li>
+<li>Дата рождения не годится: у некоторых учеников даты совпадают.</li>
+</ul>
+<p>Ключ должен однозначно отличать одну запись от другой, поэтому его часто делают счётчиком.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Определите тип поля для каждого столбца: фамилия, дата поступления, цена книги, отметка «возвращена», код читателя.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Поле</th><th>Тип</th><th>Пояснение</th></tr></thead>
+<tbody>
+<tr><td>Фамилия</td><td>текстовый</td><td>слова и буквы</td></tr>
+<tr><td>Дата поступления</td><td>дата</td><td>сортируется по времени</td></tr>
+<tr><td>Цена книги</td><td>денежный или числовой</td><td>нужны вычисления</td></tr>
+<tr><td>Возвращена</td><td>логический</td><td>только «да» или «нет»</td></tr>
+<tr><td>Код читателя</td><td>счётчик</td><td>уникальный номер записи</td></tr>
+</tbody></table></div>
+<p>Тип поля выбирают по действиям с данными: цену складывают, дату сравнивают, а код только хранят и используют для связи.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Таблицы «Классы» и «Ученики» связаны. Какой это тип связи и где находится внешний ключ?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Тип связи — <b>«один ко многим»</b>: в одном классе учится много учеников, но каждый ученик относится только к одному классу.</p>
+<p>Внешний ключ находится в таблице «Ученики»: поле «Класс» ссылается на первичный ключ таблицы «Классы». Так название класса хранится один раз, а не повторяется у каждого ученика.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Напишите запрос SQL: вывести фамилии и телефоны учеников 9 класса, отсортировав их по фамилии.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>SELECT Фамилия, Телефон
+FROM Ученики
+WHERE Класс = 9
+ORDER BY Фамилия;</code></pre>
+<p><code>SELECT</code> перечисляет нужные столбцы, <code>FROM</code> указывает таблицу, <code>WHERE</code> оставляет только девятиклассников, а <code>ORDER BY</code> сортирует результат по алфавиту. Столбец «Класс» в результат не попадает: он использован только в условии.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Что вернёт запрос? Объясните роль каждой строки.</p>
+<pre><code>SELECT Название, Автор
+FROM Книги
+WHERE Год &gt; 2015
+ORDER BY Название;</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Запрос выведет названия и авторов книг, изданных после 2015 года, в алфавитном порядке названий.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Название</th><th>Автор</th></tr></thead>
+<tbody>
+<tr><td>Базы данных</td><td>Петров</td></tr>
+<tr><td>Программирование</td><td>Сидоров</td></tr>
+</tbody></table></div>
+<p><code>WHERE Год &gt; 2015</code> отбрасывает старые книги, а <code>ORDER BY Название</code> упорядочивает оставшиеся строки. Сами годы издания в результат не выводятся, потому что их нет в списке <code>SELECT</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>В таблице «Читатели» поле «Книги» заполнено так: «Евгений Онегин, Ревизор». Чем это плохо и как исправить структуру?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>В одном поле хранятся <b>два значения</b>, поэтому база не сможет найти всех читателей конкретной книги, а добавить третью книгу можно только переписав всю строку. Кроме того, строки получаются разной длины и плохо сортируются.</p>
+<p>Исправление: создать отдельную таблицу «Выдачи» с полями «Код читателя», «Инвентарный номер книги», «Дата выдачи». Каждая выдача станет отдельной записью, а связь с читателем задаст внешний ключ.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Проверяя структуру базы, задайте вопрос: «Может ли в этой ячейке появиться список?» Если да, выделяйте отдельную таблицу. И помните: ключ не повторяется, а каждое поле хранит одно значение.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../04-table-models/theory.html"><span class="dir">Предыдущая тема</span>Табличные информационные модели</a><a class="next" href="../06-dbms/theory.html"><span class="dir">Следующая тема</span>Система управления базами данных</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

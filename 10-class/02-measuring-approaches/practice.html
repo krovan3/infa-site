@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Подходы к измерению информации — 10 класс · Информатика</title>
+<meta name="description" content="Содержательный и алфавитный подходы, формула Хартли, единицы измерения.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Подходы к измерению информации</div>
+  <div class="ph-sub">§ 1.2 · 10 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 10 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Подходы к измерению информации</h1>
+<p class="subtitle">§ 1.2 · 10 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>Перед решением определите, какой подход нужен: если речь о равновероятных вариантах и «сколько информации несёт сообщение» — содержательный; если даны алфавит и длина текста — алфавитный. Ответ проверяйте по степеням двойки.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Загадано целое число от 1 до 64. Сколько бит информации несёт сообщение о том, какое число загадано?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Исходов N = 64, все равновероятны. По формуле Хартли 64 = 2ⁱ, значит i = 6 бит.</p>
+<p>Проверка: 2⁶ = 64. Шесть вопросов «да/нет» позволяют угадать число гарантированно.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Сообщение записано алфавитом из 16 символов и содержит 50 символов. Найдите информационный объём сообщения в битах.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вес одного символа: 16 = 2ⁱ, значит i = 4 бита.</p>
+<p>Объём: I = K × i = 50 × 4 = <b>200 бит</b>. В байтах это 200 ÷ 8 = 25 байт.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Текст из 1024 символов записан алфавитом мощностью 256 символов. Сколько это байт?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вес символа: 256 = 2ⁱ, значит i = 8 бит — ровно один байт.</p>
+<p>Объём: I = 1024 × 8 = 8192 бит = 1024 байт = <b>1 Кбайт</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Переведите 2 Кбайт в биты.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>2 Кбайт = 2 × 1024 = 2048 байт.</p>
+<p>2048 × 8 = <b>16 384 бит</b>. Ошибка была бы получить 16 000: приставка «кило» здесь означает 2¹⁰ = 1024, а не 1000.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Сообщение несёт 4 бита информации. Сколько равновероятных вариантов оно могло различать?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Нужно найти N из уравнения N = 2ⁱ при i = 4.</p>
+<p>N = 2⁴ = <b>16 вариантов</b>. Это обратная задача к формуле Хартли: по количеству информации восстанавливают число исходов.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Алфавит содержит 100 символов. Каков информационный вес одного символа? Сколько бит нужно отвести на символ при равномерном кодировании?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Точное значение: i = log₂ 100 ≈ <b>6,64 бит</b>, поскольку 2⁶ = 64 &lt; 100 &lt; 128 = 2⁷.</p>
+<p>При равномерном кодировании дробное число бит неудобно, поэтому на символ отводят целое число — <b>7 бит</b>. Тогда часть кодовых комбинаций останется неиспользованной (128 возможных кодов на 100 символов).</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Информационный объём сообщения равен 1 Кбайт, алфавит содержит 16 символов. Сколько символов в сообщении?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Переведём объём в биты: 1 Кбайт = 1024 байт = 8192 бит.</p>
+<p>Вес символа: 16 = 2ⁱ, значит i = 4 бита. Тогда K = I ÷ i = 8192 ÷ 4 = <b>2048 символов</b>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Сколько байт в 3 Мбайт? Ответ запишите числом и поясните вычисление.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>1 Мбайт = 2²⁰ байт = 1 048 576 байт.</p>
+<p>3 Мбайт = 3 × 1 048 576 = <b>3 145 728 байт</b>. В битах это в 8 раз больше: 25 165 824 бит.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>Сравните два сообщения: первое содержит 32 символа алфавита мощностью 64, второе — 16 символов алфавита мощностью 1024. Какое из них имеет больший информационный объём?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Первое: i₁ = log₂ 64 = 6 бит, I₁ = 32 × 6 = <b>192 бита</b>.</p>
+<p>Второе: i₂ = log₂ 1024 = 10 бит, I₂ = 16 × 10 = <b>160 бит</b>.</p>
+<p>Больше объём первого сообщения на 32 бита, хотя символов в нём вдвое больше, а алфавит вдвое беднее. Сравнивать «на глаз» по длине текста нельзя — нужно считать.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Держите под рукой степени двойки до 2¹⁰ = 1024 и таблицу единиц: 1 байт = 8 бит, 1 Кбайт = 1024 байт. Если в ответе получается нецелое число бит, проверьте условие: возможно, речь идёт о кодировании целым числом бит. И всегда указывайте единицы измерения в ответе.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../01-info-culture/theory.html"><span class="dir">Предыдущая тема</span>Информация. Информационная грамотность</a><a class="next" href="../03-system-connections/theory.html"><span class="dir">Следующая тема</span>Информационные связи в системах</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

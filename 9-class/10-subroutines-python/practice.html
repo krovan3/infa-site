@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Запись вспомогательных алгоритмов на языке Python — 9 класс · Информатика</title>
+<meta name="description" content="Функции и процедуры, параметры, возврат значений, области видимости.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Запись вспомогательных алгоритмов на языке Python</div>
+  <div class="ph-sub">§ 2.4 · 9 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 9 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Запись вспомогательных алгоритмов на языке Python</h1>
+<p class="subtitle">§ 2.4 · 9 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на функции сначала решите, что функция получает через параметры и что отдаёт через <code>return</code>. Если результат нужно использовать в вычислении, функция обязана его возвращать. Проверяйте каждую функцию отдельным вызовом.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Напишите функцию <code>greet(name)</code>, которая выводит приветствие с именем. Вызовите её для двух имён.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def greet(name):
+    print(&quot;Здравствуйте,&quot;, name)
+
+greet(&quot;Мария&quot;)
+greet(&quot;Пётр&quot;)</code></pre>
+<p>Вывод: <code>Здравствуйте, Мария</code>, затем <code>Здравствуйте, Пётр</code>.</p>
+<p>Это процедура: она печатает, но ничего не возвращает. Параметр <code>name</code> получает значение из аргумента при каждом вызове.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Напишите функцию <code>sum_two(a, b)</code>, которая возвращает сумму двух чисел. Используйте результат в двух разных выражениях.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def sum_two(a, b):
+    return a + b
+
+result = sum_two(7, 8)
+print(&quot;Сумма:&quot;, result)
+print(&quot;Удвоенная сумма:&quot;, sum_two(7, 8) * 2)</code></pre>
+<p>Вывод: <code>Сумма: 15</code> и <code>Удвоенная сумма: 30</code>.</p>
+<p>Функция с <code>return</code> возвращает число, поэтому вызов можно записать справа от знака присваивания или внутри арифметического выражения.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Программа завершается с ошибкой. Объясните причину и исправьте программу.</p>
+<pre><code>def square(x):
+    print(x * x)
+
+y = square(5) + 1
+print(y)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Причина в том, что <code>square</code> ничего не возвращает. Она печатает 25, но в выражение попадает <code>None</code>, а <code>None + 1</code> вычислить нельзя: возникает ошибка <code>TypeError</code>.</p>
+<p>Исправление:</p>
+<pre><code>def square(x):
+    return x * x
+
+y = square(5) + 1
+print(y)</code></pre>
+<p>Теперь выводится <code>26</code>. Если результат нужен для дальнейших вычислений, функция должна использовать <code>return</code>, а не <code>print</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Что выведет программа? Почему вторая строка <code>print</code> всё же выполняется?</p>
+<pre><code>def check(n):
+    if n &lt; 0:
+        return &quot;отрицательное&quot;
+    return &quot;неотрицательное&quot;
+
+print(check(-3))
+print(check(0))</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вывод: <code>отрицательное</code>, затем <code>неотрицательное</code>.</p>
+<p>При <code>n = -3</code> срабатывает условие и выполняется первый <code>return</code>. Он немедленно завершает функцию, поэтому нижняя строка не выполняется. При <code>n = 0</code> условие ложно, и функция доходит до второго <code>return</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Напишите функцию <code>max_of_three(a, b, c)</code>, которая возвращает наибольшее из трёх чисел, и проверьте её.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def max_of_three(a, b, c):
+    m = a
+    if b &gt; m:
+        m = b
+    if c &gt; m:
+        m = c
+    return m
+
+print(max_of_three(4, 9, 7))
+print(max_of_three(-2, -8, -5))</code></pre>
+<p>Вывод: <code>9</code> и <code>-2</code>. За текущий максимум берут первое число, затем сравнивают с ним остальные. Такая функция работает и с отрицательными числами, в отличие от варианта с <code>m = 0</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Что выведет программа? Объясните, почему глобальная переменная не изменилась.</p>
+<pre><code>x = 2
+
+def change():
+    x = 10
+    return x
+
+print(change())
+print(x)</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вывод: <code>10</code> и <code>2</code>.</p>
+<p>Внутри функции переменная <code>x</code> локальная: присваивание создаёт новую переменную, а глобальная остаётся равной 2. Если нужно изменить именно глобальную, применяют команду <code>global x</code>, но чаще правильнее вернуть значение через <code>return</code>.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Напишите функцию <code>power(x, n=2)</code>, которая возводит число в степень. Проверьте вызов с одним и с двумя аргументами.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def power(x, n=2):
+    return x ** n
+
+print(power(5))
+print(power(2, 3))</code></pre>
+<p>Вывод: <code>25</code> и <code>8</code>.</p>
+<p>Второй параметр имеет значение по умолчанию: если аргумент не указан, используется 2, то есть функция возводит в квадрат. При вызове <code>power(2, 3)</code> степень 3 передаётся явно.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Напишите функцию перевода температуры из градусов Цельсия в градусы Фаренгейта и выведите таблицу для −10, 0 и 100 °C.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def to_fahrenheit(c):
+    return c * 9 / 5 + 32
+
+for t in [-10, 0, 100]:
+    print(t, &quot;°C =&quot;, to_fahrenheit(t), &quot;°F&quot;)</code></pre>
+<p>Вывод:</p>
+<ul>
+<li><code>-10 °C = 14.0 °F</code>;</li>
+<li><code>0 °C = 32.0 °F</code>;</li>
+<li><code>100 °C = 212.0 °F</code>.</li>
+</ul>
+<p>Формула вынесена в функцию, поэтому цикл только перебирает значения температуры. Если формула понадобится ещё раз, её не придётся дублировать.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если функция «не возвращает» значение, проверьте, есть ли в ней <code>return</code> и не заменён ли он на <code>print</code>. Если функция меняет не ту переменную, вспомните про локальную область видимости. И помните: <code>return</code> завершает работу функции сразу, поэтому строки после него не выполняются.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../09-algorithm-design/theory.html"><span class="dir">Предыдущая тема</span>Конструирование алгоритмов</a><a class="next" href="../11-control-algorithms/theory.html"><span class="dir">Следующая тема</span>Алгоритмы управления</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

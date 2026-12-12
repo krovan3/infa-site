@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Преобразование логических выражений — 10 класс · Информатика</title>
+<meta name="description" content="Законы алгебры логики, упрощение, доказательство равносильности.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Преобразование логических выражений</div>
+  <div class="ph-sub">§ 4.4 · 10 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 10 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Преобразование логических выражений</h1>
+<p class="subtitle">§ 4.4 · 10 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на преобразование выражения записывайте каждый шаг отдельной строкой и указывайте закон, который применили. Так вы не запутаетесь в скобках и сможете проверить себя.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Упростите выражение F = ¬(A ∨ B) ∨ A.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Снимем отрицание по закону де Моргана: ¬(A ∨ B) = ¬A ∧ ¬B.</p>
+<p>Получили F = (¬A ∧ ¬B) ∨ A. Раскроем скобки по распределительному закону:</p>
+<p>F = (¬A ∨ A) ∧ (¬B ∨ A) = 1 ∧ (A ∨ ¬B) = A ∨ ¬B.</p>
+<p>Ответ: <b>F = A ∨ ¬B</b>. Проверка при A = 0, B = 0: ¬(0 ∨ 0) ∨ 0 = ¬0 ∨ 0 = 1, и 0 ∨ ¬0 = 1 — совпало.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Упростите выражение F = (A ∧ B) ∨ (A ∧ ¬B).</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Вынесем общий множитель A за скобки:</p>
+<p>F = A ∧ (B ∨ ¬B) = A ∧ 1 = A.</p>
+<p>Ответ: <b>F = A</b>. Второе слагаемое отличается от первого только отрицанием B, поэтому вместе они покрывают все случаи по B, и результат зависит только от A.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Упростите выражение F = A ∨ (A ∧ B). Как называется применённый закон?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Ответ: <b>F = A</b>, применён <b>закон поглощения</b>: A ∨ (A ∧ B) = A.</p>
+<p>Рассуждать можно и словами: если A истинно, всё выражение истинно независимо от B; если A ложно, то ложно и произведение A ∧ B, поэтому всё выражение ложно. Значит, B на результат не влияет.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Упростите выражение F = ¬(¬A ∨ ¬B).</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>По закону де Моргана ¬(¬A ∨ ¬B) = ¬¬A ∧ ¬¬B.</p>
+<p>Двойное отрицание снимается: ¬¬A = A, ¬¬B = B.</p>
+<p>Ответ: <b>F = A ∧ B</b>. Именно так выглядит отрицание отрицания дизъюнкции: два отрицания «гасят» друг друга, а ∨ меняется на ∧.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Упростите выражение F = (A → B) ∧ (B → A). Какая операция получится?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Заменим импликации: A → B = ¬A ∨ B, B → A = ¬B ∨ A.</p>
+<p>Раскроем скобки: (¬A ∨ B) ∧ (¬B ∨ A) = (¬A ∧ ¬B) ∨ (¬A ∧ A) ∨ (B ∧ ¬B) ∨ (B ∧ A).</p>
+<p>Слагаемые ¬A ∧ A и B ∧ ¬B равны 0, поэтому F = (¬A ∧ ¬B) ∨ (A ∧ B).</p>
+<p>Ответ: <b>F = A ↔ B</b> — эквивалентность. Выражение истинно, когда A и B равны: либо оба 0, либо оба 1.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Упростите выражение F = ¬(A → B) ∨ B.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Сначала избавимся от импликации: A → B = ¬A ∨ B, значит ¬(A → B) = A ∧ ¬B.</p>
+<p>Тогда F = (A ∧ ¬B) ∨ B = (A ∨ B) ∧ (¬B ∨ B) = (A ∨ B) ∧ 1 = A ∨ B.</p>
+<p>Ответ: <b>F = A ∨ B</b>. Тот же результат можно получить короче: ¬(A → B) ∨ B означает «или B, или (A и не B)», а это и есть «A или B».</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Упростите выражение F = (A ∧ B) ∨ (A ∧ ¬B) ∨ (¬A ∧ B).</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Сначала объединим первые два слагаемых: (A ∧ B) ∨ (A ∧ ¬B) = A ∧ (B ∨ ¬B) = A.</p>
+<p>Теперь F = A ∨ (¬A ∧ B). Раскроем скобки: (A ∨ ¬A) ∧ (A ∨ B) = 1 ∧ (A ∨ B) = A ∨ B.</p>
+<p>Ответ: <b>F = A ∨ B</b>. Это дизъюнкция двух переменных: ложна она только при A = 0 и B = 0, а на этом наборе все три слагаемых исходного выражения равны 0 — проверка сходится.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Докажите преобразованием, что A → B равносильно ¬B → ¬A (закон контрапозиции).</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Преобразуем правую часть: ¬B → ¬A = ¬(¬B) ∨ ¬A = B ∨ ¬A.</p>
+<p>Переставим слагаемые по переместительному закону: B ∨ ¬A = ¬A ∨ B, а это и есть A → B.</p>
+<p>Ответ: <b>равносильность доказана</b>. Проверить вывод можно таблицей истинности: у обоих выражений единственный ноль стоит в строке A = 1, B = 0.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>A</th><th>B</th><th>A → B</th><th>¬B → ¬A</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если после нескольких шагов выражение не упрощается, вернитесь к началу: скорее всего, вы не избавились от импликации. Помните, что ¬(A ∨ B) даёт конъюнкцию, а ¬(A ∧ B) — дизъюнкцию, и что заменять A ∧ A на A можно, а A → B на B → A нельзя. Итог всегда проверяйте подстановкой одного-двух наборов значений.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../19-truth-tables/theory.html"><span class="dir">Предыдущая тема</span>Таблицы истинности</a><a class="next" href="../21-schemotechnics/theory.html"><span class="dir">Следующая тема</span>Элементы схемотехники</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

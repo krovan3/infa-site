@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Системы управления базами данных — 11 класс · Информатика</title>
+<meta name="description" content="Создание базы, запросы, формы, отчёты, язык SQL.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Системы управления базами данных</div>
+  <div class="ph-sub">§ 3.4 · 11 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 11 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Системы управления базами данных</h1>
+<p class="subtitle">§ 3.4 · 11 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на базы данных сначала определите, какие поля нужны и какого они типа, потом пишите запрос. Помните: <code>SELECT</code> — это «что показать», <code>WHERE</code> — «что отобрать», <code>ORDER BY</code> — «как расставить».</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Назовите четыре основных объекта СУБД и объясните, для чего нужен каждый из них.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><b>Таблицы</b> хранят сами данные. <b>Запросы</b> выбирают из таблиц нужные записи по условию. <b>Формы</b> служат для удобного ввода и просмотра одной записи. <b>Отчёты</b> выводят данные на печать в виде готового документа.</p>
+<p>Таблицы — единственное место, где данные действительно хранятся; запросы, формы и отчёты берут их оттуда и потому всегда показывают свежие сведения.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Создайте таблицу <code>Книги</code> с полями: <code>Код</code> (целое число, первичный ключ), <code>Название</code> (текст, обязательно), <code>Автор</code> (текст), <code>Год</code> (целое число).</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>CREATE TABLE Книги (
+    Код INTEGER PRIMARY KEY,
+    Название TEXT NOT NULL,
+    Автор TEXT,
+    Год INTEGER
+);</code></pre>
+<p><code>PRIMARY KEY</code> делает поле <code>Код</code> ключом: повторяющихся кодов база не допустит. <code>NOT NULL</code> у названия означает, что книгу без названия записать нельзя.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>В таблицу <code>Книги</code> добавили три записи: (1, «Дубровский», «Пушкин», 1833), (2, «Ревизор», «Гоголь», 1836), (3, «Отцы и дети», «Тургенев», 1862). Выведите названия всех книг.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>SELECT Название
+FROM Книги;</code></pre>
+<p>Результат: <code>Дубровский</code>, <code>Ревизор</code>, <code>Отцы и дети</code> — все три строки в том порядке, в котором они лежат в таблице. Условия нет, поэтому <code>WHERE</code> не нужен.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Выведите название и автора книг, изданных после 1850 года.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>SELECT Название, Автор
+FROM Книги
+WHERE Год &gt; 1850;</code></pre>
+<p>Результат: <code>Отцы и дети, Тургенев</code> — единственная книга, подходящая под условие. Число в условии пишут без кавычек, потому что поле <code>Год</code> числовое.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Выведите все книги, отсортировав их по году издания от новых к старым.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>SELECT Название, Год
+FROM Книги
+ORDER BY Год DESC;</code></pre>
+<p>Результат: «Отцы и дети» (1862), «Ревизор» (1836), «Дубровский» (1833). Ключевое слово <code>DESC</code> задаёт убывание; без него сортировка шла бы по возрастанию.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Что вернёт запрос?</p>
+<pre><code>SELECT Название
+FROM Книги
+WHERE Год &gt; 1800 AND Автор = &#x27;Гоголь&#x27;;</code></pre>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Одну строку: <code>Ревизор</code>.</p>
+<p>Условие с <code>AND</code> требует, чтобы выполнялись оба требования сразу. «Дубровский» отсеян по автору, «Отцы и дети» — по году. Поиск по тексту идёт с одинарными кавычками: без них база воспримет <code>Гоголь</code> как имя поля и выдаст ошибку.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Нужно быстро найти всех учеников с фамилией на «Ива». Какой запрос подойдёт и что означает знак процента?</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>SELECT Фамилия, Класс
+FROM Ученики
+WHERE Фамилия LIKE &#x27;Ива%&#x27;;</code></pre>
+<p><code>LIKE</code> сравнивает текст по образцу, а <code>%</code> заменяет любое число символов. Запрос найдёт <code>Иванов</code>, <code>Иванова</code>, <code>Иванченко</code>. Образец <code>'%ов'</code> искал бы фамилии, оканчивающиеся на «ов».</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Для класса нужно распечатать список учеников с итоговыми оценками. Что выбрать — форму или отчёт? Обоснуйте ответ.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p><b>Отчёт.</b> Его назначение — вывод данных в виде готового к печати документа: с заголовком, группами и итогами.</p>
+<p>Форма нужна для ввода и просмотра одной записи на экране, печатать её неудобно. Отчёт же строится по запросу и при каждом запуске заново берёт данные из таблицы, поэтому в напечатанном списке всегда актуальные оценки.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 9</span>
+<p>Почему поле <code>Фамилия</code> плохо подходит на роль первичного ключа в таблице класса? Предложите лучший вариант.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<p>Фамилия не уникальна: в школе могут учиться однофамильцы, а ключ обязан однозначно определять запись. Кроме того, фамилию можно сменить, и тогда придётся править все связанные записи.</p>
+<p>Лучший вариант — искусственное поле <code>Код</code> с числовым типом: оно не меняется и никогда не повторяется. Если своей нумерации нет, ключ можно составить из пары полей <code>Класс</code> и <code>Номер по списку</code>.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Проверяйте запрос по частям: сначала выполните <code>SELECT</code> с <code>FROM</code> и убедитесь, что выводятся все записи, затем добавьте <code>WHERE</code> и посмотрите, сколько строк осталось, и только потом добавляйте <code>ORDER BY</code>. Если строк неожиданно ноль, ищите ошибку в условии: чаще всего это забытые кавычки вокруг текста или неверный знак сравнения.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../12-databases/theory.html"><span class="dir">Предыдущая тема</span>База данных как модель предметной области</a><a class="next" href="../14-networks/theory.html"><span class="dir">Следующая тема</span>Основы построения компьютерных сетей</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>

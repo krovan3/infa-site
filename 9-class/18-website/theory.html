@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Создание Web-сайта — 9 класс · Информатика</title>
+<meta name="description" content="Структура сайта, HTML и CSS, оформление страниц, публикация в сети.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Создание Web-сайта</div>
+  <div class="ph-sub">§ 4.4 · 9 класс · конспект</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 9 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Создание Web-сайта</h1>
+<p class="subtitle">§ 4.4 · 9 класс · базовый уровень</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="window.print()">🖨 Печать конспекта</button>
+</div>
+<div class="theory-block">
+<h2>🧱 Теги, атрибуты и HTML</h2>
+<p>Веб-страница — это обычный текстовый файл с расширением <code>.html</code>, в котором текст размечен <b>тегами</b>. Язык такой разметки называется <b>HTML</b> (HyperText Markup Language — язык разметки гипертекста). Браузер читает теги и строит по ним страницу: сами теги на экране не видны, они объясняют, что и как показывать.</p>
+<p><b>Тег</b> — команда разметки в угловых скобках, например <code>&lt;h1&gt;</code>. Большинство тегов <b>парные</b>: есть открывающий <code>&lt;p&gt;</code> и закрывающий <code>&lt;/p&gt;</code> со слэшем. <b>Атрибут</b> — дополнительная настройка тега, которая записывается внутри открывающего тега и состоит из имени и значения в кавычках: в <code>&lt;a href="page.html"&gt;</code> атрибут <code>href</code> имеет значение <code>page.html</code>. Регистр в именах тегов не важен, но пишут их строчными буквами, а кавычки в значениях атрибутов обязательны.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Тег</th><th>Назначение</th><th>Пример записи</th></tr></thead>
+<tbody>
+<tr><td><code>html</code></td><td>весь документ</td><td><code>&lt;html lang="ru"&gt;</code></td></tr>
+<tr><td><code>head</code></td><td>служебная часть страницы</td><td><code>&lt;head&gt;</code></td></tr>
+<tr><td><code>title</code></td><td>название вкладки браузера</td><td><code>&lt;title&gt;Мой сайт&lt;/title&gt;</code></td></tr>
+<tr><td><code>body</code></td><td>видимое содержимое</td><td><code>&lt;body&gt;</code></td></tr>
+<tr><td><code>h1</code></td><td>главный заголовок</td><td><code>&lt;h1&gt;Новости&lt;/h1&gt;</code></td></tr>
+<tr><td><code>p</code></td><td>абзац текста</td><td><code>&lt;p&gt;Текст&lt;/p&gt;</code></td></tr>
+<tr><td><code>a</code></td><td>ссылка</td><td><code>&lt;a href="page.html"&gt;Далее&lt;/a&gt;</code></td></tr>
+<tr><td><code>img</code></td><td>изображение</td><td><code>&lt;img src="logo.png" alt="Логотип"&gt;</code></td></tr>
+</tbody></table></div>
+</div>
+<div class="theory-block">
+<h2>📄 Структура HTML-документа</h2>
+<p>Документ всегда устроен одинаково. Первая строка — <code>&lt;!DOCTYPE html&gt;</code> — сообщает браузеру, что перед ним современный HTML. Затем идёт тег <code>html</code>, внутри которого две части: <b>head</b> (служебная информация, её не видно на странице) и <b>body</b> (всё содержимое, которое видит посетитель).</p>
+<div class="example">
+<div class="example-title">Пример 1: полная страница</div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Мой первый сайт&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Привет, школа!&lt;/h1&gt;
+    &lt;p&gt;Это моя первая страница.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>В <code>head</code> важны две строки: <code>meta charset="utf-8"</code> задаёт кодировку, иначе вместо русских букв появятся «кракозябры», а <code>title</code> показывает название в заголовке вкладки. Всё видимое содержимое находится в <code>body</code>.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>📝 Заголовки, абзацы и ссылки</h2>
+<p>Текст размещают в абзацах <code>p</code>, а заголовки делают тегами <code>h1</code>–<code>h6</code>. <code>h1</code> — самый крупный и главный, на странице он обычно один; <code>h2</code> и <code>h3</code> — заголовки разделов и подразделов. Внутри текста можно выделять слова: <code>&lt;strong&gt;</code> делает их жирными, <code>&lt;em&gt;</code> — курсивом.</p>
+<p><b>Ссылка</b> создаётся тегом <code>a</code> с атрибутом <code>href</code>, где указан адрес. Текст между тегами становится кликабельным, поэтому он должен объяснять, куда ведёт: «расписание уроков» лучше, чем «нажмите здесь».</p>
+<div class="example">
+<div class="example-title">Пример 2: заголовок, абзац и ссылки</div>
+<pre><code>&lt;h1&gt;Наш класс&lt;/h1&gt;
+&lt;p&gt;Мы учимся в &lt;strong&gt;9А&lt;/strong&gt; классе.&lt;/p&gt;
+&lt;p&gt;Подробнее — на &lt;a href=&quot;https://school12.ru&quot;&gt;сайте школы&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;raspisanie.html&quot;&gt;Расписание уроков&lt;/a&gt;&lt;/p&gt;</code></pre>
+<p>Первая ссылка ведёт на внешний сайт и содержит полный адрес с протоколом <code>https://</code>. Вторая — <b>внутренняя</b>: файл <code>raspisanie.html</code> лежит в той же папке, что и текущая страница, поэтому достаточно указать его имя.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>🖼️ Изображения и простое оформление</h2>
+<p>Картинку вставляет тег <code>img</code>, но он <b>одинарный</b> — закрывающего тега нет. Обязательны два атрибута: <code>src</code> (путь к файлу) и <code>alt</code> (текстовое описание, которое появится, если картинка не загрузится, а ещё его читают программы для незрячих).</p>
+<pre><code>&lt;img src=&quot;images/logo.png&quot; alt=&quot;Логотип школы&quot; width=&quot;120&quot;&gt;</code></pre>
+<p>Путь <code>images/logo.png</code> означает: папка <code>images</code> рядом с текущей страницей, в ней файл <code>logo.png</code>. Ширину в пикселях задаёт атрибут <code>width</code>; высота подстроится сама, если не указывать её отдельно.</p>
+<p>Внешний вид страницы описывает <b>CSS</b>. Простейшие стили записывают в <code>head</code> внутри тега <code>style</code>: правило состоит из <b>селектора</b> (что оформляем) и свойств в фигурных скобках.</p>
+<div class="example">
+<div class="example-title">Пример 3: стили в head</div>
+<pre><code>&lt;style&gt;
+    body { font-family: Arial, sans-serif; background: #f5f5f5; }
+    h1   { color: #1a5fb4; font-size: 28px; }
+    p    { color: #333333; line-height: 1.5; }
+&lt;/style&gt;</code></pre>
+<p>Селектор <code>h1</code> действует на <b>все</b> заголовки первого уровня страницы: они станут синими и крупнее. <code>body</code> задаёт шрифт и фон для всей страницы, а <code>color</code> меняет цвет текста. Значения цветов можно записывать словами (<code>red</code>) или кодом вида <code>#333333</code>.</p>
+</div>
+</div>
+<div class="theory-block">
+<h2>🚀 Публикация сайта</h2>
+<p>Пока файлы лежат на вашем компьютере, сайт видит только автор. Чтобы страницы стали доступны в интернете, их размещают на <b>хостинге</b> — сервере, который постоянно подключён к сети. Хостинг предоставляет провайдер или бесплатный сервис.</p>
+<ul>
+<li>главная страница должна называться <code>index.html</code>: сервер отдаёт её по умолчанию, когда адрес указан без имени файла;</li>
+<li>все страницы и картинки кладут в одну папку, сохраняя структуру вложенных каталогов;</li>
+<li>ссылки между страницами делают относительными — тогда сайт будет работать и на другом сервере;</li>
+<li>имена файлов пишут латиницей, без пробелов: <code>o-shkole.html</code>, а не <code>о школе.html</code>;</li>
+<li>перед публикацией проверяют каждую страницу, все ссылки и загрузку картинок, а потом открывают сайт в другом браузере.</li>
+</ul>
+</div>
+<div class="theory-block">
+<h2>⚠️ Типичные ошибки</h2>
+<div class="warning">
+<ul>
+<li>Забыт закрывающий тег <code>&lt;/p&gt;</code> или <code>&lt;/body&gt;</code> — разметка ломается, и часть текста пропадает.</li>
+<li>Не указана кодировка <code>utf-8</code> — русский текст превращается в «кракозябры».</li>
+<li>В атрибуте <code>href</code> нет кавычек или перепутаны прямой и обратный слэш в пути к файлу.</li>
+<li>Тег <code>img</code> закрывают как парный — <code>&lt;/img&gt;</code> не существует.</li>
+<li>Стили пишут вне тега <code>style</code> или забывают фигурные скобки — браузер их просто проигнорирует.</li>
+<li>Главную страницу называют <code>main.html</code>, а сервер по умолчанию ищет <code>index.html</code>.</li>
+</ul>
+</div>
+</div>
+<div class="theory-block">
+<h2>✅ Что нужно запомнить</h2>
+<ul>
+<li>HTML — язык разметки: страница состоит из текста и тегов, которые браузер превращает в оформленный документ.</li>
+<li>Тег бывает парным (<code>&lt;p&gt;…&lt;/p&gt;</code>) и одинарным (<code>&lt;img&gt;</code>), а атрибут уточняет тег и пишется как <code>имя="значение"</code>.</li>
+<li>Документ содержит <code>html</code>, а в нём <code>head</code> (кодировка, <code>title</code>) и <code>body</code> (видимое содержимое).</li>
+<li><code>h1</code> — главный заголовок, <code>p</code> — абзац, <code>a</code> со ссылкой в <code>href</code> — переход, <code>img</code> с <code>src</code> и <code>alt</code> — картинка.</li>
+<li>CSS-правило состоит из селектора и свойств в фигурных скобках; стили размещают в <code>style</code> внутри <code>head</code>.</li>
+<li>Для публикации файлы выкладывают на хостинг, а главную страницу называют <code>index.html</code>.</li>
+</ul>
+</div>
+<a href="practice.html" class="practice-btn">🎯 Перейти к практике</a>
+
+</div>
+</body>
+</html>

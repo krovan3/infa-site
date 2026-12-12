@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Структурное программирование — 11 класс · Информатика</title>
+<meta name="description" content="Подпрограммы, функции, рекурсия, модульность, нисходящее проектирование.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Segoe UI, Arial' font-weight='bold'%3E%D0%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="print-only print-head">
+  <div class="ph-title">Структурное программирование</div>
+  <div class="ph-sub">§ 2.5 · 11 класс · практика</div>
+  <div class="ph-fields">Фамилия, имя: ______________________________   Класс: ______   Дата: ____________</div>
+</div>
+<div class="container">
+<a href="../index.html" class="back">← К темам 11 класса</a>
+<a href="../../index.html" class="back">← На главную</a>
+<h1>Структурное программирование</h1>
+<p class="subtitle">§ 2.5 · 11 класс · практика</p>
+<div class="print-toolbar">
+  <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
+  <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+</div>
+<div class="theory-block">
+<h2>🎯 Задачи для тренировки</h2>
+<p>В задачах на подпрограммы сначала решите, что функция получает и что возвращает. Если ответ на эти два вопроса ясен, код пишется почти сам, а проверять функцию можно отдельно от всей программы.</p>
+<div class="task">
+<span class="task-num">Задача 1</span>
+<p>Напишите функцию, которая по длине и ширине прямоугольника возвращает его площадь, и проверьте её на числах 6 и 4.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def area(a, b):
+    return a * b
+
+s = area(6, 4)
+print(&quot;Площадь:&quot;, s)</code></pre>
+<p>Результат: <code>Площадь: 24</code>. Функция ничего не печатает: она только возвращает значение, поэтому её можно использовать в любом выражении. Вывод — дело основной программы.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 2</span>
+<p>Напишите функцию <code>is_even(n)</code>, которая возвращает <code>True</code>, если число чётное. С её помощью выведите все чётные числа списка <code>[7, 2, 9, 4, 6, 1]</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def is_even(n):
+    return n % 2 == 0
+
+a = [7, 2, 9, 4, 6, 1]
+for x in a:
+    if is_even(x):
+        print(x)</code></pre>
+<p>Вывод: <code>2</code>, <code>4</code>, <code>6</code> — каждое число на своей строке. Сравнение <code>n % 2 == 0</code> само даёт логическое значение, поэтому <code>return</code> возвращает результат без лишнего <code>if</code>. Читаемость выигрывает: в основной программе видно «если число чётное», а не «если остаток равен нулю».</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 3</span>
+<p>Напишите функцию, которая принимает список и возвращает сразу два значения: минимум и максимум.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def min_max(a):
+    return min(a), max(a)
+
+data = [7, 2, 9, 4]
+low, high = min_max(data)
+print(&quot;min =&quot;, low, &quot;max =&quot;, high)</code></pre>
+<p>Результат: <code>min = 2 max = 9</code>. Два значения, записанных через запятую после <code>return</code>, образуют <b>кортеж</b>, и его можно сразу распаковать в две переменные. Такой приём часто используют, когда функция должна сообщить несколько связанных результатов.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 4</span>
+<p>Напишите рекурсивную функцию, которая находит сумму чисел от 1 до <code>n</code>. Проверьте её для <code>n = 5</code>.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def total(n):
+    if n == 0:
+        return 0
+    return n + total(n - 1)
+
+print(total(5))</code></pre>
+<p>Результат: <code>15</code>. Базовый случай — <code>n == 0</code>, он возвращает 0 и останавливает цепочку. Шаг рекурсии уменьшает <code>n</code> на единицу, поэтому рано или поздно базовый случай наступит. Тот же ответ даёт цикл, но рекурсивная запись ближе к математическому определению суммы.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 5</span>
+<p>Найдите сумму цифр числа 2024 с помощью рекурсивной функции.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def digit_sum(n):
+    if n &lt; 10:
+        return n
+    return n % 10 + digit_sum(n // 10)
+
+print(digit_sum(2024))</code></pre>
+<p>Результат: <code>8</code>. Остаток <code>n % 10</code> отделяет последнюю цифру, а целочисленное деление <code>n // 10</code> отбрасывает её. Базовый случай — однозначное число: для него сумма цифр равна самому числу.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 6</span>
+<p>Напишите функцию для нахождения наибольшего общего делителя двух чисел, используя алгоритм Евклида. Проверьте её на числах 48 и 18.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def gcd(a, b):
+    if b == 0:
+        return a
+    return gcd(b, a % b)
+
+print(gcd(48, 18))</code></pre>
+<p>Результат: <code>6</code>. Алгоритм Евклида основан на равенстве: НОД(a, b) = НОД(b, остаток от деления a на b). Каждый вызов уменьшает числа, а когда второе число стало нулём, ответом служит первое. Проверка: 48 = 6 × 8, 18 = 6 × 3.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 7</span>
+<p>Разделите задачу на подпрограммы: по расстоянию, расходу топлива на 100 км и цене литра найдите стоимость поездки. Для расстояния 400 км, расхода 8 л и цены 55 рублей.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>def read_data():
+    distance = float(input(&quot;Расстояние, км: &quot;))
+    consumption = float(input(&quot;Расход, л на 100 км: &quot;))
+    price = float(input(&quot;Цена литра: &quot;))
+    return distance, consumption, price
+
+def fuel_needed(distance, consumption):
+    return distance / 100 * consumption
+
+def trip_cost(distance, consumption, price):
+    return fuel_needed(distance, consumption) * price
+
+d, c, p = read_data()
+print(&quot;Стоимость:&quot;, round(trip_cost(d, c, p), 2))</code></pre>
+<p>Результат: <code>Стоимость: 1760.0</code>. Понадобилось 400 / 100 × 8 = 32 литра, они стоят 32 × 55 = 1760 рублей. Каждая функция отвечает за один шаг: ввод, расчёт топлива, расчёт денег. Проверить <code>fuel_needed</code> можно без ввода данных — это и есть польза нисходящего проектирования.</p>
+</details>
+<div class="task">
+<span class="task-num">Задача 8</span>
+<p>Используя модуль <code>random</code>, получите десять случайных целых чисел от 1 до 20 и найдите их среднее. Сделайте так, чтобы при повторном запуске получались те же числа.</p>
+</div>
+<details class="answer">
+<summary>Показать ответ</summary>
+<pre><code>import random
+
+random.seed(7)
+numbers = []
+for i in range(10):
+    numbers.append(random.randint(1, 20))
+print(&quot;Числа:&quot;, numbers)
+print(&quot;Среднее:&quot;, round(sum(numbers) / len(numbers), 2))</code></pre>
+<p>Функция <code>random.seed</code> фиксирует начальное состояние генератора, поэтому последовательность становится воспроизводимой: при одном и том же зерне числа повторятся. Так удобно проверять программы с элементом случайности — результат опыта не «прыгает» от запуска к запуску.</p>
+</details>
+</div>
+<div class="theory-block">
+<h2>💡 Подсказка</h2>
+<div class="note">
+<p>Если функция возвращает <code>None</code> вместо ответа, ищите забытый <code>return</code>. Если рекурсия «падает» с <code>RecursionError</code>, проверьте, уменьшается ли аргумент и достигается ли базовый случай. И помните: подпрограмма должна решать одну задачу, иначе её невозможно проверить отдельно.</p>
+</div>
+</div>
+<a href="theory.html" class="practice-btn secondary">📖 Вернуться к теории</a>
+<nav class="pager"><a href="../08-arrays/theory.html"><span class="dir">Предыдущая тема</span>Структурированные типы данных. Массивы</a><a class="next" href="../10-models/theory.html"><span class="dir">Следующая тема</span>Модели и моделирование</a></nav>
+</div>
+<script>
+function openAnswers(state) {
+  var list = document.querySelectorAll('details.answer');
+  for (var i = 0; i < list.length; i++) list[i].open = state;
+}
+function printTasks(withAnswers) {
+  document.body.classList.toggle('print-with-answers', !!withAnswers);
+  openAnswers(!!withAnswers);
+  window.print();
+}
+if (/[?&]answers=1/.test(location.search)) {
+  document.body.classList.add('print-with-answers');
+  openAnswers(true);
+}
+</script>
+</body>
+</html>
