@@ -46,14 +46,13 @@
   var total = questions.length;
 
   box.innerHTML =
-    '<div class="bank-head">' +
-      '<div>' +
-        '<div class="bank-kicker">Тренировка</div>' +
-        '<h2>Банк заданий: ' + total + ' вопросов</h2>' +
-        '<p>Разберите все задания темы — каждое проверяется отдельно. В домашнем задании из этого банка случайно выбираются 8.</p>' +
+    '<header class="bank-head">' +
+      '<div class="bank-head-main">' +
+        '<h2>Банк заданий</h2>' +
+        '<p>' + total + ' вопросов по теме. Проверяйте по одному — в домашней работе из банка случайно выбираются 8.</p>' +
       '</div>' +
-      '<div class="bank-counter" id="bank-counter">решено 0 из ' + total + '</div>' +
-    '</div>' +
+      '<div class="bank-counter" id="bank-counter">0 / ' + total + '</div>' +
+    '</header>' +
     '<div class="bank-list" id="bank-list"></div>';
 
   var list = box.querySelector('#bank-list');
@@ -75,11 +74,10 @@
     }
 
     item.innerHTML =
-      '<div class="bank-qnum">Задание ' + (idx + 1) + '</div>' +
-      '<div class="bank-qtext">' + esc(q.q) + '</div>' +
-      body +
+      '<div class="bank-q"><span class="bank-n">' + (idx + 1) + '.</span> <span class="bank-qtext">' + esc(q.q) + '</span></div>' +
+      '<div class="bank-answers">' + body + '</div>' +
       '<div class="bank-row">' +
-        '<button type="button" class="btn btn-primary bank-check" data-check="' + idx + '">Проверить</button>' +
+        '<button type="button" class="bank-check" data-check="' + idx + '">Проверить</button>' +
         '<span class="bank-feedback" data-feedback="' + idx + '"></span>' +
       '</div>' +
       '<div class="bank-explain" data-explain="' + idx + '"></div>';
@@ -104,11 +102,11 @@
       var explain = item.querySelector('[data-explain="' + idx + '"]');
       if (!ok) explain.textContent = 'Верный ответ: ' + rightText(q) + (q.explain ? ' — ' + q.explain : '');
       else explain.textContent = q.explain || '';
-      btn.textContent = 'Проверено';
+      btn.textContent = '✓';
       btn.disabled = true;
       item.querySelectorAll('input').forEach(function (i) { i.disabled = true; });
 
-      if (ok) { solved += 1; counter.textContent = 'решено ' + solved + ' из ' + total; }
+      if (ok) { solved += 1; counter.textContent = solved + ' / ' + total; }
     }
 
     btn.addEventListener('click', check);
