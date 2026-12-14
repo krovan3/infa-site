@@ -179,6 +179,7 @@
         '<h2 id="hw-title">Домашнее задание</h2>' +
         '<p class="hw-topic">' + esc(cfg.topic) + '</p>' +
         '<p class="hw-rules">' + (cfg.time || 20) + ' минут, ' + TOTAL_QUESTIONS + ' вопросов, ответы проверяются автоматически. ' +
+        'Вопросы выбираются случайно из большого банка, поэтому у каждого ученика свой набор. ' +
         'Результат останется у вас: его можно распечатать или сохранить файлом.</p>' +
         '<label class="hw-label" for="hw-name">Фамилия и имя</label>' +
         '<input type="text" id="hw-name" class="hw-input" placeholder="Например: Иванов Пётр" autocomplete="off">' +

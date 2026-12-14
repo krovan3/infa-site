@@ -375,6 +375,8 @@ def lesson_page(title, num, grade_num, desc, body, rel, kind, pager="", quiz=Non
     page += '<p class="subtitle">§ %s · %s класс · %s</p>\n' % (num, grade_num, sub_label)
     page += toolbar
     page += body + "\n"
+    if kind == "practice" and quiz:
+        page += '<section class="hw-bank" id="hw-bank"></section>\n'
     page += cta + "\n"
     page += pager + "\n"
     page += "</div>\n"
@@ -383,6 +385,7 @@ def lesson_page(title, num, grade_num, desc, body, rel, kind, pager="", quiz=Non
         quiz_json = json.dumps(quiz, ensure_ascii=False).replace("</", "<\\/")
         page += '<script id="hw-quiz" type="application/json">%s</script>\n' % quiz_json
         page += '<script src="../../assets/homework.js"></script>\n'
+        page += '<script src="../../assets/bank.js"></script>\n'
     page += "</body>\n</html>\n"
     return page
 
@@ -688,7 +691,9 @@ def validate_quiz(quiz, where):
         else:
             problems.append("%s: неизвестный тип %r" % (prefix, kind))
 
-    need = 4 if gen else 8
+    # каждому ученику достаётся случайная восьмёрка из банка,
+    # поэтому в банке должно быть заметно больше вопросов, чем показывается
+    need = 20
     if len(manual) < need:
         problems.append("вопросов %d, нужно минимум %d" % (len(manual), need))
 
