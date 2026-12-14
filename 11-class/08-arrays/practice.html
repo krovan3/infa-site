@@ -22,6 +22,7 @@
 <div class="print-toolbar">
   <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
   <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+  <button type="button" class="btn btn-primary" data-hw-start>📝 Сдать как домашнее задание</button>
 </div>
 <div class="theory-block">
 <h2>🎯 Задачи для тренировки</h2>
@@ -198,5 +199,7 @@ if (/[?&]answers=1/.test(location.search)) {
   openAnswers(true);
 }
 </script>
+<script id="hw-quiz" type="application/json">{"topic": "§ 2.4. Структурированные типы данных. Массивы", "num": "2.4", "time": 15, "manual": [{"q": "Дан двумерный массив table = [[2, 3], [4, 5]]. Что вернёт выражение table[1][0]?", "type": "choice", "options": ["4", "2", "3", "5"], "answer": 0, "explain": "Первый индекс задаёт строку [4, 5], а второй — её первый элемент 4."}, {"q": "Дан список a = [4, 7, 2, 9]. Чему равна sum(a)?", "type": "number", "answer": 22, "explain": "Сумма элементов: 4 + 7 + 2 + 9 = 22."}, {"q": "Что выведет программа: a = [5, 3, 8, 1]; print(min(a) + max(a))?", "type": "number", "answer": 9, "explain": "Минимум равен 1, максимум 8, поэтому их сумма равна 9."}, {"q": "Что выведет программа: a = [7, 2, 9, 4]; a.sort(); print(a[0] + a[-1])?", "type": "number", "answer": 11, "explain": "После сортировки получается [2, 4, 7, 9], а 2 + 9 = 11."}, {"q": "Что выведет программа: a = [3, 1, 4, 1, 5]; print(a.index(4))?", "type": "number", "answer": 2, "explain": "Индексация начинается с нуля, поэтому число 4 стоит на позиции 2."}, {"q": "Какая функция возвращает количество элементов списка?", "type": "text", "answer": ["len"], "explain": "Функция len(a) возвращает длину списка a."}, {"q": "Чем отличается sorted(a) от a.sort()?", "type": "choice", "options": ["sorted(a) возвращает новый список, а a.sort() сортирует исходный на месте", "sorted(a) сортирует на месте, а a.sort() создаёт копию", "Оба варианта возвращают None", "Оба варианта работают одинаково"], "answer": 0, "explain": "Метод sort() меняет список на месте и возвращает None, а sorted() оставляет исходный без изменений."}, {"q": "Что произойдёт при выполнении b = a, если a — список?", "type": "choice", "options": ["b и a станут именами одного списка, изменения будут видны в обоих", "b получит независимую копию элементов", "Возникнет ошибка типа", "b станет пустым списком"], "answer": 0, "explain": "Присваивание копирует ссылку на список, а независимую копию создаёт a.copy()."}]}</script>
+<script src="../../assets/homework.js"></script>
 </body>
 </html>
