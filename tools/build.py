@@ -405,6 +405,75 @@ def pager_html(prev_t, next_t):
 #  Страницы
 # --------------------------------------------------------------------------- #
 
+SITE_URL = "https://krovan3.github.io/infa-site"
+
+
+def build_search(data):
+    """Индекс поиска по темам и страница поиска."""
+    items = []
+    for grade_dir in ("7-class", "8-class", "9-class", "10-class", "11-class"):
+        grade = data[grade_dir]["classNum"]
+        for chapter in data[grade_dir].get("chapters", []):
+            for t in chapter["topics"]:
+                heads = []
+                src = CONTENT / grade_dir / t["slug"] / "theory.md"
+                if src.exists():
+                    for line in src.read_text(encoding="utf-8").splitlines():
+                        if line.startswith("## "):
+                            heads.append(re.sub(r"^##\s+", "", line).strip())
+                items.append({
+                    "g": grade,
+                    "s": t["slug"],
+                    "n": t["num"],
+                    "t": t["title"],
+                    "d": t["desc"],
+                    "h": heads,
+                })
+    (ROOT / "search.json").write_text(
+        json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+
+    page = head("Поиск по темам — Информатика", "", "Поиск по темам и конспектам сайта.")
+    page += (
+        "<body>\n"
+        '<div class="container">\n'
+        '<a href="index.html" class="back">← На главную</a>\n'
+        '<a href="index.html" class="back">← К классам</a>\n'
+        "<h1>🔎 Поиск по сайту</h1>\n"
+        '<p class="subtitle">Слово, тема или § — найдём конспект и практику</p>\n'
+        '<label class="visually-hidden" for="q">Поисковый запрос</label>\n'
+        '<input type="search" id="q" class="hw-input" placeholder="Например: цикл, кодирование, IP-адрес" autocomplete="off">\n'
+        '<p class="muted" id="hint">Начните вводить запрос.</p>\n'
+        '<div id="results" class="search-results"></div>\n'
+        "</div>\n"
+        '<script src="assets/search.js"></script>\n'
+        "</body>\n</html>\n"
+    )
+    (ROOT / "search.html").write_text(page, encoding="utf-8")
+
+
+def build_sitemap():
+    urls = []
+    for path in sorted(ROOT.rglob("*.html")):
+        rel = path.relative_to(ROOT)
+        if any(part.startswith(".") for part in rel.parts):
+            continue
+        if rel.parts and rel.parts[0] == "content":
+            continue
+        if rel.as_posix() == "404.html":
+            continue
+        href = SITE_URL + "/" + ("" if rel.as_posix() == "index.html" else rel.as_posix())
+        urls.append("  <url><loc>%s</loc></url>" % href)
+
+    body = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(urls)
+        + "\n</urlset>\n"
+    )
+    (ROOT / "sitemap.xml").write_text(body, encoding="utf-8")
+
+
 def build_home(data):
     site = data["site"]
     cards = []
@@ -433,6 +502,7 @@ def build_home(data):
         "<header>\n"
         "  <h1>%s</h1>\n"
         '  <p class="subtitle">%s</p>\n'
+        '  <p class="home-search"><a href="search.html">🔎 Поиск по темам</a></p>\n'
         "</header>\n"
         '<main class="classes">\n'
         "%s\n"
@@ -495,6 +565,7 @@ def build_grade(grade_dir, g):
         '<a href="../index.html" class="back">← На главную</a>\n'
         "<h1>%s</h1>\n"
         '<p class="subtitle">%s</p>\n'
+        '<p class="frp-link"><a href="../search.html">🔎 Поиск по темам</a></p>\n'
         "%s\n"
         "</div>\n"
         "</body>\n</html>\n" % (g["title"], html.escape(g.get("subtitle", "")), body_inner)
@@ -717,6 +788,9 @@ def check_links():
             target = m.group(1)
             if target.startswith(("http://", "https://", "mailto:", "data:", "#", "tel:")):
                 continue
+            # абсолютные пути от корня сайта (страница 404) проверять локально нельзя
+            if target.startswith("/"):
+                continue
             clean = target.split("#")[0].split("?")[0]
             if not clean:
                 continue
@@ -732,6 +806,9 @@ def main():
     build_home(data)
     print("  index.html")
 
+    build_search(data)
+    print("  search.html")
+
     build_frp(data)
     print("  frp.html")
 
@@ -745,6 +822,8 @@ def main():
         missing.extend(build_lessons(grade_dir, data[grade_dir]))
 
     total = len(list(ROOT.rglob("*.html")))
+    build_sitemap()
+    print("  sitemap.xml")
     print("\nГотово: %d HTML-страниц" % total)
 
     if missing:

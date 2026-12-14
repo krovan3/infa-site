@@ -22,6 +22,7 @@
 <div class="print-toolbar">
   <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
   <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+  <button type="button" class="btn btn-primary" data-hw-start>📝 Сдать как домашнее задание</button>
 </div>
 <div class="theory-block">
 <h2>🎯 Задачи для тренировки</h2>
@@ -157,5 +158,7 @@ if (/[?&]answers=1/.test(location.search)) {
   openAnswers(true);
 }
 </script>
+<script id="hw-quiz" type="application/json">{"topic": "§ 3.7. Строки", "num": "3.7", "time": 15, "manual": [{"q": "Чему равно значение len(\"Python\")?", "type": "number", "answer": 6, "explain": "len считает все символы строки: в слове Python их шесть."}, {"q": "Что выведет print(\"Python\"[1])?", "type": "choice", "options": ["P", "y", "t", "o"], "answer": 1, "explain": "Индексы начинаются с нуля, поэтому под номером 1 стоит второй символ y."}, {"q": "Что выведет print(\"Python\"[2:4])?", "type": "choice", "options": ["Pyt", "th", "tho", "ho"], "answer": 1, "explain": "Срез берёт символы с номерами 2 и 3, а символ с номером 4 в него не входит."}, {"q": "Что выведет print(\"Python\"[-3:])?", "type": "choice", "options": ["hon", "tho", "Pyt", "on"], "answer": 0, "explain": "Отрицательный индекс считает с конца, поэтому срез берёт последние три символа."}, {"q": "Что выведет print(\"Python\"[::-1])?", "type": "choice", "options": ["nohtyP", "Python", "Pto", "nohty"], "answer": 0, "explain": "Шаг -1 перебирает символы с конца, поэтому строка переворачивается."}, {"q": "Что выведет print(\"Python\".upper())?", "type": "choice", "options": ["PYTHON", "Python", "python", "PyThOn"], "answer": 0, "explain": "Метод upper возвращает копию строки в верхнем регистре."}, {"q": "Чему равно значение len(\"a b c\".split())?", "type": "number", "answer": 3, "explain": "split без аргумента делит строку по пробелам и даёт три слова."}, {"q": "Что вернёт выражение \"мама\".replace(\"ма\", \"па\")?", "type": "text", "answer": ["папа"], "explain": "replace заменяет все вхождения подстроки и возвращает новую строку."}]}</script>
+<script src="../../assets/homework.js"></script>
 </body>
 </html>

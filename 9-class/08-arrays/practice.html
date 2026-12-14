@@ -22,6 +22,7 @@
 <div class="print-toolbar">
   <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
   <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+  <button type="button" class="btn btn-primary" data-hw-start>📝 Сдать как домашнее задание</button>
 </div>
 <div class="theory-block">
 <h2>🎯 Задачи для тренировки</h2>
@@ -173,5 +174,7 @@ if (/[?&]answers=1/.test(location.search)) {
   openAnswers(true);
 }
 </script>
+<script id="hw-quiz" type="application/json">{"topic": "§ 2.2. Одномерные массивы целых чисел", "num": "2.2", "time": 15, "manual": [{"q": "Чему равна сумма элементов: a = [5, 8, 3, 12, 7]?", "type": "number", "answer": 35, "explain": "5 + 8 + 3 + 12 + 7 = 35."}, {"q": "Чему равен минимум: a = [5, 8, 3, 12, 7]?", "type": "number", "answer": 3, "explain": "Наименьший элемент массива — 3."}, {"q": "Сколько элементов в массиве: a = [5, 8, 3, 12, 7]?", "type": "number", "answer": 5, "explain": "Функция len(a) возвращает 5."}, {"q": "Чему равна сумма чётных элементов: a = [4, 7, 2, 9, 6]?", "type": "number", "answer": 12, "explain": "Чётные элементы — 4, 2 и 6, их сумма 12."}, {"q": "Сколько элементов больше 5: a = [5, 8, 3, 12, 7]?", "type": "number", "answer": 3, "explain": "Условию больше 5 удовлетворяют 8, 12 и 7."}, {"q": "Чему равен индекс элемента 12: a = [5, 8, 3, 12, 7]?", "type": "number", "answer": 3, "explain": "Нумерация начинается с нуля, поэтому у числа 12 индекс 3."}, {"q": "Чему равно среднее значение: a = [5, 8, 3, 12, 7]?", "type": "number", "answer": 7, "explain": "Сумма 35 делится на 5 элементов, получается 7."}, {"q": "С какого индекса начинается нумерация элементов массива в Python?", "type": "choice", "options": ["С нуля", "С единицы", "С минус единицы", "С любого"], "answer": 0, "explain": "Первый элемент массива имеет индекс 0."}]}</script>
+<script src="../../assets/homework.js"></script>
 </body>
 </html>

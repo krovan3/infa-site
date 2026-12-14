@@ -22,6 +22,7 @@
 <div class="print-toolbar">
   <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
   <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+  <button type="button" class="btn btn-primary" data-hw-start>📝 Сдать как домашнее задание</button>
 </div>
 <div class="theory-block">
 <h2>🎯 Задачи для тренировки</h2>
@@ -184,5 +185,7 @@ if (/[?&]answers=1/.test(location.search)) {
   openAnswers(true);
 }
 </script>
+<script id="hw-quiz" type="application/json">{"topic": "§ 2.4. Запись вспомогательных алгоритмов на языке Python", "num": "2.4", "time": 15, "manual": [{"q": "Каким словом начинается определение функции в Python?", "type": "text", "answer": ["def"], "explain": "Функцию определяют командой def."}, {"q": "Как называют переменную, указанную в определении функции для получения значения?", "type": "text", "answer": ["параметр", "параметром"], "explain": "В определении это параметр, а при вызове передаётся аргумент."}, {"q": "Что вернёт функция, в которой нет команды return?", "type": "choice", "options": ["None", "0", "Пустую строку", "Ошибку"], "answer": 0, "explain": "Без return функция возвращает значение None."}, {"q": "Что делает команда return?", "type": "choice", "options": ["Возвращает результат и сразу завершает функцию", "Печатает результат на экран", "Начинает новый цикл", "Объявляет глобальную переменную"], "answer": 0, "explain": "После return выполнение функции немедленно заканчивается."}, {"q": "Что выведет программа: def double(n): return n * 2; print(double(7))?", "type": "number", "answer": 14, "explain": "Функция удваивает число, поэтому 7 умножается на 2."}, {"q": "Чему равно значение f(3), если def f(x): return x * x + 1?", "type": "number", "answer": 10, "explain": "3 умножить на 3 будет 9, плюс 1 равно 10."}, {"q": "Видны ли локальные переменные функции снаружи?", "type": "choice", "options": ["Нет, они существуют только внутри функции", "Да, всегда", "Да, если вызвать print", "Только внутри цикла"], "answer": 0, "explain": "Локальные переменные доступны только в теле своей функции."}, {"q": "Чем процедура отличается от функции?", "type": "choice", "options": ["Процедура выполняет действие и не возвращает значение", "Процедура всегда возвращает число", "Процедура не может иметь параметров", "Процедура записывается без имени"], "answer": 0, "explain": "Процедура оформляется без return и результата не отдаёт."}]}</script>
+<script src="../../assets/homework.js"></script>
 </body>
 </html>

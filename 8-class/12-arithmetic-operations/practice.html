@@ -22,6 +22,7 @@
 <div class="print-toolbar">
   <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
   <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+  <button type="button" class="btn btn-primary" data-hw-start>📝 Сдать как домашнее задание</button>
 </div>
 <div class="theory-block">
 <h2>🎯 Задачи для тренировки</h2>
@@ -162,5 +163,7 @@ if (/[?&]answers=1/.test(location.search)) {
   openAnswers(true);
 }
 </script>
+<script id="hw-quiz" type="application/json">{"topic": "§ 3.4. Арифметические операции", "num": "3.4", "time": 15, "manual": [{"q": "Что выведет программа: print(7 // 2)?", "type": "number", "answer": 3, "explain": "// отбрасывает дробную часть: в семёрке помещается три целых двойки."}, {"q": "Что выведет программа: print(10 / 5)?", "type": "choice", "options": ["2", "2.0", "0", "5"], "answer": 1, "explain": "Оператор / всегда даёт вещественное число, поэтому получается 2.0."}, {"q": "Что выведет программа: print(2 ** 10)?", "type": "number", "answer": 1024, "explain": "Две звёздочки — возведение в степень: два в десятой степени равно 1024."}, {"q": "Что выведет программа: print(2 * 3 ** 2)?", "type": "number", "answer": 18, "explain": "Сначала выполняется степень 3 ** 2 = 9, потом умножение на 2."}, {"q": "Что выведет программа: print(2 ** 3 ** 2)?", "type": "number", "answer": 512, "explain": "Степени считаются справа налево: сначала 3 ** 2 = 9, затем 2 ** 9 = 512."}, {"q": "Что выведет программа: s = 5000; print((s % 3600) // 60)?", "type": "number", "answer": 23, "explain": "Остаток от деления на 3600 равен 1400, а 1400 // 60 даёт 23 минуты."}, {"q": "Что вернёт выражение 7 % 2?", "type": "choice", "options": ["3", "1", "2", "0"], "answer": 1, "explain": "Знак % возвращает остаток от деления: 7 разделить на 2 — остаток 1."}, {"q": "Какое условие проверяет, что число n чётное?", "type": "choice", "options": ["n // 2 == 0", "n % 2 == 0", "n % 2 == 1", "n / 2 == 0"], "answer": 1, "explain": "Число чётное, если остаток от деления на 2 равен нулю."}]}</script>
+<script src="../../assets/homework.js"></script>
 </body>
 </html>

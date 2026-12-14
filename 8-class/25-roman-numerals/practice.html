@@ -22,6 +22,7 @@
 <div class="print-toolbar">
   <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
   <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+  <button type="button" class="btn btn-primary" data-hw-start>📝 Сдать как домашнее задание</button>
 </div>
 <div class="theory-block">
 <h2>🎯 Задачи для тренировки</h2>
@@ -143,5 +144,7 @@ if (/[?&]answers=1/.test(location.search)) {
   openAnswers(true);
 }
 </script>
+<script id="hw-quiz" type="application/json">{"topic": "§ 7.1. Римская система счисления", "num": "7.1", "time": 15, "manual": [{"q": "Какая система счисления называется непозиционной?", "type": "choice", "options": ["В ней значение цифры не зависит от её места в записи", "В ней значение цифры зависит от разряда", "В ней используются только две цифры", "В ней нет знака нуля"], "answer": 0, "explain": "В непозиционной системе знак означает одно и то же число, где бы он ни стоял."}, {"q": "Какое число записано римскими цифрами XXVIII?", "type": "number", "answer": 28, "explain": "Знаки идут по убыванию, поэтому их складывают: 10 + 10 + 5 + 1 + 1 + 1 = 28."}, {"q": "Какое число записано римскими цифрами MCMXCIV?", "type": "number", "answer": 1994, "explain": "Разбиваем на M + CM + XC + IV: 1000 + 900 + 90 + 4 = 1994."}, {"q": "Запишите число 40 римскими цифрами.", "type": "text", "answer": ["XL"], "explain": "Меньший знак X перед большим L вычитается: 50 − 10 = 40."}, {"q": "Какая запись числа 4 верна?", "type": "choice", "options": ["IIII", "IV", "VX", "IX"], "answer": 1, "explain": "Четвёрку записывают как IV: единица перед пятёркой вычитается."}, {"q": "Какое наибольшее число записывают в школьной римской записи без дополнительных чёрточек?", "type": "number", "answer": 3999, "explain": "Верхняя граница школьной записи — 3999, то есть MMMCMXCIX."}, {"q": "Какой римский знак означает 1000?", "type": "text", "answer": ["M"], "explain": "M — самый старший из семи римских знаков, он означает 1000."}, {"q": "Чему равна сумма XXVIII + XIV? Выберите верную запись результата.", "type": "choice", "options": ["XLII", "XXXXII", "LII", "XLIV"], "answer": 0, "explain": "28 + 14 = 42, а 42 записывают как XLII: 40 — это XL, 2 — это II."}]}</script>
+<script src="../../assets/homework.js"></script>
 </body>
 </html>

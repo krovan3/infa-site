@@ -22,6 +22,7 @@
 <div class="print-toolbar">
   <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
   <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+  <button type="button" class="btn btn-primary" data-hw-start>📝 Сдать как домашнее задание</button>
 </div>
 <div class="theory-block">
 <h2>🎯 Задачи для тренировки</h2>
@@ -167,5 +168,7 @@ if (/[?&]answers=1/.test(location.search)) {
   openAnswers(true);
 }
 </script>
+<script id="hw-quiz" type="application/json">{"topic": "§ 3.6. Циклы в Python", "num": "3.6", "time": 15, "manual": [{"q": "Какое последнее значение примет i в цикле for i in range(1, 6): print(i)?", "type": "number", "answer": 5, "explain": "Правое число в range не входит, поэтому i меняется от 1 до 5."}, {"q": "Какие числа получит i в цикле for i in range(2, 11, 2)?", "type": "choice", "options": ["2, 4, 6, 8, 10", "2, 4, 6, 8", "2, 3, 4, …, 10", "0, 2, 4, 6, 8, 10"], "answer": 0, "explain": "Шаг 2 и правое число 11 не включается, поэтому последнее значение равно 10."}, {"q": "Что выведет программа: total = 0; i = 1; while i <= 100: total += i; i += 1; print(total)?", "type": "number", "answer": 5050, "explain": "Накопитель собирает сумму 1 + 2 + … + 100, она равна 5050."}, {"q": "Что выведет программа: count = 0; for i in range(1, 11): if i % 2 == 0: count += 1; print(count)?", "type": "number", "answer": 5, "explain": "Чётные числа 2, 4, 6, 8 и 10, поэтому счётчик станет равен 5."}, {"q": "Что выведет программа: for i in range(1, 11): if i == 5: continue; if i == 8: break; print(i)?", "type": "choice", "options": ["1, 2, 3, 4, 6, 7", "1, 2, 3, 4, 5, 6, 7", "1, 2, 3, 4, 6, 7, 8", "1, 2, 3, 4"], "answer": 0, "explain": "continue пропускает пятёрку, а break завершает цикл на восьмёрке."}, {"q": "Какие числа получит i в цикле for i in range(10, 0, -3)?", "type": "choice", "options": ["10, 7, 4, 1", "10, 7, 4, 1, 0", "1, 4, 7, 10", "10, 8, 6, 4, 2"], "answer": 0, "explain": "Отрицательный шаг ведёт счёт назад, а ноль не входит в последовательность."}, {"q": "Что выведет программа: total = 0; i = 1; while i <= 4: total += i; i += 1; print(total)?", "type": "number", "answer": 10, "explain": "Накопитель соберёт сумму 1 + 2 + 3 + 4 = 10, а затем цикл завершится."}, {"q": "Что произойдёт, если в цикле while не менять переменную условия?", "type": "choice", "options": ["Цикл будет выполняться бесконечно", "Цикл выполнится ровно один раз", "Появится IndentationError", "Программа завершится с ZeroDivisionError"], "answer": 0, "explain": "Условие никогда не станет ложным, поэтому цикл зациклится."}]}</script>
+<script src="../../assets/homework.js"></script>
 </body>
 </html>

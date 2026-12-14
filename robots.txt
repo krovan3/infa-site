@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://krovan3.github.io/infa-site/sitemap.xml

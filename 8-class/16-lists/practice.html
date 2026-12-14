@@ -22,6 +22,7 @@
 <div class="print-toolbar">
   <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
   <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+  <button type="button" class="btn btn-primary" data-hw-start>📝 Сдать как домашнее задание</button>
 </div>
 <div class="theory-block">
 <h2>🎯 Задачи для тренировки</h2>
@@ -162,5 +163,7 @@ if (/[?&]answers=1/.test(location.search)) {
   openAnswers(true);
 }
 </script>
+<script id="hw-quiz" type="application/json">{"topic": "§ 3.8. Списки", "num": "3.8", "time": 15, "manual": [{"q": "Чему равно значение len([5, 4, 4, 3, 5])?", "type": "number", "answer": 5, "explain": "len возвращает количество элементов списка, их пять."}, {"q": "Чему равно значение sum([5, 4, 4, 3, 5])?", "type": "number", "answer": 21, "explain": "Сумма элементов равна 5 + 4 + 4 + 3 + 5 = 21."}, {"q": "Что вернёт выражение [5, 4, 4, 3, 5][1:3]?", "type": "choice", "options": ["[4, 4]", "[5, 4]", "[4, 4, 3]", "[3, 5]"], "answer": 0, "explain": "Срез берёт элементы с номерами 1 и 2, а элемент с номером 3 не входит."}, {"q": "Что выведет print([5, 4, 4, 3, 5][-2])?", "type": "choice", "options": ["5", "3", "4", "0"], "answer": 1, "explain": "Индекс -2 означает второй элемент с конца, то есть 3."}, {"q": "Что выведет print([5, 4, 4, 3, 5][::-1])?", "type": "choice", "options": ["[5, 3, 4, 4, 5]", "[5, 4, 4, 3, 5]", "[3, 4, 4, 5, 5]", "[5, 5, 4, 4, 3]"], "answer": 0, "explain": "Шаг -1 перебирает элементы с конца, поэтому список переворачивается."}, {"q": "Что выведет фрагмент: marks = [3, 1, 2]; marks.sort(); print(marks)?", "type": "choice", "options": ["[1, 2, 3]", "[3, 2, 1]", "None", "[3, 1, 2]"], "answer": 0, "explain": "sort сортирует список на месте по возрастанию, поэтому печатается [1, 2, 3]."}, {"q": "Что выведет фрагмент: nums = [1, 2]; nums.append(3); print(len(nums))?", "type": "number", "answer": 3, "explain": "append добавил третий элемент, и длина списка стала равна 3."}, {"q": "Чем отличается sorted(a) от a.sort()?", "type": "choice", "options": ["sorted возвращает новый список, а sort сортирует исходный на месте", "sort возвращает новый список, а sorted сортирует на месте", "Оба всегда возвращают новый список", "Оба всегда возвращают None"], "answer": 0, "explain": "sorted создаёт отсортированную копию, а sort меняет сам список и возвращает None."}]}</script>
+<script src="../../assets/homework.js"></script>
 </body>
 </html>

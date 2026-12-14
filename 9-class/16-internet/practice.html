@@ -22,6 +22,7 @@
 <div class="print-toolbar">
   <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
   <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+  <button type="button" class="btn btn-primary" data-hw-start>📝 Сдать как домашнее задание</button>
 </div>
 <div class="theory-block">
 <h2>🎯 Задачи для тренировки</h2>
@@ -123,5 +124,7 @@ if (/[?&]answers=1/.test(location.search)) {
   openAnswers(true);
 }
 </script>
+<script id="hw-quiz" type="application/json">{"topic": "§ 4.2. Всемирная компьютерная сеть Интернет", "num": "4.2", "time": 15, "manual": [{"q": "Из скольких чисел, разделённых точками, состоит адрес IPv4?", "type": "number", "answer": 4, "explain": "Адрес IPv4 — четыре числа от 0 до 255 через точку."}, {"q": "Какое число не может быть частью адреса IPv4?", "type": "choice", "options": ["256", "255", "0", "192"], "answer": 0, "explain": "Каждая часть адреса принимает значения от 0 до 255."}, {"q": "Как называется служба, которая переводит доменное имя в IP-адрес?", "type": "text", "answer": ["DNS", "DNS-сервер"], "explain": "DNS — «телефонная книга» интернета: по имени она находит числовой адрес."}, {"q": "Какой домен в адресе school12.ru является доменом первого уровня?", "type": "choice", "options": ["school12", "ru", "www", "https"], "answer": 1, "explain": "Домен первого уровня стоит в конце имени и обозначает зону страны или тип сайта."}, {"q": "Какой протокол нумерует пакеты, проверяет целостность и собирает файл заново?", "type": "choice", "options": ["TCP", "IP", "HTTP", "DNS"], "answer": 0, "explain": "IP доставляет пакеты по адресу, а TCP отвечает за надёжную сборку."}, {"q": "Чем HTTPS отличается от HTTP?", "type": "choice", "options": ["Данные передаются в зашифрованном виде", "Страницы открываются без доменного имени", "Для него не нужен IP-адрес", "Он служит только для отправки почты"], "answer": 0, "explain": "HTTPS — тот же HTTP, но с шифрованием, поэтому пароль не виден в канале."}, {"q": "Как называют организацию, которая предоставляет канал связи для подключения к интернету?", "type": "text", "answer": ["провайдер", "интернет-провайдер"], "explain": "Подключение к интернету обеспечивает провайдер — поставщик услуг связи."}, {"q": "Сколько бит в адресе IPv6?", "type": "number", "answer": 128, "explain": "Адрес IPv6 занимает 128 бит, поэтому адресов хватает надолго."}]}</script>
+<script src="../../assets/homework.js"></script>
 </body>
 </html>

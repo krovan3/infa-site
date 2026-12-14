@@ -22,6 +22,7 @@
 <div class="print-toolbar">
   <button type="button" class="btn btn-ghost" onclick="printTasks(false)">🖨 Задания для печати</button>
   <button type="button" class="btn btn-ghost" onclick="printTasks(true)">🗝 Печать с ответами</button>
+  <button type="button" class="btn btn-primary" data-hw-start>📝 Сдать как домашнее задание</button>
 </div>
 <div class="theory-block">
 <h2>🎯 Задачи для тренировки</h2>
@@ -160,5 +161,7 @@ if (/[?&]answers=1/.test(location.search)) {
   openAnswers(true);
 }
 </script>
+<script id="hw-quiz" type="application/json">{"topic": "§ 3.3. Переменные и типы данных", "num": "3.3", "time": 15, "manual": [{"q": "Что покажет функция type(7.0)?", "type": "choice", "options": ["float", "int", "str", "bool"], "answer": 0, "explain": "Запись с точкой — это вещественное число, то есть float."}, {"q": "Что выведет программа: a = '5'; b = '3'; print(int(a) + int(b))?", "type": "number", "answer": 8, "explain": "int() превращает строки в числа, поэтому 5 + 3 даёт 8."}, {"q": "Что выведет программа: a = '5'; b = '3'; print(a + b)?", "type": "text", "answer": ["53"], "explain": "Строки склеиваются, а не складываются, поэтому получается 53."}, {"q": "Что произойдёт при вызове int('3.5')?", "type": "choice", "options": ["Получится 3", "Появится ошибка ValueError", "Получится 3.5", "Получится 4"], "answer": 1, "explain": "Строку с точкой можно преобразовать только в float, поэтому int('3.5') вызывает ValueError."}, {"q": "Что выведет программа: x = 5; x = x + 1; print(x)?", "type": "number", "answer": 6, "explain": "Справа вычисляется старое значение, и результат записывается в ту же переменную."}, {"q": "Какое имя переменной записано верно?", "type": "choice", "options": ["x2", "2x", "pri-ce", "su mma"], "answer": 0, "explain": "Имя не начинается с цифры и не содержит пробелов и знаков «-»."}, {"q": "Что выведет программа: price = 12.5; count = 4; print(price * count)?", "type": "choice", "options": ["50.0", "48.0", "16.5", "Ошибку"], "answer": 0, "explain": "12.5 умножить на 4 равно 50.0, тип результата — float."}, {"q": "Зачем при вводе числа пишут int(input())?", "type": "choice", "options": ["input() возвращает строку, а int() превращает её в число", "int() округляет введённое значение", "input() читает только цифры", "int() добавляет к числу кавычки"], "answer": 0, "explain": "Без int() строка не сложится как число, а склеится с ним."}]}</script>
+<script src="../../assets/homework.js"></script>
 </body>
 </html>
