@@ -1436,3 +1436,43 @@ body.hw-open { overflow: hidden; }
   body.hw-result .hw-p-error.bad { border-color: #000 !important; }
   body.hw-result .hw-p-note { color: #000 !important; }
 }
+
+/* ------------------------------------------- печать случайных заданий из банка */
+
+.ws-overlay { display: none; }
+
+@media print {
+  body.ws-print > *:not(.ws-overlay) { display: none !important; }
+
+  body.ws-print .ws-overlay {
+    display: block !important;
+    position: static !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body.ws-print .ws-panel { color: #000 !important; }
+
+  .ws-title { font-size: 15pt; font-weight: 700; margin: 0 0 2pt; }
+  .ws-sub { font-size: 10pt; color: #333 !important; margin-bottom: 8pt; }
+  .ws-fields {
+    font-size: 10.5pt;
+    border-bottom: 1pt solid #000;
+    padding-bottom: 6pt;
+    margin-bottom: 12pt;
+  }
+  .ws-list { margin: 0; padding-left: 16pt; }
+  .ws-list li { margin-bottom: 10pt; break-inside: avoid; }
+  .ws-q { font-size: 11.5pt; line-height: 1.5; }
+  .ws-opts { margin-top: 4pt; font-size: 10.5pt; display: flex; flex-wrap: wrap; gap: 2pt 14pt; }
+  .ws-line { margin-top: 8pt; font-size: 10.5pt; }
+  .ws-answers {
+    margin-top: 14pt;
+    padding-top: 8pt;
+    border-top: 1pt dashed #000;
+    font-size: 10.5pt;
+    break-inside: avoid;
+  }
+  .ws-answers ol { margin: 4pt 0 0; padding-left: 16pt; }
+}

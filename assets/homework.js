@@ -459,5 +459,61 @@
     btn.addEventListener('click', function (e) { e.preventDefault(); open(); });
   });
 
+  /* ------------------------------------------------- печать заданий из банка */
+
+  function buildWorksheet(withAnswers) {
+    var pool = shuffle((cfg.manual || []).slice()).slice(0, TOTAL_QUESTIONS);
+    if (!pool.length) return '';
+
+    var html = '<div class="ws-panel">' +
+      '<div class="ws-title">' + esc(cfg.topic) + '</div>' +
+      '<div class="ws-sub">' + (cfg.time || 15) + ' минут · ' + pool.length + ' вопросов</div>' +
+      '<div class="ws-fields">Фамилия, имя: ______________________________ &nbsp; Класс: ______ &nbsp; Дата: ____________</div>' +
+      '<ol class="ws-list">';
+
+    pool.forEach(function (q) {
+      html += '<li><div class="ws-q">' + esc(q.q) + '</div>';
+      if (q.type === 'choice') {
+        html += '<div class="ws-opts">' + q.options.map(function (opt, i) {
+          return '<span>' + 'абвгде'.charAt(i) + ') ' + esc(opt) + '</span>';
+        }).join('') + '</div>';
+      }
+      html += '<div class="ws-line">Ответ: ______________________________________________</div></li>';
+    });
+
+    html += '</ol>';
+
+    if (withAnswers) {
+      html += '<div class="ws-answers"><b>Ответы:</b><ol>';
+      pool.forEach(function (q) {
+        var a = q.type === 'choice' ? q.options[q.answer] : (Array.isArray(q.answer) ? q.answer[0] : q.answer);
+        html += '<li>' + esc(String(a)) + '</li>';
+      });
+      html += '</ol></div>';
+    }
+
+    html += '</div>';
+    return html;
+  }
+
+  function printFromBank(withAnswers) {
+    var sheet = document.getElementById('ws-overlay');
+    if (!sheet) {
+      sheet = document.createElement('div');
+      sheet.id = 'ws-overlay';
+      sheet.className = 'ws-overlay';
+      document.body.appendChild(sheet);
+    }
+    sheet.innerHTML = buildWorksheet(!!withAnswers);
+    document.body.classList.add('ws-print');
+    window.print();
+  }
+
+  window.addEventListener('afterprint', function () {
+    document.body.classList.remove('ws-print');
+  });
+
+  window.printFromBank = printFromBank;
+
   if (/[?&]hw=1/.test(location.search)) open();
 })();

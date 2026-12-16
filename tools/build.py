@@ -353,6 +353,10 @@ def lesson_page(title, num, grade_num, desc, body, rel, kind, pager="", quiz=Non
         "  for (var i = 0; i < list.length; i++) list[i].open = state;\n"
         "}\n"
         "function printTasks(withAnswers) {\n"
+        "  if (typeof window.printFromBank === 'function') {\n"
+        "    window.printFromBank(!!withAnswers);\n"
+        "    return;\n"
+        "  }\n"
         "  document.body.classList.toggle('print-with-answers', !!withAnswers);\n"
         "  openAnswers(!!withAnswers);\n"
         "  window.print();\n"
@@ -702,6 +706,39 @@ def validate_quiz(quiz, where):
     return problems
 
 
+def bank_page(title, num, grade_num, desc, quiz):
+    """Отдельная страница «Банк заданий» для тем с ручной страницей практики."""
+    count = len(quiz.get("manual", []))
+    page = head("Банк заданий: %s — %s класс" % (title, grade_num), "../../", desc)
+    page += "<body>\n"
+    page += '<div class="container">\n'
+    page += '<a href="practice.html" class="back">← К странице практики</a>\n'
+    page += '<a href="../index.html" class="back">← К темам %s класса</a>\n' % grade_num
+    page += "<h1>%s</h1>\n" % html.escape(title)
+    page += '<p class="subtitle">§ %s · %s класс · банк заданий: %d вопросов</p>\n' % (num, grade_num, count)
+    page += '<section class="hw-bank" id="hw-bank"></section>\n'
+    page += "</div>\n"
+    quiz_json = json.dumps(quiz, ensure_ascii=False).replace("</", "<\\/")
+    page += '<script id="hw-quiz" type="application/json">%s</script>\n' % quiz_json
+    page += '<script src="../../assets/bank.js"></script>\n'
+    page += "</body>\n</html>\n"
+    return page
+
+
+def add_bank_link(html_text, count):
+    """Вставляет кнопку-ссылку на банк перед </body> ручной страницы."""
+    link = (
+        '<div style="max-width:900px;width:100%;margin:0 auto;padding:0 24px 24px;box-sizing:border-box">'
+        '<a href="bank.html" style="display:block;text-align:center;background:#38bdf8;color:#0f172a;'
+        'text-decoration:none;padding:14px 24px;border-radius:12px;font-weight:700;'
+        'font-family:Segoe UI,Tahoma,sans-serif">📝 Банк заданий: ' + str(count) + ' вопросов →</a></div>\n'
+    )
+    idx = html_text.rfind("</body>")
+    if idx == -1:
+        return html_text + link
+    return html_text[:idx] + link + html_text[idx:]
+
+
 def build_lessons(grade_dir, g):
     flat = []
     for chapter in g.get("chapters", []):
@@ -747,19 +784,28 @@ def build_lessons(grade_dir, g):
                 encoding="utf-8",
             )
 
+        quiz = None
+        quiz_path = CONTENT / "quizzes" / grade_dir / (slug + ".json")
+        if quiz_path.exists():
+            try:
+                quiz = json.loads(quiz_path.read_text(encoding="utf-8"))
+                validate_quiz(quiz, str(quiz_path.relative_to(ROOT)))
+            except ValueError as exc:
+                print("  ! %s: %s" % (quiz_path.relative_to(ROOT), exc))
+                quiz = None
+
         if practice_manual.exists():
-            shutil.copyfile(str(practice_manual), str(topic_dir / "practice.html"))
+            # ручная страница: копируем как есть, но если есть банк — добавляем ссылку на него
+            manual_html = practice_manual.read_text(encoding="utf-8")
+            if quiz:
+                manual_html = add_bank_link(manual_html, len(quiz.get("manual", [])))
+                (topic_dir / "bank.html").write_text(
+                    bank_page(t["title"], t["num"], g["classNum"], t["desc"], quiz),
+                    encoding="utf-8",
+                )
+            (topic_dir / "practice.html").write_text(manual_html, encoding="utf-8")
         elif practice_src.exists():
             body = render_md(practice_src.read_text(encoding="utf-8"))
-            quiz = None
-            quiz_path = CONTENT / "quizzes" / grade_dir / (slug + ".json")
-            if quiz_path.exists():
-                try:
-                    quiz = json.loads(quiz_path.read_text(encoding="utf-8"))
-                    validate_quiz(quiz, str(quiz_path.relative_to(ROOT)))
-                except ValueError as exc:
-                    print("  ! %s: %s" % (quiz_path.relative_to(ROOT), exc))
-                    quiz = None
             (topic_dir / "practice.html").write_text(
                 lesson_page(t["title"], t["num"], g["classNum"], t["desc"], body, "../../", "practice",
                             pager_html(prev_t, next_t), quiz),

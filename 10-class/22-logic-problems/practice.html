@@ -151,6 +151,10 @@ function openAnswers(state) {
   for (var i = 0; i < list.length; i++) list[i].open = state;
 }
 function printTasks(withAnswers) {
+  if (typeof window.printFromBank === 'function') {
+    window.printFromBank(!!withAnswers);
+    return;
+  }
   document.body.classList.toggle('print-with-answers', !!withAnswers);
   openAnswers(!!withAnswers);
   window.print();
